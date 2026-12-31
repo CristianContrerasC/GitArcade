@@ -1,0 +1,13 @@
+{
+  "slug": "dcss",
+  "title": "Dungeon Crawl Stone Soup",
+  "summary": "Acclaimed open-source roguelike focused on tactical combat, diverse species and gods, and fair, deep exploration.",
+  "provider": "github",
+  "repo": "crawl/crawl",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://crawl.develz.org/",
+  "license": "GPL-2.0-or-later",
+  "freeVerified": true,
+  "tags": ["roguelike", "rpg", "turn-based", "classic"],
+  "preferredAssetPattern": "win32-tiles\\.zip$"
+}

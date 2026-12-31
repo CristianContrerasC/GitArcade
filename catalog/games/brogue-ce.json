@@ -1,0 +1,13 @@
+{
+  "slug": "brogue-ce",
+  "title": "Brogue Community Edition",
+  "summary": "Streamlined, richly atmospheric roguelike celebrated for elegant mechanics, dynamic lighting, and crisp tactical gameplay.",
+  "provider": "github",
+  "repo": "BrogueCE/BrogueCE",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://github.com/BrogueCE/BrogueCE",
+  "license": "AGPL-3.0",
+  "freeVerified": true,
+  "tags": ["roguelike", "classic", "turn-based"],
+  "preferredAssetPattern": "windows-x86_64\\.zip$"
+}

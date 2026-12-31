@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "weights": {
+    "reception": 40,
+    "maintenance": 20,
+    "docsLicense": 15,
+    "coverAssets": 10,
+    "safety": 15
+  },
+  "thresholds": {
+    "featured": 75,
+    "verified": 50
+  },
+  "hardGates": {
+    "requireFree": true,
+    "requireWindowsAsset": true,
+    "requireHttpsAssets": true,
+    "requireExplicitLicense": true,
+    "blockQuarantined": true
+  },
+  "staleDaysPenalty": {
+    "fresh": 180,
+    "recent": 365,
+    "aging": 730
+  }
+}

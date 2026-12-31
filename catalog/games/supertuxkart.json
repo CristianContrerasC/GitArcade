@@ -1,0 +1,13 @@
+{
+  "slug": "supertuxkart",
+  "title": "SuperTuxKart",
+  "summary": "3D open-source arcade kart racing game featuring diverse tracks, story mode, local split-screen, and online multiplayer.",
+  "provider": "github",
+  "repo": "supertuxkart/stk-code",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://supertuxkart.net/",
+  "license": "GPL-3.0-or-later",
+  "freeVerified": true,
+  "tags": ["racing", "arcade", "3d", "multiplayer"],
+  "preferredAssetPattern": "installer-x86_64\\.exe$"
+}

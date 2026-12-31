@@ -1,0 +1,13 @@
+{
+  "slug": "openra",
+  "title": "OpenRA",
+  "summary": "Modernized open-source real-time strategy engine recreating classic Command & Conquer titles with online multiplayer and mods.",
+  "provider": "github",
+  "repo": "OpenRA/OpenRA",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.openra.net/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["rts", "strategy", "multiplayer", "classic"],
+  "preferredAssetPattern": "x64-winportable\\.zip$"
+}

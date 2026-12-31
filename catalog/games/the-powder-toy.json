@@ -1,0 +1,13 @@
+{
+  "slug": "the-powder-toy",
+  "title": "The Powder Toy",
+  "summary": "Classic physics sandbox simulating air pressure, heat, electricity, chemicals, and community-created contraptions.",
+  "provider": "github",
+  "repo": "The-Powder-Toy/The-Powder-Toy",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://powdertoy.co.uk/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["sandbox", "physics", "simulation", "classic"],
+  "preferredAssetPattern": "^powder-v[0-9.]+-x86_64-windows-mingw\\.exe$"
+}

@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: GitArcade Catalog API
+  version: 0.1.0
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+paths:
+  /v1/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service healthy
+  /v1/games:
+    get:
+      summary: List and search games in catalog
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: tag
+          in: query
+          schema: { type: string }
+        - name: sourceMode
+          in: query
+          schema: { type: string, enum: [itch_github, github_oss, external_feed] }
+        - name: tier
+          in: query
+          schema: { type: string, enum: [featured, verified, review] }
+        - name: minScore
+          in: query
+          schema: { type: number, minimum: 0, maximum: 100 }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [score, stars, downloads, updated, title] }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 24 }
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        "200":
+          description: Paginated list of games
+  /v1/games/{slug}:
+    get:
+      summary: Get single game details
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Game record
+        "404":
+          description: Not found
+  /v1/games/{slug}/manifest:
+    get:
+      summary: Get game release manifest
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Manifest JSON with ETag
+        "404":
+          description: Not found
+  /v1/stats:
+    get:
+      summary: Aggregate catalog metrics
+      responses:
+        "200":
+          description: Catalog counts and average score
+  /v1/internal/ingest:
+    post:
+      summary: Replace/upsert catalog from trusted GitHub Actions feed
+      security:
+        - bearerIngest: []
+      responses:
+        "200":
+          description: Feed ingested
+        "401":
+          description: Unauthorized
+components:
+  securitySchemes:
+    bearerIngest:
+      type: http
+      scheme: bearer

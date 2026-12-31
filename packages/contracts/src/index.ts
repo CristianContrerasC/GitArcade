@@ -1,0 +1,177 @@
+export type ProviderId = "github" | "gitlab" | "gitea" | "feed";
+
+export type SourceMode = "itch_github" | "github_oss" | "external_feed";
+
+export type QualityTier = "featured" | "verified" | "review" | "quarantine";
+
+export type CoverSource = "github_repo" | "external" | "fallback";
+
+export type AssetOs = "windows" | "linux" | "macos" | "other";
+
+export type AssetArch = "x64" | "x86" | "arm64" | "unknown";
+
+export type AssetFormat = "zip" | "exe" | "msi" | "other";
+
+export interface GameEntry {
+  slug: string;
+  title: string;
+  summary: string;
+  provider: "github";
+  repo: string;
+  sourceMode: "itch_github" | "github_oss";
+  itchUrl?: string;
+  homepageUrl?: string;
+  license: string;
+  freeVerified: true;
+  tags: string[];
+  coverFallbackUrl?: string;
+  coverPathCandidates?: string[];
+  preferredAssetPattern?: string;
+  entrypoint?: string;
+  itchRating?: {
+    score: number;
+    votes: number;
+  };
+  status?: "active" | "quarantine";
+  notes?: string;
+}
+
+export interface ReleaseAsset {
+  name: string;
+  url: string;
+  size: number;
+  sha256?: string;
+  os: AssetOs;
+  architecture: AssetArch;
+  format: AssetFormat;
+  entrypoint?: string;
+  downloadCount?: number;
+}
+
+export interface GameRelease {
+  version: string;
+  releasedAt: string;
+  prerelease: boolean;
+  notes?: string;
+  assets: ReleaseAsset[];
+}
+
+export interface CoverInfo {
+  source: CoverSource;
+  url: string;
+  sha256?: string;
+}
+
+export interface TrustInfo {
+  hostDigestPresent: boolean;
+  catalogVerified: boolean;
+  originFeed: "official" | "community";
+}
+
+export interface QualityBreakdown {
+  reception: number;
+  maintenance: number;
+  docsLicense: number;
+  coverAssets: number;
+  safety: number;
+}
+
+export interface QualityInfo {
+  score: number;
+  tier: QualityTier;
+  breakdown: QualityBreakdown;
+}
+
+export interface CatalogGame {
+  id: string;
+  slug: string;
+  provider: ProviderId;
+  repo: string;
+  title: string;
+  summary: string;
+  sourceMode: SourceMode;
+  itchUrl?: string;
+  homepageUrl?: string;
+  repoUrl: string;
+  license: string;
+  freeVerified: boolean;
+  tags: string[];
+  stars?: number;
+  forks?: number;
+  downloads?: number;
+  cover: CoverInfo;
+  trust: TrustInfo;
+  quality: QualityInfo;
+  releases: GameRelease[];
+}
+
+export interface CatalogFeed {
+  schemaVersion: 1;
+  feedId: string;
+  name: string;
+  generatedAt: string;
+  games: CatalogGame[];
+}
+
+export interface RawReleaseFeed {
+  releases: Array<{
+    version: string;
+    releasedAt: string | number;
+    prerelease?: boolean;
+    notes?: string;
+    assets: Array<{
+      name: string;
+      url: string;
+      size?: number;
+      sha256?: string;
+      os?: AssetOs;
+      architecture?: AssetArch;
+      format?: AssetFormat;
+    }>;
+  }>;
+}
+
+export interface QualityPolicy {
+  version: number;
+  weights: QualityBreakdown;
+  thresholds: {
+    featured: number;
+    verified: number;
+  };
+  hardGates: {
+    requireFree: boolean;
+    requireWindowsAsset: boolean;
+    requireHttpsAssets: boolean;
+    requireExplicitLicense: boolean;
+    blockQuarantined: boolean;
+  };
+  staleDaysPenalty: {
+    fresh: number;
+    recent: number;
+    aging: number;
+  };
+}
+
+export interface ReleaseProvider {
+  readonly id: ProviderId;
+  fetchReleases(repoOrUrl: string): Promise<GameRelease[]>;
+  webUrl(repoOrUrl: string): string;
+}
+
+export type AppErrorCode =
+  | "SSRF_BLOCKED"
+  | "INSECURE_URL"
+  | "HASH_MISMATCH"
+  | "HASH_MISSING"
+  | "ZIP_SLIP"
+  | "ZIP_TOO_LARGE"
+  | "NETWORK_ABORT"
+  | "IO_ABORT"
+  | "PERMISSION_DENIED"
+  | "USER_CONFIRMATION_REQUIRED"
+  | "NOT_FOUND"
+  | "CANCELLED";
+
+export function canonicalGameId(provider: ProviderId, repo: string): string {
+  return `${provider}:${repo}`;
+}

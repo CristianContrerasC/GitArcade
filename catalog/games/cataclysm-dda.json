@@ -1,0 +1,13 @@
+{
+  "slug": "cataclysm-dda",
+  "title": "Cataclysm: Dark Days Ahead",
+  "summary": "Deep turn-based post-apocalyptic survival roguelike featuring crafting, vehicles, base building, and dynamic worlds.",
+  "provider": "github",
+  "repo": "CleverRaven/Cataclysm-DDA",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://cataclysmdda.org/",
+  "license": "CC-BY-SA-3.0",
+  "freeVerified": true,
+  "tags": ["roguelike", "survival", "sandbox", "turn-based"],
+  "preferredAssetPattern": "graphics-and-sounds-x64.*\\.zip$"
+}

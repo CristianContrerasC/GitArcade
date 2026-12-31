@@ -1,0 +1,13 @@
+{
+  "slug": "osu-lazer",
+  "title": "osu! (lazer)",
+  "summary": "Modern open-source rhythm game built with a huge community song library, custom rulesets, and competitive leaderboards.",
+  "provider": "github",
+  "repo": "ppy/osu",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://osu.ppy.sh/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["rhythm", "music", "arcade", "multiplayer"],
+  "preferredAssetPattern": "install\\.exe$"
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitarcade.dev/schemas/game-entry.schema.json",
+  "title": "GitArcade Game Entry (catalog/games/*.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "title",
+    "summary",
+    "provider",
+    "repo",
+    "sourceMode",
+    "license",
+    "freeVerified",
+    "tags"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["github"]
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "sourceMode": {
+      "type": "string",
+      "enum": ["itch_github", "github_oss"]
+    },
+    "itchUrl": {
+      "type": "string",
+      "pattern": "^https://[a-z0-9-]+\\.itch\\.io/[a-z0-9-]+/?$"
+    },
+    "homepageUrl": {
+      "type": "string",
+      "pattern": "^https://.+"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "freeVerified": {
+      "type": "boolean",
+      "const": true
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "coverFallbackUrl": {
+      "type": "string",
+      "pattern": "^https://.+"
+    },
+    "coverPathCandidates": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "pattern": "^(?!.*\\.\\.)(?!/)[^\\\\]+$"
+      }
+    },
+    "preferredAssetPattern": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "entrypoint": {
+      "type": "string",
+      "pattern": "^(?!.*\\.\\.)(?!/)(?!.*^[A-Za-z]:)[^\\\\:*?\"<>|]+\\.exe$"
+    },
+    "itchRating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "votes"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 5 },
+        "votes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "quarantine"],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "sourceMode": { "const": "itch_github" } },
+        "required": ["sourceMode"]
+      },
+      "then": {
+        "required": ["itchUrl"]
+      }
+    }
+  ]
+}

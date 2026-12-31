@@ -1,0 +1,13 @@
+{
+  "slug": "endless-sky",
+  "title": "Endless Sky",
+  "summary": "2D space exploration, trading, and combat sandbox inspired by Escape Velocity with a sprawling branching storyline.",
+  "provider": "github",
+  "repo": "endless-sky/endless-sky",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://endless-sky.github.io/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["space", "rpg", "sandbox", "strategy"],
+  "preferredAssetPattern": "win64-setup\\.exe$"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "supertux",
+  "title": "SuperTux",
+  "summary": "Classic open-source 2D jump-and-run platformer starring Tux the penguin across icy worlds and community-made levels.",
+  "provider": "github",
+  "repo": "SuperTux/supertux",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://supertux.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["platformer", "arcade", "2d", "retro"],
+  "preferredAssetPattern": "portable\\.zip$"
+}

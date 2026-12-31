@@ -1,0 +1,45 @@
+name: Catalog Ingest
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/games/**"
+      - "scripts/ingestion/**"
+      - "packages/contracts/**"
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    name: Build and Publish catalog.json Feed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run validate:contracts && npm run build -w @gitarcade/contracts && npm run build -w @gitarcade/ingestion
+      - name: Run API-only catalog ingestion (native SHA-256 digest)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run ingest -w @gitarcade/ingestion
+      - name: Publish catalog-latest rolling release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tar -czf dist-catalog/manifests.tar.gz -C dist-catalog manifests
+          if gh release view catalog-latest >/dev/null 2>&1; then
+            gh release upload catalog-latest dist-catalog/catalog.json dist-catalog/SHA256SUMS.txt dist-catalog/manifests.tar.gz --clobber
+          else
+            gh release create catalog-latest dist-catalog/catalog.json dist-catalog/SHA256SUMS.txt dist-catalog/manifests.tar.gz \
+              --title "GitArcade Catalog Feed (latest)" \
+              --notes "Feed JSON estático interoperable generado automáticamente por GitHub Actions (sin clonar repositorios)." \
+              --latest=false
+          fi

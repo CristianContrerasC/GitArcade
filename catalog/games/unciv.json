@@ -1,0 +1,13 @@
+{
+  "slug": "unciv",
+  "title": "Unciv",
+  "summary": "Fast, lightweight open-source 4X civilization-building strategy game inspired by Civilization V with modding support.",
+  "provider": "github",
+  "repo": "yairm210/Unciv",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://yairm210.itch.io/unciv",
+  "license": "MPL-2.0",
+  "freeVerified": true,
+  "tags": ["strategy", "4x", "turn-based", "indie", "moddable"],
+  "preferredAssetPattern": "Windows64\\.zip$"
+}

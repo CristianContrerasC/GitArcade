@@ -1,0 +1,27 @@
+{
+  "name": "gitarcade",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Open-source PC game launcher (Tauri v2 + Rust + Node 24/SQLite + GitHub Actions) for curated free games from itch.io and GitHub Releases.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CristianContrerasC/GitArcade.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "scripts/ingestion",
+    "services/catalog-api",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "validate:contracts": "npm run validate -w @gitarcade/contracts",
+    "check": "npm run validate:contracts && npm run build -w @gitarcade/contracts && npm run typecheck && npm run build && npm run test"
+  }
+}

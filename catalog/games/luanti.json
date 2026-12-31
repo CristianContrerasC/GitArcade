@@ -1,0 +1,13 @@
+{
+  "slug": "luanti",
+  "title": "Luanti",
+  "summary": "Open-source voxel game engine and sandbox platform (formerly Minetest) with thousands of community-built free games and mods.",
+  "provider": "github",
+  "repo": "luanti-org/luanti",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.luanti.org/",
+  "license": "LGPL-2.1-or-later",
+  "freeVerified": true,
+  "tags": ["sandbox", "voxel", "multiplayer", "moddable"],
+  "preferredAssetPattern": "win64\\.zip$"
+}

@@ -1,0 +1,51 @@
+name: Nominar juego gratuito
+description: Propón un juego gratis de alta calidad con release en GitHub para el catálogo de GitArcade.
+title: "[Juego]: "
+labels: ["game-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por nominar un juego. Debe ser **100 % gratuito**, tener **ejecutable Windows en GitHub Releases** y contar con **licencia clara** de sus autores originales (sin mirrors no autorizados).
+  - type: input
+    id: title
+    attributes:
+      label: Título del juego
+    validations:
+      required: true
+  - type: input
+    id: github_repo
+    attributes:
+      label: Repositorio oficial en GitHub (owner/repo)
+      placeholder: "00-Evan/shattered-pixel-dungeon"
+    validations:
+      required: true
+  - type: input
+    id: itch_url
+    attributes:
+      label: URL oficial en itch.io (si aplica)
+      placeholder: "https://autor.itch.io/juego"
+  - type: input
+    id: license
+    attributes:
+      label: Licencia SPDX
+      placeholder: "MIT, GPL-3.0, Apache-2.0, CC-BY-SA-4.0, Freeware"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: ¿Por qué debería incluirse? (calidad / recepción del público)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verificaciones previas
+      options:
+        - label: El juego es 100 % gratuito (sin paywall ni DRM obligatorio).
+          required: true
+        - label: El repositorio es oficial de los autores (no es un mirror no autorizado).
+          required: true
+        - label: Tiene al menos un release público para Windows (.zip, .exe o .msi).
+          required: true

@@ -1,0 +1,23 @@
+name: Solicitud de funcionalidad
+description: Propón una mejora para GitArcade.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Capa / Dominio principal
+      options:
+        - Contratos / Gobernanza
+        - Ingesta / Catálogo / CI
+        - Backend API (SQLite)
+        - Núcleo local (Tauri/Rust)
+        - Interfaz (React)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Problema y propuesta
+    validations:
+      required: true

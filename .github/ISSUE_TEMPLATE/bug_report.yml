@@ -1,0 +1,29 @@
+name: Reporte de bug
+description: Reporta un error en la app de escritorio, el backend o la ingesta.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del error
+      description: Qué ocurrió y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de GitArcade y OS
+      placeholder: "v0.1.0 / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o error estructurado (sin tokens ni datos personales)

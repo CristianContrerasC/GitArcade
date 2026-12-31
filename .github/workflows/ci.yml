@@ -51,6 +51,12 @@ jobs:
         shell: bash
       - run: cargo clippy --all-targets -- -D warnings
         shell: bash
+
+  rust-license-check:
+    name: Rust License Policy (MIT-compatible)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Check MIT-compatible crate licenses (cargo-deny)
         uses: EmbarkStudios/cargo-deny-action@v2
         with:

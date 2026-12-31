@@ -64,6 +64,27 @@ export function validateGameEntry(entry, fileName = "<memory>") {
   if (entry.coverFallbackUrl !== undefined && !isHttpsUrl(entry.coverFallbackUrl)) {
     errors.push(`${fileName}: coverFallbackUrl must use https://`);
   }
+  if (entry.screenshots !== undefined) {
+    if (!Array.isArray(entry.screenshots)) {
+      errors.push(`${fileName}: screenshots must be an array`);
+    } else {
+      for (const s of entry.screenshots) {
+        if (!s || !isHttpsUrl(s.url)) {
+          errors.push(`${fileName}: screenshot url must use https://`);
+        }
+      }
+    }
+  }
+  if (entry.trailer !== undefined) {
+    if (
+      !entry.trailer ||
+      typeof entry.trailer.youtubeId !== "string" ||
+      !/^[A-Za-z0-9_-]{11}$/.test(entry.trailer.youtubeId) ||
+      !isHttpsUrl(entry.trailer.url)
+    ) {
+      errors.push(`${fileName}: trailer requires valid 11-char youtubeId and https url`);
+    }
+  }
   if (entry.freeVerified !== true) {
     errors.push(`${fileName}: freeVerified must be strictly true`);
   }

@@ -1,7 +1,14 @@
 {
   "slug": "supertuxkart",
   "title": "SuperTuxKart",
-  "summary": "3D open-source arcade kart racing game featuring diverse tracks, story mode, local split-screen, and online multiplayer.",
+  "summary": "Juego 3D de carreras arcade de karts con modo historia, pantalla dividida local y multijugador en línea.",
+  "description": "SuperTuxKart ofrece carreras frenéticas en 3D con derrapes, nitro y objetos especiales a través de más de 20 circuitos creativos. Incluye modo Historia con jefes, Grand Prix, batallas en arena, fútbol de karts, pantalla dividida en el mismo PC y servidores online gratuitos.",
+  "highlights": [
+    "Más de 20 pistas 3D y personajes de proyectos de software libre",
+    "Modo Historia, Grand Prix, Contrarreloj, Batalla y Fútbol de karts",
+    "Multijugador local en pantalla dividida y partidas en línea",
+    "Descarga gratuita de pistas y karts extra desde la comunidad"
+  ],
   "provider": "github",
   "repo": "supertuxkart/stk-code",
   "sourceMode": "github_oss",
@@ -9,5 +16,21 @@
   "license": "GPL-3.0-or-later",
   "freeVerified": true,
   "tags": ["racing", "arcade", "3d", "multiplayer"],
+  "coverFallbackUrl": "https://supertuxkart.net/generated/assets/blog/Blog_darkcandle_thumb-800-0b394e9d7.jpg",
+  "screenshots": [
+    {
+      "url": "https://supertuxkart.net/generated/assets/blog/Blog_Candela_thumb-800-ff6bb8cc1.jpg",
+      "caption": "Circuitos 3D con iluminación detallada"
+    },
+    {
+      "url": "https://supertuxkart.net/generated/assets/blog/Blog_electro-shield_thumb-800-eb57b4dee.jpg",
+      "caption": "Potenciadores y acción arcade en pista"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "Lm1TFDBiIIg",
+    "url": "https://www.youtube.com/watch?v=Lm1TFDBiIIg",
+    "title": "SuperTuxKart Official Trailer"
+  },
   "preferredAssetPattern": "installer-x86_64\\.exe$"
 }

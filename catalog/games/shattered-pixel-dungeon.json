@@ -1,7 +1,14 @@
 {
   "slug": "shattered-pixel-dungeon",
   "title": "Shattered Pixel Dungeon",
-  "summary": "Traditional roguelike dungeon crawler with pixel art, procedural floors, multiple hero classes, and deep tactical replayability.",
+  "summary": "Roguelike tradicional por turnos con arte pixelado, mazmorras procedurales, varias clases jugables y enorme rejugabilidad.",
+  "description": "Shattered Pixel Dungeon es un RPG roguelike clásico de exploración de mazmorras por turnos. Cada partida genera pisos, trampas, enemigos y botín de forma procedural, obligándote a gestionar pociones, pergaminos, armas encantadas y posicionamiento táctico para sobrevivir hasta las profundidades.",
+  "highlights": [
+    "Cinco héroes jugables con subclases y habilidades de armadura distintas",
+    "Más de 100 tipos de objetos, pociones, varitas y artefactos combinables",
+    "Cinco regiones con jefes únicos, eventos y desafíos opcionales",
+    "Actualizaciones frecuentes y 100 % gratuito sin micropagos"
+  ],
   "provider": "github",
   "repo": "00-Evan/shattered-pixel-dungeon",
   "sourceMode": "itch_github",
@@ -10,5 +17,25 @@
   "license": "GPL-3.0",
   "freeVerified": true,
   "tags": ["roguelike", "rpg", "pixel-art", "turn-based", "indie"],
+  "coverFallbackUrl": "https://shatteredpixel.com/assets/images/masthead.png",
+  "screenshots": [
+    {
+      "url": "https://shatteredpixel.com/assets/images/SHPD-Desc/choose-hero.png",
+      "caption": "Selección de héroe y estadísticas iniciales"
+    },
+    {
+      "url": "https://shatteredpixel.com/assets/images/SHPD-Desc/explore-dungeon.png",
+      "caption": "Exploración táctica y combate por turnos en la mazmorra"
+    },
+    {
+      "url": "https://shatteredpixel.com/assets/images/SHPD-Desc/levelgen.webp",
+      "caption": "Generación procedural de salas, secretos y trampas"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "VcFWjjhNaD4",
+    "url": "https://www.youtube.com/watch?v=VcFWjjhNaD4",
+    "title": "Shattered Pixel Dungeon Gameplay Trailer"
+  },
   "preferredAssetPattern": "Windows\\.zip$"
 }

@@ -25,8 +25,9 @@ apps/desktop/src-tauri/gen/schemas/
 *.key
 *.pem
 
-# Generated catalog outputs (published to Releases/Pages, not committed blindly)
+# Generated catalog outputs & local downloaded releases
 dist-catalog/
+releases/
 
 # OS & Editors
 .DS_Store

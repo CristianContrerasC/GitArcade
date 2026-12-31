@@ -1,7 +1,14 @@
 {
   "slug": "the-powder-toy",
   "title": "The Powder Toy",
-  "summary": "Classic physics sandbox simulating air pressure, heat, electricity, chemicals, and community-created contraptions.",
+  "summary": "Sandbox de física 2D donde simulas presión de aire, calor, electricidad, reacciones químicas y máquinas complejas.",
+  "description": "The Powder Toy es un laboratorio interactivo de partículas donde puedes mezclar más de 180 elementos: desde agua, pólvora y lava hasta semiconductores, láseres y reactores nucleares. Construye circuitos lógicos, bombas, motores o explora miles de creaciones compartidas por la comunidad.",
+  "highlights": [
+    "Simulación en tiempo real de presión, velocidad, temperatura y gravedad",
+    "Más de 180 materiales, líquidos, gases, explosivos y componentes electrónicos",
+    "Galería integrada con miles de invenciones de otros jugadores",
+    "Ejecutable ultraligero e instantáneo para experimentar sin límites"
+  ],
   "provider": "github",
   "repo": "The-Powder-Toy/The-Powder-Toy",
   "sourceMode": "github_oss",
@@ -9,5 +16,25 @@
   "license": "GPL-3.0",
   "freeVerified": true,
   "tags": ["sandbox", "physics", "simulation", "classic"],
+  "coverFallbackUrl": "https://powdertoy.co.uk/Themes/Next/Design/Images/Screen2.png",
+  "screenshots": [
+    {
+      "url": "https://powdertoy.co.uk/Themes/Next/Design/Images/Screen1.png",
+      "caption": "Simulación de fluidos, fuego y reacciones en cadena"
+    },
+    {
+      "url": "https://powdertoy.co.uk/Themes/Next/Design/Images/Screen2.png",
+      "caption": "Circuitos y mecanismos complejos en The Powder Toy"
+    },
+    {
+      "url": "https://powdertoy.co.uk/Themes/Next/Design/Images/Screen3.png",
+      "caption": "Experimentos de física de partículas y explosivos"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "f5CD5Qez1tY",
+    "url": "https://www.youtube.com/watch?v=f5CD5Qez1tY",
+    "title": "The Powder Toy Showcase"
+  },
   "preferredAssetPattern": "^powder-v[0-9.]+-x86_64-windows-mingw\\.exe$"
 }

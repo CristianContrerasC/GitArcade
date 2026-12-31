@@ -1,7 +1,14 @@
 {
   "slug": "supertux",
   "title": "SuperTux",
-  "summary": "Classic open-source 2D jump-and-run platformer starring Tux the penguin across icy worlds and community-made levels.",
+  "summary": "Clásico plataformas 2D de acción y saltos protagonizado por Tux el pingüino, con campañas, jefes y editor de niveles.",
+  "description": "SuperTux es un plataformas 2D pulido y divertido al estilo clásico de 16 bits. Recorre mundos helados, bosques y fortalezas para rescatar a Penny usando potenciadores de fuego y hielo, superando niveles llenos de secretos y campañas creadas por la comunidad.",
+  "highlights": [
+    "Campañas principales con decenas de niveles, jefes y rutas secretas",
+    "Potenciadores clásicos, física precisa y banda sonora original",
+    "Editor de niveles integrado y gestor de complementos comunitarios",
+    "Versión portátil lista para jugar sin instalación compleja"
+  ],
   "provider": "github",
   "repo": "SuperTux/supertux",
   "sourceMode": "github_oss",
@@ -9,5 +16,21 @@
   "license": "GPL-3.0",
   "freeVerified": true,
   "tags": ["platformer", "arcade", "2d", "retro"],
+  "coverFallbackUrl": "https://www.supertux.org/images/0_7_0/github_preview.png",
+  "screenshots": [
+    {
+      "url": "https://www.supertux.org/images/0_7_0/07-2.png",
+      "caption": "Niveles renovados con iluminación y efectos en v0.7"
+    },
+    {
+      "url": "https://www.supertux.org/images/0_7_0/07-5.png",
+      "caption": "Plataformas 2D y enemigos clásicos en SuperTux"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "PQedJ3SX8s0",
+    "url": "https://www.youtube.com/watch?v=PQedJ3SX8s0",
+    "title": "SuperTux v0.7.0: Official Trailer"
+  },
   "preferredAssetPattern": "portable\\.zip$"
 }

@@ -21,7 +21,6 @@ const DEFAULT_COVER_CANDIDATES = [
   "cover.jpg",
   "assets/cover.png",
   "docs/cover.png",
-  "icon.png",
 ];
 
 interface GitHubRepoRaw {
@@ -121,6 +120,10 @@ function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): Catalo
     repo: entry.repo,
     title: entry.title,
     summary: entry.summary,
+    description: entry.description,
+    highlights: entry.highlights,
+    screenshots: entry.screenshots,
+    trailer: entry.trailer,
     sourceMode: entry.sourceMode,
     itchUrl: entry.itchUrl,
     homepageUrl: entry.homepageUrl,
@@ -240,6 +243,10 @@ async function run(): Promise<void> {
         repo: entry.repo,
         title: entry.title,
         summary: entry.summary,
+        description: entry.description,
+        highlights: entry.highlights,
+        screenshots: entry.screenshots,
+        trailer: entry.trailer,
         sourceMode: entry.sourceMode,
         itchUrl: entry.itchUrl,
         homepageUrl: entry.homepageUrl ?? (repo.homepage?.startsWith("https://") ? repo.homepage : undefined),

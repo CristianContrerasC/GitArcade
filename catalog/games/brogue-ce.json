@@ -1,7 +1,14 @@
 {
   "slug": "brogue-ce",
   "title": "Brogue Community Edition",
-  "summary": "Streamlined, richly atmospheric roguelike celebrated for elegant mechanics, dynamic lighting, and crisp tactical gameplay.",
+  "summary": "Roguelike elegante y atmosférico célebre por su iluminación dinámica, mecánicas limpias y diseño minimalista.",
+  "description": "Brogue Community Edition destila la esencia pura del roguelike en una experiencia accesible pero muy profunda: no hay clases ni niveles de experiencia tradicionales; tu personaje evoluciona a través del equipo, anillos, báculos, aliados y el uso creativo del entorno (fuego, gases, lava y agua).",
+  "highlights": [
+    "Iluminación dinámica y estética ASCII/tiles de enorme legibilidad",
+    "Interacciones ambientales brillantes con fuego, agua, gases y trampas",
+    "Semillas compartibles para jugar exactamente la misma mazmorra con amigos",
+    "Descarga ultraligera (~2 MB) lista para jugar al instante"
+  ],
   "provider": "github",
   "repo": "BrogueCE/BrogueCE",
   "sourceMode": "github_oss",
@@ -9,5 +16,17 @@
   "license": "AGPL-3.0",
   "freeVerified": true,
   "tags": ["roguelike", "classic", "turn-based"],
+  "coverFallbackUrl": "https://i.ytimg.com/vi/wPD8WIp4px0/hqdefault.jpg",
+  "screenshots": [
+    {
+      "url": "https://i.ytimg.com/vi/wPD8WIp4px0/hqdefault.jpg",
+      "caption": "Estética atmosférica e iluminación dinámica de Brogue"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "wPD8WIp4px0",
+    "url": "https://www.youtube.com/watch?v=wPD8WIp4px0",
+    "title": "Brogue - A Modernist Roguelike"
+  },
   "preferredAssetPattern": "windows-x86_64\\.zip$"
 }

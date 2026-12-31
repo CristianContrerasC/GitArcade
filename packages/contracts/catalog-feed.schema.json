@@ -43,6 +43,33 @@
         "repo": { "type": "string", "minLength": 3 },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "highlights": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "pattern": "^https://.+" },
+              "caption": { "type": "string" }
+            }
+          }
+        },
+        "trailer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["youtubeId", "url"],
+          "properties": {
+            "youtubeId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+            "url": { "type": "string", "pattern": "^https://.+" },
+            "title": { "type": "string" }
+          }
+        },
         "sourceMode": { "type": "string", "enum": ["itch_github", "github_oss", "external_feed"] },
         "itchUrl": { "type": "string", "pattern": "^https://.+" },
         "homepageUrl": { "type": "string", "pattern": "^https://.+" },

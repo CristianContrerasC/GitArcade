@@ -1,7 +1,14 @@
 {
   "slug": "osu-lazer",
   "title": "osu! (lazer)",
-  "summary": "Modern open-source rhythm game built with a huge community song library, custom rulesets, and competitive leaderboards.",
+  "summary": "Juego de ritmo moderno de código abierto (MIT) con biblioteca masiva de mapas, cuatro modos y tablas competitivas.",
+  "description": "osu! (lazer) es la versión de nueva generación y código abierto del famoso juego de ritmo. Pon a prueba tus reflejos al compás de la música en cuatro modos distintos (osu! estándar, taiko, catch y mania), personaliza modificadores, crea tus propios beatmaps y compite en salas multijugador.",
+  "highlights": [
+    "Cuatro modos de ritmo distintos con miles de beatmaps creados por la comunidad",
+    "Interfaz moderna de alto rendimiento y editor de mapas integrado",
+    "Modificadores de dificultad ajustables y salas multijugador en vivo",
+    "Totalmente gratuito y de código abierto bajo licencia MIT"
+  ],
   "provider": "github",
   "repo": "ppy/osu",
   "sourceMode": "github_oss",
@@ -9,5 +16,17 @@
   "license": "MIT",
   "freeVerified": true,
   "tags": ["rhythm", "music", "arcade", "multiplayer"],
+  "coverFallbackUrl": "https://i.ytimg.com/vi/MQ_G9bTdkzw/hqdefault.jpg",
+  "screenshots": [
+    {
+      "url": "https://i.ytimg.com/vi/MQ_G9bTdkzw/hqdefault.jpg",
+      "caption": "Gameplay de osu! (lazer)"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "MQ_G9bTdkzw",
+    "url": "https://www.youtube.com/watch?v=MQ_G9bTdkzw",
+    "title": "osu!lazer Gameplay"
+  },
   "preferredAssetPattern": "install\\.exe$"
 }

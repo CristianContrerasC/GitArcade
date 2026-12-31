@@ -1,7 +1,14 @@
 {
   "slug": "endless-sky",
   "title": "Endless Sky",
-  "summary": "2D space exploration, trading, and combat sandbox inspired by Escape Velocity with a sprawling branching storyline.",
+  "summary": "Sandbox espacial 2D de exploración, comercio, misiones y combates de flotas inspirado en Escape Velocity.",
+  "description": "Comienza como capitán de una pequeña nave endeudada y construye tu propio destino en la galaxia: comercia mercancías entre sistemas estelares, escolta convoyes, captura naves piratas, mejora armas y escudos o lidera una flota entera a través de una gran campaña narrativa con facciones alienígenas.",
+  "highlights": [
+    "Cientos de sistemas estelares, naves personalizables y armas intercambiables",
+    "Libertad total: comercio, piratería, cazarrecompensas o guerra de facciones",
+    "Campaña principal con decisiones ramificadas y múltiples tramas secundarias",
+    "Soporte nativo de plugins para añadir nuevas galaxias y naves"
+  ],
   "provider": "github",
   "repo": "endless-sky/endless-sky",
   "sourceMode": "github_oss",
@@ -9,5 +16,25 @@
   "license": "GPL-3.0",
   "freeVerified": true,
   "tags": ["space", "rpg", "sandbox", "strategy"],
+  "coverFallbackUrl": "https://endless-sky.github.io/images/introduction/human-space.jpg",
+  "screenshots": [
+    {
+      "url": "https://endless-sky.github.io/images/introduction/starting-ships.jpg",
+      "caption": "Elección de nave inicial en el astillero"
+    },
+    {
+      "url": "https://endless-sky.github.io/images/introduction/human-space.jpg",
+      "caption": "Mapa estelar y rutas hiperespaciales"
+    },
+    {
+      "url": "https://endless-sky.github.io/images/introduction/pirates.jpg",
+      "caption": "Combate espacial en tiempo real contra piratas"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "EhK-T9ZcD5k",
+    "url": "https://www.youtube.com/watch?v=EhK-T9ZcD5k",
+    "title": "Endless Sky Official Trailer"
+  },
   "preferredAssetPattern": "win64-setup\\.exe$"
 }

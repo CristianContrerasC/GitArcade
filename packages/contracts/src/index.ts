@@ -12,10 +12,25 @@ export type AssetArch = "x64" | "x86" | "arm64" | "unknown";
 
 export type AssetFormat = "zip" | "exe" | "msi" | "other";
 
+export interface ScreenshotItem {
+  url: string;
+  caption?: string;
+}
+
+export interface TrailerInfo {
+  youtubeId: string;
+  url: string;
+  title?: string;
+}
+
 export interface GameEntry {
   slug: string;
   title: string;
   summary: string;
+  description?: string;
+  highlights?: string[];
+  screenshots?: ScreenshotItem[];
+  trailer?: TrailerInfo;
   provider: "github";
   repo: string;
   sourceMode: "itch_github" | "github_oss";
@@ -89,6 +104,10 @@ export interface CatalogGame {
   repo: string;
   title: string;
   summary: string;
+  description?: string;
+  highlights?: string[];
+  screenshots?: ScreenshotItem[];
+  trailer?: TrailerInfo;
   sourceMode: SourceMode;
   itchUrl?: string;
   homepageUrl?: string;

@@ -1,7 +1,14 @@
 {
   "slug": "cataclysm-dda",
   "title": "Cataclysm: Dark Days Ahead",
-  "summary": "Deep turn-based post-apocalyptic survival roguelike featuring crafting, vehicles, base building, and dynamic worlds.",
+  "summary": "Simulador roguelike de supervivencia postapocalíptica ultra profundo con crafteo, vehículos y construcción de bases.",
+  "description": "Cataclysm: Dark Days Ahead es uno de los juegos de supervivencia más detallados jamás creados. Sobrevive en un mundo abierto procedural tras el colapso: saquea ciudades, gestiona salud, clima y mutaciones, construye vehículos pieza por pieza y sobrevive a hordas de zombis y horrores interdimensionales.",
+  "highlights": [
+    "Simulación profunda de supervivencia, clima, nutrición, heridas y crafteo",
+    "Construcción libre de vehículos blindados y bases funcionales",
+    "Paquetes gráficos (tilesets) y efectos de sonido incluidos en esta build",
+    "Rejugabilidad prácticamente infinita con escenarios y profesiones"
+  ],
   "provider": "github",
   "repo": "CleverRaven/Cataclysm-DDA",
   "sourceMode": "github_oss",
@@ -9,5 +16,17 @@
   "license": "CC-BY-SA-3.0",
   "freeVerified": true,
   "tags": ["roguelike", "survival", "sandbox", "turn-based"],
+  "coverFallbackUrl": "https://cataclysmdda.org/assets/images/showcase-ultica.png",
+  "screenshots": [
+    {
+      "url": "https://cataclysmdda.org/assets/images/showcase-ultica.png",
+      "caption": "Vista de supervivencia con el tileset gráfico UltiCa"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "34JkbAUUPas",
+    "url": "https://www.youtube.com/watch?v=34JkbAUUPas",
+    "title": "Cataclysm: Dark Days Ahead Gameplay"
+  },
   "preferredAssetPattern": "graphics-and-sounds-x64.*\\.zip$"
 }

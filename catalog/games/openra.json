@@ -1,7 +1,14 @@
 {
   "slug": "openra",
   "title": "OpenRA",
-  "summary": "Modernized open-source real-time strategy engine recreating classic Command & Conquer titles with online multiplayer and mods.",
+  "summary": "Motor moderno de estrategia en tiempo real (RTS) que revive clásicos como Red Alert, Tiberian Dawn y Dune 2000.",
+  "description": "OpenRA recrea y moderniza los pilares del género RTS clásico con controles actuales, resoluciones HD, repeticiones, editor de mapas y partidas multijugador competitivas o contra la IA, descargando los activos gratuitos originales de forma guiada desde el propio lanzador del juego.",
+  "highlights": [
+    "Incluye Red Alert, Tiberian Dawn y Dune 2000 con balance modernizado",
+    "Soporte nativo para pantallas panorámicas, niebla de guerra y colas de producción",
+    "Multijugador en línea con replays y modo espectador",
+    "Plataforma extensible con decenas de mods hechos por la comunidad"
+  ],
   "provider": "github",
   "repo": "OpenRA/OpenRA",
   "sourceMode": "github_oss",
@@ -9,5 +16,21 @@
   "license": "GPL-3.0",
   "freeVerified": true,
   "tags": ["rts", "strategy", "multiplayer", "classic"],
+  "coverFallbackUrl": "https://www.openra.net/images/social.jpg?t=2026-10-26-10-54",
+  "screenshots": [
+    {
+      "url": "https://www.openra.net/images/news/20260222-tdhdcontent.webp",
+      "caption": "Estrategia en tiempo real con sprites mejorados"
+    },
+    {
+      "url": "https://www.openra.net/images/news/20260222-d2keffects.webp",
+      "caption": "Efectos de combate y batallas de tanques en OpenRA"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "93b7TKooj-M",
+    "url": "https://www.youtube.com/watch?v=93b7TKooj-M",
+    "title": "OpenRA 10th Anniversary Trailer"
+  },
   "preferredAssetPattern": "x64-winportable\\.zip$"
 }

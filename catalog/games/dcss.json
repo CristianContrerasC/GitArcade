@@ -1,7 +1,14 @@
 {
   "slug": "dcss",
   "title": "Dungeon Crawl Stone Soup",
-  "summary": "Acclaimed open-source roguelike focused on tactical combat, diverse species and gods, and fair, deep exploration.",
+  "summary": "Aclamado roguelike táctico con decenas de razas, dioses, ramas de mazmorra y combate justo sin relleno.",
+  "description": "Dungeon Crawl Stone Soup (DCSS) es un referente absoluto del género roguelike. Elige entre más de 25 especies y trasfondos, jura lealtad a dioses con poderes únicos y desciende en busca del Orbe de Zot en partidas tácticas donde cada turno y posicionamiento importan.",
+  "highlights": [
+    "Versión gráfica con tiles (sprites) lista para jugar en Windows",
+    "Gran variedad de especies, escuelas de magia y más de 20 dioses jugables",
+    "Auto-exploración inteligente que elimina el tedio manteniendo la táctica",
+    "Balanceado durante décadas por una comunidad muy activa"
+  ],
   "provider": "github",
   "repo": "crawl/crawl",
   "sourceMode": "github_oss",
@@ -9,5 +16,17 @@
   "license": "GPL-2.0-or-later",
   "freeVerified": true,
   "tags": ["roguelike", "rpg", "turn-based", "classic"],
+  "coverFallbackUrl": "https://i.ytimg.com/vi/seLgyKjR4uY/hqdefault.jpg",
+  "screenshots": [
+    {
+      "url": "https://crawl.develz.org/logo.png",
+      "caption": "Emblema oficial de Dungeon Crawl Stone Soup"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "seLgyKjR4uY",
+    "url": "https://www.youtube.com/watch?v=seLgyKjR4uY",
+    "title": "Dungeon Crawl Stone Soup Gameplay"
+  },
   "preferredAssetPattern": "win32-tiles\\.zip$"
 }

@@ -1,7 +1,14 @@
 {
   "slug": "luanti",
   "title": "Luanti",
-  "summary": "Open-source voxel game engine and sandbox platform (formerly Minetest) with thousands of community-built free games and mods.",
+  "summary": "Plataforma y motor sandbox de vóxeles de código abierto (antes Minetest) con miles de juegos y mods gratuitos.",
+  "description": "Luanti es un motor de mundos de vóxeles ultra ligero que incluye acceso integrado a ContentDB para descargar juegos completos de supervivencia, construcción creativa, aventura y servidores multijugador en segundos, todo sin DRM ni compras obligatorias.",
+  "highlights": [
+    "Mundos gigantescos de 62.000 x 62.000 bloques con iluminación dinámica",
+    "Tienda gratuita integrada (ContentDB) con juegos completos y mods en Lua",
+    "Modo solitario y servidores multijugador masivos",
+    "Rendimiento excelente en PCs de gama baja y portátiles"
+  ],
   "provider": "github",
   "repo": "luanti-org/luanti",
   "sourceMode": "github_oss",
@@ -9,5 +16,17 @@
   "license": "LGPL-2.1-or-later",
   "freeVerified": true,
   "tags": ["sandbox", "voxel", "multiplayer", "moddable"],
+  "coverFallbackUrl": "https://i.ytimg.com/vi/YitLK-JBeik/hqdefault.jpg",
+  "screenshots": [
+    {
+      "url": "https://www.luanti.org/media/unknown_node.jpg",
+      "caption": "Escena de mundo vóxel en Luanti"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "YitLK-JBeik",
+    "url": "https://www.youtube.com/watch?v=YitLK-JBeik",
+    "title": "Luanti Gameplay Showcase"
+  },
   "preferredAssetPattern": "win64\\.zip$"
 }

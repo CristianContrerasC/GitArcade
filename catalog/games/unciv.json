@@ -1,7 +1,14 @@
 {
   "slug": "unciv",
   "title": "Unciv",
-  "summary": "Fast, lightweight open-source 4X civilization-building strategy game inspired by Civilization V with modding support.",
+  "summary": "Juego de estrategia 4X por turnos ligero y de código abierto inspirado en Civilization V, con soporte completo de mods.",
+  "description": "Unciv te permite fundar una civilización desde la Antigüedad hasta la era moderna: explora el mapa hexagonal, funda ciudades, investiga tecnologías, negocia diplomacia o libra guerras tácticas. Corre rapidísimo incluso en equipos modestos y soporta multijugador y cientos de mods de la comunidad.",
+  "highlights": [
+    "Campañas 4X completas (Explorar, Expandir, Explotar, Exterminar) con múltiples condiciones de victoria",
+    "Árbol tecnológico, políticas sociales, religiones y diplomacia profunda",
+    "Multijugador en línea/local y editor de mapas integrado",
+    "Ecosistema enorme de mods descargables directamente desde el juego"
+  ],
   "provider": "github",
   "repo": "yairm210/Unciv",
   "sourceMode": "itch_github",
@@ -9,5 +16,18 @@
   "license": "MPL-2.0",
   "freeVerified": true,
   "tags": ["strategy", "4x", "turn-based", "indie", "moddable"],
+  "coverPathCandidates": ["extraImages/GithubPreviewImage.jpg"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/yairm210/Unciv/master/extraImages/GithubPreviewImage.jpg",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/yairm210/Unciv/master/extraImages/GithubPreviewImage.jpg",
+      "caption": "Mapa hexagonal, gestión de ciudades y combate táctico"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "u28tWIsC01E",
+    "url": "https://www.youtube.com/watch?v=u28tWIsC01E",
+    "title": "Unciv Gameplay Trailer"
+  },
   "preferredAssetPattern": "Windows64\\.zip$"
 }

@@ -2,12 +2,15 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { CatalogGame } from "@gitarcade/contracts";
 import {
   AlertTriangle,
+  CheckCircle2,
   Compass,
   Download,
   ExternalLink,
+  Film,
   FolderOpen,
   Gamepad2,
   Globe,
+  Image as ImageIcon,
   KeyRound,
   Library,
   Play,
@@ -90,6 +93,8 @@ export default function App() {
   const [sortBy, setSortBy] = useState<"score" | "stars" | "downloads" | "title">("score");
 
   const [selected, setSelected] = useState<CatalogGame | null>(null);
+  const [activeMediaIdx, setActiveMediaIdx] = useState(0);
+  const [playingVideo, setPlayingVideo] = useState(false);
   const [confirmLaunch, setConfirmLaunch] = useState<{ game: InstalledGame; title: string } | null>(null);
 
   const [newFeedName, setNewFeedName] = useState("");
@@ -268,7 +273,7 @@ export default function App() {
           </div>
           <div>
             <strong>GitArcade</strong>
-            <span>v0.1.0 · MIT</span>
+            <span>v0.1.1 · MIT</span>
           </div>
         </div>
 
@@ -396,7 +401,15 @@ export default function App() {
                 {visibleGames.map((game) => {
                   const local = installedBySlug.get(game.slug);
                   return (
-                    <article key={game.id} className="game-card" onClick={() => setSelected(game)}>
+                    <article
+                      key={game.id}
+                      className="game-card"
+                      onClick={() => {
+                        setSelected(game);
+                        setActiveMediaIdx(0);
+                        setPlayingVideo(false);
+                      }}
+                    >
                       <div
                         className="card-cover"
                         style={
@@ -407,6 +420,18 @@ export default function App() {
                       >
                         {!game.cover.url && <span className="cover-monogram">{game.title.slice(0, 2).toUpperCase()}</span>}
                         <span className={`score-badge tier-${game.quality.tier}`}>{game.quality.score}</span>
+                        <div className="media-pills">
+                          {game.trailer && (
+                            <span className="media-pill" title="Incluye video de YouTube">
+                              <Film size={11} /> Video
+                            </span>
+                          )}
+                          {game.screenshots && game.screenshots.length > 0 && (
+                            <span className="media-pill" title="Capturas de pantalla">
+                              <ImageIcon size={11} /> {game.screenshots.length}
+                            </span>
+                          )}
+                        </div>
                         {local && <span className="installed-pill">Instalado</span>}
                       </div>
                       <div className="card-body">
@@ -652,31 +677,127 @@ export default function App() {
         )}
       </main>
 
-      {selected && (
+      {selected && (() => {
+        type MediaItem =
+          | { kind: "video"; youtubeId: string; thumb: string; title: string; url: string }
+          | { kind: "image"; url: string; caption: string };
+        const mediaItems: MediaItem[] = [];
+        if (selected.trailer) {
+          mediaItems.push({
+            kind: "video",
+            youtubeId: selected.trailer.youtubeId,
+            thumb: `https://i.ytimg.com/vi/${selected.trailer.youtubeId}/hqdefault.jpg`,
+            title: selected.trailer.title ?? `Video de ${selected.title}`,
+            url: selected.trailer.url,
+          });
+        }
+        if (selected.cover.url) {
+          mediaItems.push({ kind: "image", url: selected.cover.url, caption: `Carátula de ${selected.title}` });
+        }
+        for (const shot of selected.screenshots ?? []) {
+          if (shot.url !== selected.cover.url) {
+            mediaItems.push({ kind: "image", url: shot.url, caption: shot.caption ?? selected.title });
+          }
+        }
+        const currentMedia = mediaItems[activeMediaIdx] ?? mediaItems[0];
+
+        return (
         <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal modal-lg" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelected(null)}>
               <X size={18} />
             </button>
-            <div
-              className="modal-banner"
-              style={
-                selected.cover.url
-                  ? { backgroundImage: `url("${selected.cover.url}")` }
-                  : { background: gradientForSlug(selected.slug) }
-              }
-            >
-              <div className="modal-banner-overlay">
-                <span className={`score-badge tier-${selected.quality.tier}`}>
-                  {selected.quality.score} / 100
-                </span>
+
+            <div className="modal-header-bar">
+              <div>
                 <h2>{selected.title}</h2>
                 <span className="muted mono">{selected.id}</span>
               </div>
+              <span className={`score-badge-inline tier-${selected.quality.tier}`}>
+                {selected.quality.score} / 100
+              </span>
             </div>
 
+            {currentMedia && (
+              <div className="media-gallery">
+                <div className="media-stage">
+                  {currentMedia.kind === "video" ? (
+                    playingVideo ? (
+                      <iframe
+                        className="video-frame"
+                        src={`https://www.youtube-nocookie.com/embed/${currentMedia.youtubeId}?autoplay=1&rel=0`}
+                        title={currentMedia.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        className="video-poster"
+                        style={{ backgroundImage: `url("${currentMedia.thumb}")` }}
+                        onClick={() => setPlayingVideo(true)}
+                      >
+                        <span className="video-play-btn">
+                          <Play size={28} />
+                        </span>
+                        <span className="video-caption">{currentMedia.title}</span>
+                      </button>
+                    )
+                  ) : (
+                    <figure className="shot-figure">
+                      <img src={currentMedia.url} alt={currentMedia.caption} />
+                      <figcaption>{currentMedia.caption}</figcaption>
+                    </figure>
+                  )}
+                </div>
+
+                {mediaItems.length > 1 && (
+                  <div className="media-thumbs">
+                    {mediaItems.map((item, idx) => (
+                      <button
+                        key={item.kind === "video" ? `yt-${item.youtubeId}` : item.url}
+                        type="button"
+                        className={`media-thumb ${idx === activeMediaIdx ? "active" : ""}`}
+                        style={{
+                          backgroundImage: `url("${item.kind === "video" ? item.thumb : item.url}")`,
+                        }}
+                        onClick={() => {
+                          setActiveMediaIdx(idx);
+                          setPlayingVideo(false);
+                        }}
+                        title={item.kind === "video" ? item.title : item.caption}
+                      >
+                        {item.kind === "video" && (
+                          <span className="thumb-play">
+                            <Play size={14} />
+                          </span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="modal-content">
-              <p>{selected.summary}</p>
+              <div className="about-block">
+                <h4>Sobre este juego</h4>
+                <p className="description-text">{selected.description ?? selected.summary}</p>
+              </div>
+
+              {selected.highlights && selected.highlights.length > 0 && (
+                <div className="highlights-block">
+                  <h4>¿Qué hace y qué ofrece?</h4>
+                  <ul className="highlights-list">
+                    {selected.highlights.map((h) => (
+                      <li key={h}>
+                        <CheckCircle2 size={14} /> <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="trust-row">
                 {selected.trust.hostDigestPresent ? (
                   <span className="badge badge-hash">
@@ -740,6 +861,11 @@ export default function App() {
                     <ExternalLink size={14} /> itch.io
                   </a>
                 )}
+                {selected.trailer && (
+                  <a className="btn btn-ghost" href={selected.trailer.url} target="_blank" rel="noreferrer">
+                    <Film size={14} /> Ver en YouTube
+                  </a>
+                )}
               </div>
               <p className="legal-note">
                 GitArcade tiene licencia MIT únicamente sobre el launcher. {selected.title} pertenece a sus autores y se
@@ -748,7 +874,8 @@ export default function App() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {confirmLaunch && (
         <div className="modal-backdrop" onClick={() => setConfirmLaunch(null)}>

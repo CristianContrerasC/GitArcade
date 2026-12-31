@@ -16,4 +16,4 @@ Cada juego listado en GitArcade conserva su licencia original (por ejemplo `MIT`
 - **GitHub REST / GraphQL API**: metadatos públicos de repositorios, releases y digests `SHA-256` nativos.
 - **Formato interoperable de Release Feeds**: diseñado para compatibilidad con feeds JSON comunitarios (`releases[].assets[]`).
 - **Open Source Games List (`Trilarion/opensourcegames`, `CC0-1.0`)**: referencia técnica opcional para el importador `OSGL` desactivado por defecto en el feed oficial `itch.io + GitHub`.
-- **Dependencias de software**: verificadas automáticamente en CI (`npm` y `cargo-deny` en Rust).
+- **Dependencias de software**: verificadas automáticamente en CI (`npm` y `cargo-deny` en Rust; únicamente licencias permisivas/MIT-compatibles incluyendo `CDLA-Permissive-2.0` para el paquete de certificados raíz TLS `webpki-roots`).

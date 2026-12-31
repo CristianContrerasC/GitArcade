@@ -784,6 +784,62 @@ input {
   margin-top: 2px;
 }
 
+.tech-details {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.45);
+  overflow: hidden;
+}
+
+.tech-details summary,
+.advanced-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tech-details summary::-webkit-details-marker,
+.advanced-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details-body,
+.advanced-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.advanced-panel {
+  padding: 0;
+}
+
+.advanced-summary {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.advanced-body {
+  padding: 18px 20px 20px;
+}
+
+.advanced-body h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
 .modal-close {
   position: absolute;
   top: 12px;

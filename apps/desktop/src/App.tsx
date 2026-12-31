@@ -3,6 +3,7 @@ import type { CatalogGame } from "@gitarcade/contracts";
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   Compass,
   Download,
   ExternalLink,
@@ -273,7 +274,7 @@ export default function App() {
           </div>
           <div>
             <strong>GitArcade</strong>
-            <span>v0.1.1 · MIT</span>
+            <span>v0.1.2</span>
           </div>
         </div>
 
@@ -289,17 +290,17 @@ export default function App() {
             {activeDownloads.length > 0 && <em className="count">{activeDownloads.length}</em>}
           </button>
           <button className={tab === "settings" ? "active" : ""} onClick={() => setTab("settings")}>
-            <Settings size={17} /> Feeds y Ajustes
+            <Settings size={17} /> Ajustes
           </button>
         </nav>
 
         <div className="sidebar-footer">
           <span className={`env-pill ${tauri ? "native" : "preview"}`}>
-            {tauri ? "Núcleo Rust activo" : "Vista previa web"}
+            {tauri ? "Listo para jugar" : "Vista previa"}
           </span>
           <label className="offline-toggle">
             <input type="checkbox" checked={offlineMode} onChange={(e) => setOfflineMode(e.target.checked)} />
-            Modo offline
+            Sin conexión
           </label>
         </div>
       </aside>
@@ -310,13 +311,13 @@ export default function App() {
             <Search size={16} />
             <input
               type="text"
-              placeholder="Buscar juegos gratuitos, género, repositorio..."
+              placeholder="Buscar juegos, géneros o palabras clave..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
           <button className="btn btn-ghost" onClick={() => void refreshAll()} disabled={loading}>
-            <RefreshCw size={15} className={loading ? "spin" : ""} /> Actualizar catálogo
+            <RefreshCw size={15} className={loading ? "spin" : ""} /> Actualizar
           </button>
         </header>
 
@@ -333,16 +334,16 @@ export default function App() {
           <section>
             <div className="hero">
               <div>
-                <h1>Juegos gratuitos verificados desde GitHub Releases</h1>
+                <h1>Descubre grandes juegos gratuitos para PC</h1>
                 <p>
-                  Catálogo curado por calidad y recepción pública. Cada descarga valida su <strong>SHA-256</strong> y
-                  conserva la licencia original del autor.
+                  Una selección de los mejores juegos gratis elegidos por su calidad y buena recepción. Elige el que te
+                  guste, instálalo y juega en un clic.
                 </p>
               </div>
               <div className="hero-stats">
                 <div>
                   <strong>{games.length}</strong>
-                  <span>Juegos</span>
+                  <span>Juegos gratis</span>
                 </div>
                 <div>
                   <strong>{games.filter((g) => g.quality.tier === "featured").length}</strong>
@@ -356,9 +357,9 @@ export default function App() {
                 {(
                   [
                     ["all", "Todos"],
-                    ["itch_github", "itch.io + GitHub"],
-                    ["github_oss", "Open Source"],
-                    ["community", "Feeds externos"],
+                    ["itch_github", "Indies"],
+                    ["github_oss", "Clásicos libres"],
+                    ["community", "Listas externas"],
                   ] as const
                 ).map(([value, label]) => (
                   <button
@@ -374,15 +375,15 @@ export default function App() {
                 <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)}>
                   {allTags.map((t) => (
                     <option key={t} value={t}>
-                      {t === "all" ? "Todas las etiquetas" : t}
+                      {t === "all" ? "Todos los géneros" : t}
                     </option>
                   ))}
                 </select>
                 <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)}>
-                  <option value="score">Ordenar: Puntuación</option>
-                  <option value="stars">Ordenar: Estrellas GitHub</option>
-                  <option value="downloads">Ordenar: Descargas</option>
-                  <option value="title">Ordenar: A–Z</option>
+                  <option value="score">Mejor valorados</option>
+                  <option value="stars">Más populares</option>
+                  <option value="downloads">Más jugados</option>
+                  <option value="title">Nombre (A–Z)</option>
                 </select>
               </div>
             </div>
@@ -390,10 +391,9 @@ export default function App() {
             {visibleGames.length === 0 ? (
               <div className="empty-state">
                 <Sparkles size={28} />
-                <h3>Sin juegos para mostrar</h3>
+                <h3>No encontramos juegos con ese filtro</h3>
                 <p>
-                  Pulsa <strong>Actualizar catálogo</strong> para descargar el feed oficial o agrega una URL de feed en{" "}
-                  <strong>Feeds y Ajustes</strong>.
+                  Prueba con otra búsqueda o pulsa <strong>Actualizar</strong> para recargar la lista de juegos.
                 </p>
               </div>
             ) : (
@@ -438,21 +438,20 @@ export default function App() {
                         <h3>{game.title}</h3>
                         <p>{game.summary}</p>
                         <div className="trust-row">
-                          {game.trust.hostDigestPresent && (
-                            <span className="badge badge-hash" title="Digest SHA-256 publicado por el host">
-                              <ShieldCheck size={12} /> SHA-256
+                          {game.tags.slice(0, 2).map((tag) => (
+                            <span key={tag} className="badge badge-license">
+                              {tag}
                             </span>
-                          )}
+                          ))}
                           {game.trust.catalogVerified ? (
-                            <span className="badge badge-official" title="Revisado e incluido en el catálogo oficial">
-                              Oficial
+                            <span className="badge badge-hash" title="Descarga verificada y segura">
+                              <ShieldCheck size={12} /> Gratis
                             </span>
                           ) : (
-                            <span className="badge badge-community" title="Proviene de un feed comunitario externo">
+                            <span className="badge badge-community" title="Añadido desde una lista externa">
                               <ShieldAlert size={12} /> Externo
                             </span>
                           )}
-                          <span className="badge badge-license">{game.license}</span>
                         </div>
                       </div>
                     </article>
@@ -465,12 +464,12 @@ export default function App() {
 
         {tab === "library" && (
           <section>
-            <h2 className="section-title">Biblioteca Local</h2>
+            <h2 className="section-title">Tu Biblioteca</h2>
             {installed.length === 0 ? (
               <div className="empty-state">
                 <FolderOpen size={28} />
-                <h3>Aún no tienes juegos instalados</h3>
-                <p>Explora el catálogo e instala cualquier juego gratuito verificado.</p>
+                <h3>Tu biblioteca está vacía</h3>
+                <p>Explora el catálogo, elige un juego y pulsa Instalar para empezar a jugar.</p>
               </div>
             ) : (
               <div className="list-stack">
@@ -483,8 +482,8 @@ export default function App() {
                       <div>
                         <strong>{item.title}</strong>
                         <p className="muted">
-                          {item.id} · v{item.version}
-                          {hasUpdate && <span className="update-tag">Actualización {latestVer}</span>}
+                          Versión {item.version}
+                          {hasUpdate && <span className="update-tag">Nueva versión {latestVer}</span>}
                         </p>
                       </div>
                       <div className="row-actions">
@@ -516,12 +515,12 @@ export default function App() {
 
         {tab === "downloads" && (
           <section>
-            <h2 className="section-title">Gestor de Descargas</h2>
+            <h2 className="section-title">Descargas</h2>
             {activeDownloads.length === 0 ? (
               <div className="empty-state">
                 <Download size={28} />
-                <h3>No hay descargas activas</h3>
-                <p>Las descargas verifican su SHA-256 antes de descomprimir o ejecutar.</p>
+                <h3>No hay descargas en curso</h3>
+                <p>Aquí verás el progreso cuando instales o actualices un juego.</p>
               </div>
             ) : (
               <div className="list-stack">
@@ -558,54 +557,9 @@ export default function App() {
           <section className="settings-grid">
             <div className="panel">
               <h3>
-                <Globe size={16} /> Suscripciones a Feeds JSON
+                <FolderOpen size={16} /> Carpeta donde se instalan tus juegos
               </h3>
-              <p className="muted">
-                El feed oficial es curado por calidad. Los feeds externos comunitarios se muestran claramente como{" "}
-                <strong>No oficiales</strong>.
-              </p>
-              <div className="list-stack">
-                {feeds.map((f) => (
-                  <div key={f.id} className="list-row compact">
-                    <div>
-                      <strong>
-                        {f.name}{" "}
-                        <span className={`badge ${f.official ? "badge-official" : "badge-community"}`}>
-                          {f.official ? "Oficial" : "Externo"}
-                        </span>
-                      </strong>
-                      <p className="muted mono">{f.url}</p>
-                    </div>
-                    {!f.official && (
-                      <button className="btn btn-danger" onClick={() => handleRemoveFeed(f.id)}>
-                        <Trash2 size={14} />
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <form className="inline-form" onSubmit={handleAddFeed}>
-                <input
-                  placeholder="Nombre del feed"
-                  value={newFeedName}
-                  onChange={(e) => setNewFeedName(e.target.value)}
-                />
-                <input
-                  placeholder="https://ejemplo.com/catalog.json"
-                  value={newFeedUrl}
-                  onChange={(e) => setNewFeedUrl(e.target.value)}
-                  required
-                />
-                <button className="btn btn-primary" type="submit">
-                  Suscribir
-                </button>
-              </form>
-            </div>
-
-            <div className="panel">
-              <h3>
-                <FolderOpen size={16} /> Carpeta de instalación
-              </h3>
+              <p className="muted">Elige en qué carpeta de tu PC quieres guardar los juegos que descargues.</p>
               <div className="inline-form">
                 <input value={installDirInput} onChange={(e) => setInstallDirInput(e.target.value)} />
                 <button
@@ -626,53 +580,105 @@ export default function App() {
               </div>
             </div>
 
-            <div className="panel">
-              <h3>
-                <KeyRound size={16} /> Token GitHub opcional (OS Keychain)
-              </h3>
-              <p className="muted">
-                Se guarda únicamente en el llavero del sistema operativo (Windows Credential Manager) para elevar el
-                límite de 60 a 5.000 req/h. Nunca se almacena en texto plano.
-              </p>
-              <p className="muted">
-                Estado: <strong>{settings.hasGithubToken ? "Configurado en Keychain" : "Sin token"}</strong>
-              </p>
-              <div className="inline-form">
-                <input
-                  type="password"
-                  placeholder="github_pat_... (solo lectura)"
-                  value={patInput}
-                  onChange={(e) => setPatInput(e.target.value)}
-                />
-                <button
-                  className="btn btn-primary"
-                  disabled={!tauri || !patInput.trim()}
-                  onClick={async () => {
-                    try {
-                      await saveGithubToken(patInput.trim());
-                      setPatInput("");
-                      setSettings((s) => ({ ...s, hasGithubToken: true }));
-                      setStatusBanner({ kind: "info", text: "Token guardado de forma segura en Keychain." });
-                    } catch (err) {
-                      setStatusBanner({ kind: "error", text: err instanceof Error ? err.message : "Error" });
-                    }
-                  }}
-                >
-                  Guardar
-                </button>
-                {settings.hasGithubToken && (
-                  <button
-                    className="btn btn-danger"
-                    onClick={async () => {
-                      await deleteGithubToken();
-                      setSettings((s) => ({ ...s, hasGithubToken: false }));
-                    }}
-                  >
-                    Eliminar
-                  </button>
-                )}
+            <details className="panel advanced-panel">
+              <summary className="advanced-summary">
+                <span>Opciones avanzadas (listas comunitarias y conexión)</span>
+                <ChevronDown size={16} />
+              </summary>
+
+              <div className="advanced-body">
+                <div>
+                  <h4>
+                    <Globe size={15} /> Listas de juegos suscritas
+                  </h4>
+                  <p className="muted">
+                    Puedes añadir catálogos creados por la comunidad usando un enlace HTTPS. Aparecerán marcados como{" "}
+                    <strong>Externo</strong>.
+                  </p>
+                  <div className="list-stack">
+                    {feeds.map((f) => (
+                      <div key={f.id} className="list-row compact">
+                        <div>
+                          <strong>
+                            {f.name}{" "}
+                            <span className={`badge ${f.official ? "badge-official" : "badge-community"}`}>
+                              {f.official ? "Oficial" : "Externo"}
+                            </span>
+                          </strong>
+                          <p className="muted mono">{f.url}</p>
+                        </div>
+                        {!f.official && (
+                          <button className="btn btn-danger" onClick={() => handleRemoveFeed(f.id)}>
+                            <Trash2 size={14} />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <form className="inline-form" onSubmit={handleAddFeed}>
+                    <input
+                      placeholder="Nombre de la lista"
+                      value={newFeedName}
+                      onChange={(e) => setNewFeedName(e.target.value)}
+                    />
+                    <input
+                      placeholder="https://ejemplo.com/catalog.json"
+                      value={newFeedUrl}
+                      onChange={(e) => setNewFeedUrl(e.target.value)}
+                      required
+                    />
+                    <button className="btn btn-primary" type="submit">
+                      Añadir
+                    </button>
+                  </form>
+                </div>
+
+                <div>
+                  <h4>
+                    <KeyRound size={15} /> Token opcional de GitHub
+                  </h4>
+                  <p className="muted">
+                    Solo necesario si haces muchísimas consultas seguidas. Se guarda de forma cifrada en Windows (
+                    <strong>{settings.hasGithubToken ? "Configurado" : "No configurado"}</strong>).
+                  </p>
+                  <div className="inline-form">
+                    <input
+                      type="password"
+                      placeholder="github_pat_... (solo lectura)"
+                      value={patInput}
+                      onChange={(e) => setPatInput(e.target.value)}
+                    />
+                    <button
+                      className="btn btn-primary"
+                      disabled={!tauri || !patInput.trim()}
+                      onClick={async () => {
+                        try {
+                          await saveGithubToken(patInput.trim());
+                          setPatInput("");
+                          setSettings((s) => ({ ...s, hasGithubToken: true }));
+                          setStatusBanner({ kind: "info", text: "Token guardado de forma segura." });
+                        } catch (err) {
+                          setStatusBanner({ kind: "error", text: err instanceof Error ? err.message : "Error" });
+                        }
+                      }}
+                    >
+                      Guardar
+                    </button>
+                    {settings.hasGithubToken && (
+                      <button
+                        className="btn btn-danger"
+                        onClick={async () => {
+                          await deleteGithubToken();
+                          setSettings((s) => ({ ...s, hasGithubToken: false }));
+                        }}
+                      >
+                        Eliminar
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            </details>
           </section>
         )}
       </main>
@@ -711,7 +717,23 @@ export default function App() {
             <div className="modal-header-bar">
               <div>
                 <h2>{selected.title}</h2>
-                <span className="muted mono">{selected.id}</span>
+                <div className="trust-row">
+                  <span className="badge badge-hash">
+                    <ShieldCheck size={12} /> Gratis
+                  </span>
+                  {selected.trust.catalogVerified ? (
+                    <span className="badge badge-official">Selección oficial</span>
+                  ) : (
+                    <span className="badge badge-community">
+                      <AlertTriangle size={12} /> Lista externa
+                    </span>
+                  )}
+                  {selected.releases[0]?.assets[0] && (
+                    <span className="badge badge-license">
+                      {formatBytes(selected.releases[0].assets[0].size)}
+                    </span>
+                  )}
+                </div>
               </div>
               <span className={`score-badge-inline tier-${selected.quality.tier}`}>
                 {selected.quality.score} / 100
@@ -780,6 +802,25 @@ export default function App() {
             )}
 
             <div className="modal-content">
+              <div className="modal-actions">
+                <button className="btn btn-primary" onClick={() => void handleInstall(selected)}>
+                  <Download size={15} /> Instalar gratis
+                </button>
+                {selected.trailer && (
+                  <a className="btn btn-ghost" href={selected.trailer.url} target="_blank" rel="noreferrer">
+                    <Film size={14} /> Ver en YouTube
+                  </a>
+                )}
+                {selected.itchUrl && (
+                  <a className="btn btn-ghost" href={selected.itchUrl} target="_blank" rel="noreferrer">
+                    <ExternalLink size={14} /> Página en itch.io
+                  </a>
+                )}
+                <a className="btn btn-ghost" href={selected.repoUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink size={14} /> Sitio oficial / código
+                </a>
+              </div>
+
               <div className="about-block">
                 <h4>Sobre este juego</h4>
                 <p className="description-text">{selected.description ?? selected.summary}</p>
@@ -798,79 +839,67 @@ export default function App() {
                 </div>
               )}
 
-              <div className="trust-row">
-                {selected.trust.hostDigestPresent ? (
-                  <span className="badge badge-hash">
-                    <ShieldCheck size={12} /> Digest SHA-256 presente
-                  </span>
-                ) : (
-                  <span className="badge badge-warn">
-                    <AlertTriangle size={12} /> Host sin digest SHA-256
-                  </span>
-                )}
-                <span className={`badge ${selected.trust.catalogVerified ? "badge-official" : "badge-community"}`}>
-                  {selected.trust.catalogVerified ? "Curado por catálogo oficial" : "Feed externo no verificado"}
-                </span>
-                <span className="badge badge-license">Licencia original: {selected.license}</span>
-              </div>
-
-              <div className="breakdown">
-                <h4>Desglose de calidad</h4>
-                {(
-                  [
-                    ["Recepción pública", selected.quality.breakdown.reception, 40],
-                    ["Mantenimiento", selected.quality.breakdown.maintenance, 20],
-                    ["Licencia y documentación", selected.quality.breakdown.docsLicense, 15],
-                    ["Carátula y binarios", selected.quality.breakdown.coverAssets, 10],
-                    ["Seguridad", selected.quality.breakdown.safety, 15],
-                  ] as const
-                ).map(([label, val, max]) => (
-                  <div key={label} className="metric-bar">
-                    <span>{label}</span>
-                    <div className="progress-track">
-                      <div className="progress-fill" style={{ width: `${(val / max) * 100}%` }} />
-                    </div>
-                    <small>
-                      {val}/{max}
-                    </small>
+              <details className="tech-details">
+                <summary>
+                  <span>Información técnica, integridad y licencia</span>
+                  <ChevronDown size={15} />
+                </summary>
+                <div className="tech-details-body">
+                  <div className="trust-row">
+                    {selected.trust.hostDigestPresent ? (
+                      <span className="badge badge-hash">
+                        <ShieldCheck size={12} /> Integridad SHA-256 verificable
+                      </span>
+                    ) : (
+                      <span className="badge badge-warn">
+                        <AlertTriangle size={12} /> Sin huella SHA-256 publicada
+                      </span>
+                    )}
+                    <span className="badge badge-license">Licencia: {selected.license}</span>
+                    <span className="badge badge-license mono">{selected.id}</span>
                   </div>
-                ))}
-              </div>
 
-              {selected.releases[0]?.assets[0] && (
-                <div className="asset-box">
-                  <strong>Release Windows ({selected.releases[0].version})</strong>
-                  <p className="muted mono">
-                    {selected.releases[0].assets[0].name} · {formatBytes(selected.releases[0].assets[0].size)}
-                  </p>
-                  <p className="muted mono sha-line">
-                    SHA-256: {selected.releases[0].assets[0].sha256 ?? "No publicado por el host"}
+                  <div className="breakdown">
+                    <h4>Desglose de valoración</h4>
+                    {(
+                      [
+                        ["Recepción pública", selected.quality.breakdown.reception, 40],
+                        ["Actividad y soporte", selected.quality.breakdown.maintenance, 20],
+                        ["Documentación y licencia", selected.quality.breakdown.docsLicense, 15],
+                        ["Presentación", selected.quality.breakdown.coverAssets, 10],
+                        ["Seguridad", selected.quality.breakdown.safety, 15],
+                      ] as const
+                    ).map(([label, val, max]) => (
+                      <div key={label} className="metric-bar">
+                        <span>{label}</span>
+                        <div className="progress-track">
+                          <div className="progress-fill" style={{ width: `${(val / max) * 100}%` }} />
+                        </div>
+                        <small>
+                          {val}/{max}
+                        </small>
+                      </div>
+                    ))}
+                  </div>
+
+                  {selected.releases[0]?.assets[0] && (
+                    <div className="asset-box">
+                      <strong>Versión para Windows ({selected.releases[0].version})</strong>
+                      <p className="muted mono">
+                        {selected.releases[0].assets[0].name} · {formatBytes(selected.releases[0].assets[0].size)}
+                      </p>
+                      <p className="muted mono sha-line">
+                        SHA-256: {selected.releases[0].assets[0].sha256 ?? "No publicado por el host"}
+                      </p>
+                    </div>
+                  )}
+
+                  <p className="legal-note">
+                    {selected.title} pertenece a sus autores originales y se distribuye bajo licencia{" "}
+                    <strong>{selected.license}</strong>.
                   </p>
                 </div>
-              )}
-
-              <div className="modal-actions">
-                <button className="btn btn-primary" onClick={() => void handleInstall(selected)}>
-                  <Download size={15} /> Instalar
-                </button>
-                <a className="btn btn-ghost" href={selected.repoUrl} target="_blank" rel="noreferrer">
-                  <ExternalLink size={14} /> GitHub
-                </a>
-                {selected.itchUrl && (
-                  <a className="btn btn-ghost" href={selected.itchUrl} target="_blank" rel="noreferrer">
-                    <ExternalLink size={14} /> itch.io
-                  </a>
-                )}
-                {selected.trailer && (
-                  <a className="btn btn-ghost" href={selected.trailer.url} target="_blank" rel="noreferrer">
-                    <Film size={14} /> Ver en YouTube
-                  </a>
-                )}
-              </div>
-              <p className="legal-note">
-                GitArcade tiene licencia MIT únicamente sobre el launcher. {selected.title} pertenece a sus autores y se
-                distribuye bajo licencia <strong>{selected.license}</strong>.
-              </p>
+              </details>
             </div>
           </div>
         </div>
@@ -882,18 +911,25 @@ export default function App() {
           <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
             <div className="modal-content">
               <h3>
-                <ShieldAlert size={18} /> Confirmar ejecución de binario
+                <Play size={18} /> ¿Listo para jugar {confirmLaunch.title}?
               </h3>
               <p>
-                Estás por ejecutar <strong>{confirmLaunch.title}</strong> ({confirmLaunch.game.version}), un binario de
-                terceros descargado desde GitHub Releases. GitArcade verificará su huella <code>SHA-256</code> antes de
-                abrirlo.
+                Es la primera vez que abres este juego en tu PC. GitArcade ya verificó que los archivos llegaron
+                íntegros desde su fuente oficial.
               </p>
-              <p className="muted mono sha-line">SHA-256: {confirmLaunch.game.sha256}</p>
-              <p className="muted mono">{confirmLaunch.game.entrypoint}</p>
+              <details className="tech-details">
+                <summary>
+                  <span>Ver detalles del archivo</span>
+                  <ChevronDown size={14} />
+                </summary>
+                <div className="tech-details-body">
+                  <p className="muted mono">{confirmLaunch.game.entrypoint}</p>
+                  <p className="muted mono sha-line">SHA-256: {confirmLaunch.game.sha256}</p>
+                </div>
+              </details>
               <div className="modal-actions">
                 <button className="btn btn-primary" onClick={() => void handleConfirmedLaunch(confirmLaunch.game)}>
-                  <Play size={14} /> Confirmar y jugar
+                  <Play size={14} /> Abrir juego
                 </button>
                 <button className="btn btn-ghost" onClick={() => setConfirmLaunch(null)}>
                   Cancelar

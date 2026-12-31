@@ -34,18 +34,23 @@ import {
 } from "./lib/catalog";
 import {
   cancelDownload,
+  checkAppUpdate,
   deleteGithubToken,
   downloadAndInstall,
   fetchRemoteFeed,
   getClientSettings,
+  installAppUpdate,
   isTauriRuntime,
   launchGame,
   listInstalled,
+  onAppUpdateProgress,
   onDownloadProgress,
   saveGithubToken,
   setInstallDir,
   uninstallGame,
   verifyIntegrity,
+  type AppUpdateInfo,
+  type AppUpdateProgress,
   type ClientSettings,
   type DownloadProgress,
   type InstalledGame,
@@ -87,6 +92,9 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [statusBanner, setStatusBanner] = useState<{ kind: "info" | "warn" | "error"; text: string } | null>(null);
   const [offlineMode, setOfflineMode] = useState(false);
+  const [appUpdate, setAppUpdate] = useState<AppUpdateInfo | null>(null);
+  const [updateProgress, setUpdateProgress] = useState<AppUpdateProgress | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
 
   const [query, setQuery] = useState("");
   const [sourceFilter, setSourceFilter] = useState<"all" | "itch_github" | "github_oss" | "community">("all");
@@ -157,19 +165,59 @@ export default function App() {
     }
   }
 
+  async function handleCheckAppUpdate(silent = false) {
+    if (!tauri || offlineMode) return;
+    setCheckingUpdate(true);
+    try {
+      const info = await checkAppUpdate();
+      setAppUpdate(info);
+      if (!silent && info && !info.updateAvailable) {
+        setStatusBanner({ kind: "info", text: `Ya tienes la última versión de GitArcade (v${info.currentVersion}).` });
+      }
+    } catch (err) {
+      if (!silent) {
+        setStatusBanner({
+          kind: "warn",
+          text: err instanceof Error ? err.message : "No se pudo comprobar si hay actualizaciones.",
+        });
+      }
+    } finally {
+      setCheckingUpdate(false);
+    }
+  }
+
+  async function handleInstallAppUpdate() {
+    if (!appUpdate?.updateAvailable) return;
+    try {
+      await installAppUpdate(appUpdate);
+    } catch (err) {
+      setUpdateProgress(null);
+      setStatusBanner({
+        kind: "error",
+        text: err instanceof Error ? err.message : "No se pudo instalar la actualización.",
+      });
+    }
+  }
+
   useEffect(() => {
     void refreshAll();
-    let cleanup: (() => void) | undefined;
+    void handleCheckAppUpdate(true);
+    let cleanupDl: (() => void) | undefined;
+    let cleanupUpd: (() => void) | undefined;
     void onDownloadProgress((prog) => {
       setProgressMap((prev) => ({ ...prev, [prog.slug]: prog }));
       if (prog.stage === "done") {
         void listInstalled().then(setInstalled);
       }
     }).then((unlisten) => {
-      cleanup = unlisten;
+      cleanupDl = unlisten;
+    });
+    void onAppUpdateProgress((prog) => setUpdateProgress(prog)).then((unlisten) => {
+      cleanupUpd = unlisten;
     });
     return () => {
-      cleanup?.();
+      cleanupDl?.();
+      cleanupUpd?.();
     };
   }, []);
 
@@ -274,7 +322,7 @@ export default function App() {
           </div>
           <div>
             <strong>GitArcade</strong>
-            <span>v0.1.2</span>
+            <span>v0.1.3</span>
           </div>
         </div>
 
@@ -320,6 +368,32 @@ export default function App() {
             <RefreshCw size={15} className={loading ? "spin" : ""} /> Actualizar
           </button>
         </header>
+
+        {appUpdate?.updateAvailable && (
+          <div className="banner banner-update">
+            <div>
+              <strong>¡Nueva versión de GitArcade disponible (v{appUpdate.latestVersion})!</strong>
+              {updateProgress ? (
+                <p className="muted">
+                  {updateProgress.stage === "launching"
+                    ? "Abriendo instalador..."
+                    : `Descargando: ${formatBytes(updateProgress.downloadedBytes)} / ${formatBytes(
+                        updateProgress.totalBytes || appUpdate.sizeBytes,
+                      )}`}
+                </p>
+              ) : (
+                <p className="muted">Actualiza desde aquí sin volver a descargar manualmente.</p>
+              )}
+            </div>
+            <button
+              className="btn btn-primary"
+              disabled={Boolean(updateProgress)}
+              onClick={() => void handleInstallAppUpdate()}
+            >
+              <Download size={14} /> {updateProgress ? "Actualizando..." : "Actualizar ahora"}
+            </button>
+          </div>
+        )}
 
         {statusBanner && (
           <div className={`banner banner-${statusBanner.kind}`}>
@@ -555,6 +629,36 @@ export default function App() {
 
         {tab === "settings" && (
           <section className="settings-grid">
+            <div className="panel">
+              <h3>
+                <RefreshCw size={16} /> Actualizaciones de GitArcade
+              </h3>
+              <p className="muted">
+                Versión instalada: <strong>v0.1.3</strong>.{" "}
+                {appUpdate?.updateAvailable
+                  ? `Hay una nueva versión disponible (v${appUpdate.latestVersion}).`
+                  : "GitArcade busca actualizaciones automáticamente al abrirse."}
+              </p>
+              <div className="row-actions" style={{ marginTop: 10 }}>
+                <button
+                  className="btn btn-ghost"
+                  disabled={!tauri || checkingUpdate}
+                  onClick={() => void handleCheckAppUpdate(false)}
+                >
+                  <RefreshCw size={14} className={checkingUpdate ? "spin" : ""} /> Buscar actualizaciones
+                </button>
+                {appUpdate?.updateAvailable && (
+                  <button
+                    className="btn btn-primary"
+                    disabled={Boolean(updateProgress)}
+                    onClick={() => void handleInstallAppUpdate()}
+                  >
+                    <Download size={14} /> Actualizar a v{appUpdate.latestVersion}
+                  </button>
+                )}
+              </div>
+            </div>
+
             <div className="panel">
               <h3>
                 <FolderOpen size={16} /> Carpeta donde se instalan tus juegos

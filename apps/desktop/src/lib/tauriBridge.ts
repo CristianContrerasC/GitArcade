@@ -128,6 +128,47 @@ export async function uninstallGame(slug: string): Promise<void> {
   await invoke("uninstall_game", { slug });
 }
 
+export interface AppUpdateInfo {
+  updateAvailable: boolean;
+  currentVersion: string;
+  latestVersion: string;
+  releaseNotes: string;
+  downloadUrl: string | null;
+  expectedSha256: string | null;
+  sizeBytes: number;
+  releaseUrl: string;
+}
+
+export interface AppUpdateProgress {
+  stage: "downloading" | "launching";
+  downloadedBytes: number;
+  totalBytes: number;
+  message?: string;
+}
+
+export async function checkAppUpdate(): Promise<AppUpdateInfo | null> {
+  if (!isTauriRuntime()) return null;
+  return invoke<AppUpdateInfo>("check_app_update");
+}
+
+export async function installAppUpdate(info: AppUpdateInfo): Promise<void> {
+  if (!isTauriRuntime() || !info.downloadUrl || !info.expectedSha256) {
+    throw new Error("No hay una actualización descargable disponible.");
+  }
+  await invoke("install_app_update", {
+    downloadUrl: info.downloadUrl,
+    expectedSha256: info.expectedSha256,
+    version: info.latestVersion,
+  });
+}
+
+export async function onAppUpdateProgress(
+  handler: (progress: AppUpdateProgress) => void,
+): Promise<UnlistenFn> {
+  if (!isTauriRuntime()) return () => {};
+  return listen<AppUpdateProgress>("app-update-progress", (event) => handler(event.payload));
+}
+
 export async function onDownloadProgress(
   handler: (progress: DownloadProgress) => void,
 ): Promise<UnlistenFn> {

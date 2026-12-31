@@ -2,6 +2,7 @@ mod downloader;
 mod launcher;
 mod registry;
 mod security;
+mod updater;
 
 use std::collections::HashMap;
 use std::fs;
@@ -16,12 +17,14 @@ use downloader::{build_safe_http_client, download_and_install_game, InstallReque
 use launcher::validate_and_spawn;
 use registry::{InstalledGame, LocalRegistry};
 use security::{ensure_contained, validate_remote_url, verify_sha256};
+use updater::{check_for_update, download_and_launch_installer, AppUpdateInfo};
 
 const KEYRING_SERVICE: &str = "dev.gitarcade.launcher";
 const KEYRING_USER: &str = "github-pat";
 
 struct AppState {
     registry: LocalRegistry,
+    data_dir: PathBuf,
     default_install_root: PathBuf,
     active_cancels: Mutex<HashMap<String, CancellationToken>>,
 }
@@ -241,6 +244,22 @@ fn uninstall_game(state: State<'_, AppState>, slug: String) -> Result<(), String
     Ok(())
 }
 
+#[tauri::command]
+async fn check_app_update() -> Result<AppUpdateInfo, String> {
+    check_for_update().await
+}
+
+#[tauri::command]
+async fn install_app_update(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    download_url: String,
+    expected_sha256: String,
+    version: String,
+) -> Result<(), String> {
+    download_and_launch_installer(&app, &state.data_dir, &download_url, &expected_sha256, &version).await
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -249,6 +268,7 @@ pub fn run() {
             fs::create_dir_all(&data_dir)?;
             let state = AppState {
                 registry: LocalRegistry::new(data_dir.join("registry.json")),
+                data_dir: data_dir.clone(),
                 default_install_root: data_dir.join("library"),
                 active_cancels: Mutex::new(HashMap::new()),
             };
@@ -267,6 +287,8 @@ pub fn run() {
             verify_integrity,
             launch_game,
             uninstall_game,
+            check_app_update,
+            install_app_update,
         ])
         .run(tauri::generate_context!())
         .expect("error while running GitArcade");

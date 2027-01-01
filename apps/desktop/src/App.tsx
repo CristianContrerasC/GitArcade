@@ -51,6 +51,7 @@ import {
   listInstalled,
   onAppUpdateProgress,
   onDownloadProgress,
+  openExternal,
   saveGithubToken,
   setInstallDir,
   uninstallGame,
@@ -314,10 +315,22 @@ export default function App() {
     }
   }
 
+  async function handleOpenExternal(url?: string) {
+    if (!url) return;
+    try {
+      await openExternal(url);
+    } catch (err) {
+      setStatusBanner({
+        kind: "error",
+        text: err instanceof Error ? err.message : "No se pudo abrir el enlace en el navegador.",
+      });
+    }
+  }
+
   async function handleInstall(game: CatalogGame) {
     setStatusBanner(null);
     if (isWebPlayable(game) && game.playUrl) {
-      window.open(game.playUrl, "_blank", "noopener,noreferrer");
+      await handleOpenExternal(game.playUrl);
       return;
     }
     try {
@@ -418,7 +431,7 @@ export default function App() {
           </span>
           <span className="guide-wordmark">
             <strong>GitArcade</strong>
-            <small>v0.2.1</small>
+            <small>v0.2.2</small>
           </span>
         </button>
 
@@ -566,14 +579,13 @@ export default function App() {
 
                   <div className="hero-actions">
                     {isWebPlayable(spotlightGame) ? (
-                      <a
+                      <button
+                        type="button"
                         className="btn btn-hero btn-web-play"
-                        href={spotlightGame.playUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                        onClick={() => void handleOpenExternal(spotlightGame.playUrl)}
                       >
                         <Play size={16} /> Jugar ahora (Web)
-                      </a>
+                      </button>
                     ) : spotlightInstalled ? (
                       <button
                         className="btn btn-hero"
@@ -616,26 +628,45 @@ export default function App() {
                           onKeyDown={(e) => handleTileKeyNav(e, quickRibbonGames, idx)}
                           style={{ animationDelay: `${idx * 45}ms` }}
                         >
-                          <div
-                            className="tile-art"
-                            style={
-                              game.cover.url
-                                ? { backgroundImage: `url("${game.cover.url}")` }
-                                : { background: gradientForSlug(game.slug) }
-                            }
-                          >
-                            {!game.cover.url && (
-                              <span className="cover-monogram">{game.title.slice(0, 2).toUpperCase()}</span>
+                          <div className="ribbon-inner">
+                            <div
+                              className="tile-art"
+                              style={
+                                game.cover.url
+                                  ? { backgroundImage: `url("${game.cover.url}")` }
+                                  : { background: gradientForSlug(game.slug) }
+                              }
+                            >
+                              {!game.cover.url && (
+                                <span className="cover-monogram">{game.title.slice(0, 2).toUpperCase()}</span>
+                              )}
+                            </div>
+                            <div className="tile-gloss" />
+                            {idx === 0 && (
+                              <span className="ribbon-flag">
+                                <Star size={11} /> Top
+                              </span>
                             )}
-                          </div>
-                          <div className="tile-gloss" />
-                          <div className="tile-scrim">
-                            <span className="tile-title">{game.title}</span>
-                            {isWebPlayable(game) ? (
-                              <span className="tile-dot-web">Web gratis</span>
-                            ) : isInst ? (
-                              <span className="tile-dot-installed">Instalado</span>
-                            ) : null}
+                            <span className="ribbon-score">{game.quality.score}</span>
+                            <div className="ribbon-info">
+                              <span className="ribbon-genre">{game.tags[0]}</span>
+                              <strong className="ribbon-title">{game.title}</strong>
+                              <span className="ribbon-cta">
+                                {isWebPlayable(game) ? (
+                                  <>
+                                    <Globe size={12} /> Jugar en web
+                                  </>
+                                ) : isInst ? (
+                                  <>
+                                    <Play size={12} /> Jugar
+                                  </>
+                                ) : (
+                                  <>
+                                    <Download size={12} /> Ver y descargar
+                                  </>
+                                )}
+                              </span>
+                            </div>
                           </div>
                         </button>
                       );
@@ -943,7 +974,7 @@ export default function App() {
                 <RefreshCw size={16} /> Actualizaciones de GitArcade
               </h3>
               <p className="muted">
-                Versión instalada: <strong>v0.2.1</strong>.{" "}
+                Versión instalada: <strong>v0.2.2</strong>.{" "}
                 {appUpdate?.updateAvailable
                   ? `Hay una nueva versión disponible (v${appUpdate.latestVersion}).`
                   : "GitArcade busca actualizaciones automáticamente al abrirse."}
@@ -1228,14 +1259,13 @@ export default function App() {
                 <div className="modal-content">
                   <div className="modal-actions">
                     {selectedWebPlayable ? (
-                      <a
+                      <button
+                        type="button"
                         className="btn btn-hero btn-web-play"
-                        href={selected.playUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                        onClick={() => void handleOpenExternal(selected.playUrl)}
                       >
                         <Play size={15} /> Jugar ahora (Web)
-                      </a>
+                      </button>
                     ) : selectedLocal ? (
                       <button
                         className="btn btn-hero"
@@ -1252,19 +1282,31 @@ export default function App() {
                       </button>
                     )}
                     {selected.trailer && (
-                      <a className="btn btn-glass" href={selected.trailer.url} target="_blank" rel="noreferrer">
+                      <button
+                        type="button"
+                        className="btn btn-glass"
+                        onClick={() => void handleOpenExternal(selected.trailer?.url)}
+                      >
                         <Film size={14} /> Ver en YouTube
-                      </a>
+                      </button>
                     )}
                     {selected.itchUrl && (
-                      <a className="btn btn-glass" href={selected.itchUrl} target="_blank" rel="noreferrer">
+                      <button
+                        type="button"
+                        className="btn btn-glass"
+                        onClick={() => void handleOpenExternal(selected.itchUrl)}
+                      >
                         <ExternalLink size={14} /> Página en itch.io
-                      </a>
+                      </button>
                     )}
                     {selected.repoUrl && selected.repoUrl !== selected.playUrl && (
-                      <a className="btn btn-glass" href={selected.repoUrl} target="_blank" rel="noreferrer">
+                      <button
+                        type="button"
+                        className="btn btn-glass"
+                        onClick={() => void handleOpenExternal(selected.repoUrl)}
+                      >
                         <ExternalLink size={14} /> {selected.repo ? "Sitio oficial / código" : "Sitio oficial"}
-                      </a>
+                      </button>
                     )}
                   </div>
 

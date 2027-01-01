@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Minimal capability set for GitArcade (no generic shell or arbitrary fs access).",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "opener:default"]
 }

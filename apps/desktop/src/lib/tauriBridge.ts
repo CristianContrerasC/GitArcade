@@ -1,6 +1,7 @@
 import type { CatalogFeed, CatalogGame } from "@gitarcade/contracts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 export interface InstalledGame {
   id: string;
@@ -30,6 +31,23 @@ export interface ClientSettings {
 
 export function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+}
+
+export async function openExternal(url: string): Promise<void> {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("Enlace no válido.");
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error("Solo se permiten enlaces seguros (HTTPS).");
+  }
+  if (isTauriRuntime()) {
+    await openUrl(parsed.toString());
+    return;
+  }
+  window.open(parsed.toString(), "_blank", "noopener,noreferrer");
 }
 
 export async function listInstalled(): Promise<InstalledGame[]> {

@@ -1,0 +1,20 @@
+{
+  "slug": "enigma",
+  "title": "Enigma",
+  "summary": "Juego de puzles de lógica y destreza donde manejas una canica para emparejar piedras de colores superando trampas, láseres y laberintos.",
+  "description": "Inspirado en los clásicos de habilidad e ingenio, Enigma te propone recorrer centenares de niveles repletos de mecanismos, espejos, interruptores y zonas ocultas. Descubre parejas de piedras del mismo color antes de que el entorno te detenga mientras cada escenario introduce nuevas físicas y acertijos que combinan observación y reflejos.",
+  "highlights": [
+    "Cientos de niveles con trampas, láseres y acertijos variados",
+    "Control ágil con ratón centrado en la precisión y el ritmo",
+    "Curva de dificultad progresiva para sesiones cortas o largas",
+    "Experiencia clásica de ingenio completamente gratuita"
+  ],
+  "provider": "github",
+  "repo": "Enigma-Game/Enigma",
+  "sourceMode": "github_oss",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["puzle", "logica", "habilidad", "indie"],
+  "coverFallbackUrl": "https://opengraph.githubassets.com/1/Enigma-Game/Enigma",
+  "preferredAssetPattern": "windows10\\.zip$"
+}

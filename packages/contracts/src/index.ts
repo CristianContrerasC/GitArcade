@@ -193,6 +193,45 @@ export type AppErrorCode =
   | "NOT_FOUND"
   | "CANCELLED";
 
+export type BlacklistCategory =
+  | "archived_repo"
+  | "proprietary_assets"
+  | "non_commercial_or_paid"
+  | "unauthorized_mirror"
+  | "ip_trademark_risk"
+  | "missing_windows_release"
+  | "unverified_license"
+  | "admin_block";
+
+export interface BlacklistPolicy {
+  reviewIntervalDays: 30;
+  autoUnblockAllowed: false;
+  approvalAuthority: "gran-administrador";
+  adminHandle: string;
+  summary: string;
+}
+
+export interface BlacklistEntry {
+  slug: string;
+  title: string;
+  repo?: string;
+  category: BlacklistCategory;
+  reason: string;
+  positiveChangeCriteria: string;
+  addedBy: string;
+  addedAt: string;
+  lastCheckedAt: string;
+  nextReviewAt: string;
+  positiveChangeDetected: boolean;
+  adminNotes?: string;
+}
+
+export interface CatalogBlacklist {
+  schemaVersion: 1;
+  policy: BlacklistPolicy;
+  entries: BlacklistEntry[];
+}
+
 export function canonicalGameId(provider: ProviderId, repoOrSlug: string): string {
   return `${provider}:${repoOrSlug}`;
 }

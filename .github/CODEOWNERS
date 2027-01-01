@@ -3,3 +3,5 @@
 /packages/contracts/ @CristianContrerasC
 /.github/ @CristianContrerasC
 /apps/desktop/src-tauri/ @CristianContrerasC
+/catalog/blacklist.json @CristianContrerasC
+/AGENTS.md @CristianContrerasC

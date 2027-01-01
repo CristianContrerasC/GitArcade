@@ -1,0 +1,21 @@
+{
+  "slug": "triplea",
+  "title": "TripleA",
+  "summary": "Juego de estrategia por turnos y motor de tablero táctico con mapas históricos y de fantasía para jugar contra la IA o en grupo.",
+  "description": "TripleA lleva la experiencia de los grandes juegos de mesa de estrategia directamente a tu pantalla. Planifica movimientos, gestiona territorios y coordina tus unidades por turnos en campañas inspiradas en conflictos históricos y mundos de ficción, enfrentándote a rivales controlados por el ordenador o a amigos en partidas multijugador.",
+  "highlights": [
+    "Estrategia por turnos con espíritu clásico de juego de mesa",
+    "Modos para un jugador contra la IA y partidas multijugador",
+    "Amplia variedad de mapas y escenarios tácticos descargables",
+    "Actualizaciones frecuentes y acceso completamente gratuito"
+  ],
+  "provider": "github",
+  "repo": "triplea-game/triplea",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://triplea-game.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["estrategia", "tablero", "turn-based", "indie"],
+  "coverFallbackUrl": "https://opengraph.githubassets.com/1/triplea-game/triplea",
+  "preferredAssetPattern": "windows-64bit\\.exe$"
+}

@@ -12,6 +12,7 @@ import {
   type QualityPolicy,
 } from "@gitarcade/contracts";
 import { selectWindowsAssets, type GitHubReleaseAssetRaw } from "./assets.js";
+import { isEntryBlacklisted, loadBlacklist, runBlacklistReview } from "./blacklist-review.js";
 import { GitHubApiClient } from "./github-client.js";
 import { evaluateQuality } from "./scorer.js";
 import { fetchOsglCandidates, isOsglEnabled } from "./importers/osgl.js";
@@ -348,8 +349,26 @@ async function run(): Promise<void> {
   const args = new Set(process.argv.slice(2));
   const dryRun = args.has("--dry-run");
   const validateOnly = args.has("--validate-only");
+  const reviewBlacklist = args.has("--review-blacklist");
+  const forceReview = args.has("--force-review");
   const repoRoot = findRepoRoot();
   const outDir = path.join(repoRoot, "dist-catalog");
+
+  const blacklist = loadBlacklist(repoRoot);
+
+  if (reviewBlacklist) {
+    const client = new GitHubApiClient({
+      token: process.env.GITHUB_TOKEN,
+      cachePath: path.join(repoRoot, ".gitarcade-data", "etag-cache.json"),
+    });
+    const review = await runBlacklistReview(client, blacklist, { force: forceReview });
+    client.saveCache();
+    console.log(review.markdownReport);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${review.markdownReport}\n`, "utf8");
+    }
+    return;
+  }
 
   const policy = JSON.parse(
     fs.readFileSync(path.join(repoRoot, "packages", "contracts", "quality-policy.json"), "utf8"),
@@ -361,10 +380,22 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
+  const blacklistedViolations = entries
+    .map((entry) => ({ entry, hit: isEntryBlacklisted(entry, blacklist) }))
+    .filter((x) => Boolean(x.hit));
+  if (blacklistedViolations.length > 0) {
+    for (const v of blacklistedViolations) {
+      console.error(
+        `BLACKLIST_VIOLATION: "${v.entry.slug}" (${v.entry.repo ?? "no-repo"}) is blocked in catalog/blacklist.json (${v.hit?.category}). Only ${blacklist.policy.adminHandle} may authorize removal.`,
+      );
+    }
+    process.exit(1);
+  }
+
   if (validateOnly || dryRun) {
     const games = entries.map((e) => buildOfflineDryRunGame(e, policy));
     console.log(
-      `Ingestion ${validateOnly ? "validate-only" : "dry-run"} OK: ${games.length} entries checked (zero network clone).`,
+      `Ingestion ${validateOnly ? "validate-only" : "dry-run"} OK: ${games.length} entries checked (zero network clone, ${blacklist.entries.length} blacklist entries respected).`,
     );
     return;
   }

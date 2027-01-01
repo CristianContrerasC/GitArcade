@@ -1,0 +1,26 @@
+name: Blacklist 30-Day Review (Read-Only)
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Check Blacklisted Games for Positive Changes (Admin Approval Required)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run validate:contracts && npm run build -w @gitarcade/contracts && npm run build -w @gitarcade/ingestion
+      - name: Run read-only 30-day blacklist review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run review:blacklist -w @gitarcade/ingestion -- --force-review

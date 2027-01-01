@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { GameEntry, QualityPolicy } from "@gitarcade/contracts";
 import { parseGitHubDigest, selectWindowsAssets } from "./assets.js";
+import { evaluateBlacklistRepoSignal, isEntryBlacklisted } from "./blacklist-review.js";
 import { buildOfflineDryRunGame, ingestEntry } from "./cli.js";
 import { GitHubApiClient } from "./github-client.js";
 import { evaluateQuality } from "./scorer.js";
@@ -321,4 +322,84 @@ test("ingestEntry handles web_playable for both provider web and provider github
   assert.equal(dryRunWeb.id, "web:conchetufight");
   assert.equal(dryRunWeb.playUrl, "https://conchetufight.cl/jugar/");
   assert.equal(dryRunWeb.quality.tier, "featured");
+});
+
+test("blacklist review enforces manual Gran Administrador approval and never auto-unblocks", () => {
+  const blacklist = {
+    schemaVersion: 1 as const,
+    policy: {
+      reviewIntervalDays: 30 as const,
+      autoUnblockAllowed: false as const,
+      approvalAuthority: "gran-administrador" as const,
+      adminHandle: "@CristianContrerasC",
+      summary: "Revisión cada 30 días. Solo el Gran Administrador puede desbloquear entradas.",
+    },
+    entries: [
+      {
+        slug: "lucas-chess",
+        title: "Lucas Chess R",
+        repo: "lukasmonk/lucaschessR2",
+        category: "archived_repo" as const,
+        reason: "Repositorio archivado en solo lectura.",
+        positiveChangeCriteria: "Desarchivado oficial con release Windows activo y SHA-256.",
+        addedBy: "gran-administrador",
+        addedAt: "2027-01-01T17:16:12Z",
+        lastCheckedAt: "2027-01-01T17:16:12Z",
+        nextReviewAt: "2027-01-31T17:16:12Z",
+        positiveChangeDetected: false,
+      },
+      {
+        slug: "vvvvvv",
+        title: "VVVVVV",
+        repo: "TerryCavanagh/VVVVVV",
+        category: "non_commercial_or_paid" as const,
+        reason: "Licencia no comercial y data.zip propietario.",
+        positiveChangeCriteria: "Re-licenciamiento libre oficial completo.",
+        addedBy: "gran-administrador",
+        addedAt: "2027-01-01T17:16:12Z",
+        lastCheckedAt: "2027-01-01T17:16:12Z",
+        nextReviewAt: "2027-01-31T17:16:12Z",
+        positiveChangeDetected: false,
+      },
+    ],
+  };
+
+  const hit = isEntryBlacklisted(
+    { slug: "lucas-chess-alt", repo: "LukasMonk/LucasChessR2" },
+    blacklist,
+  );
+  assert.equal(hit?.slug, "lucas-chess");
+
+  const stillArchived = evaluateBlacklistRepoSignal(blacklist.entries[0], {
+    archived: true,
+    disabled: false,
+    licenseSpdx: "GPL-3.0",
+    windowsAssetsCount: 2,
+    daysSincePush: 198,
+  });
+  assert.equal(stillArchived.candidatePositiveChange, false);
+  assert.equal(stillArchived.requiresAdminApproval, true);
+  assert.equal(stillArchived.autoUnblock, false);
+
+  const unarchived = evaluateBlacklistRepoSignal(blacklist.entries[0], {
+    archived: false,
+    disabled: false,
+    licenseSpdx: "GPL-3.0",
+    windowsAssetsCount: 2,
+    daysSincePush: 2,
+  });
+  assert.equal(unarchived.candidatePositiveChange, true);
+  assert.equal(unarchived.requiresAdminApproval, true);
+  assert.equal(unarchived.autoUnblock, false);
+
+  const legalBlocked = evaluateBlacklistRepoSignal(blacklist.entries[1], {
+    archived: false,
+    disabled: false,
+    licenseSpdx: "MIT",
+    windowsAssetsCount: 1,
+    daysSincePush: 1,
+  });
+  assert.equal(legalBlocked.candidatePositiveChange, false);
+  assert.equal(legalBlocked.requiresAdminApproval, true);
+  assert.equal(legalBlocked.autoUnblock, false);
 });

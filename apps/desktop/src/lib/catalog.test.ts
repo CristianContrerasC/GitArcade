@@ -49,7 +49,7 @@ describe("catalog helpers", () => {
     expect(sorted[0].slug).toBe("unciv");
   });
 
-  it("maps Spanish and English tags to the 7 Xbox-style genres", () => {
+  it("maps Spanish and English tags to the 10 Xbox-style genres", () => {
     expect(GENRE_FILTERS.map((g) => g.label)).toEqual([
       "Todos",
       "Acción",
@@ -58,6 +58,9 @@ describe("catalog helpers", () => {
       "Carreras",
       "Simulación",
       "Peleas",
+      "Estrategia",
+      "Puzles",
+      "Ritmo",
     ]);
 
     const games = [
@@ -82,6 +85,9 @@ describe("catalog helpers", () => {
         tags: ["peleas", "lucha", "arcade", "chile"],
       }),
       makeGame({ slug: "brawler-en", title: "Brawler EN", tags: ["fighting", "brawler"] }),
+      makeGame({ slug: "warzone-2100", title: "Warzone 2100", tags: ["estrategia", "rts", "retro"] }),
+      makeGame({ slug: "enigma", title: "Enigma", tags: ["puzle", "logica", "indie"] }),
+      makeGame({ slug: "etterna", title: "Etterna", tags: ["ritmo", "accion", "musica"] }),
     ];
 
     expect(matchesGenre(games[2], "plataforma")).toBe(true);
@@ -91,6 +97,11 @@ describe("catalog helpers", () => {
     expect(matchesGenre(games[8], "simulacion")).toBe(true);
     expect(matchesGenre(games[9], "peleas")).toBe(true);
     expect(matchesGenre(games[10], "peleas")).toBe(true);
+    expect(matchesGenre(games[11], "estrategia")).toBe(true);
+    expect(matchesGenre(games[8], "estrategia")).toBe(true);
+    expect(matchesGenre(games[12], "puzle")).toBe(true);
+    expect(matchesGenre(games[13], "ritmo")).toBe(true);
+    expect(matchesGenre(games[0], "ritmo")).toBe(true);
 
     const peleas = filterAndSortGames(games, {
       query: "",
@@ -111,13 +122,16 @@ describe("catalog helpers", () => {
     expect(webOnly.map((g) => g.slug)).toEqual(["conchetufight"]);
 
     const counts = countGamesByGenre(games);
-    expect(counts.all).toBe(11);
+    expect(counts.all).toBe(14);
     expect(counts.plataforma).toBe(2);
     expect(counts.carreras).toBe(2);
     expect(counts.peleas).toBe(2);
-    expect(counts.simulacion).toBe(2);
+    expect(counts.simulacion).toBe(3);
     expect(counts.rpg).toBe(1);
-    expect(counts.accion).toBeGreaterThanOrEqual(2);
+    expect(counts.accion).toBeGreaterThanOrEqual(3);
+    expect(counts.estrategia).toBe(2);
+    expect(counts.puzle).toBe(1);
+    expect(counts.ritmo).toBe(2);
   });
 
   it("identifies safe HTTPS web_playable games cleanly", () => {

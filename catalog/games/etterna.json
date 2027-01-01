@@ -1,0 +1,21 @@
+{
+  "slug": "etterna",
+  "title": "Etterna",
+  "summary": "Juego de ritmo competitivo enfocado en el teclado, con soporte para paquetes de canciones, perfiles locales y seguimiento detallado de tu precisión.",
+  "description": "Etterna es una experiencia musical pensada para jugadores que buscan precisión milimétrica y progresión constante con el teclado. Permite cargar bibliotecas de canciones de la comunidad, ajustar la velocidad y el desplazamiento visual a tu gusto, y medir tu mejora nota a nota con métricas claras de ritmo y consistencia en partidas rápidas o sesiones largas.",
+  "highlights": [
+    "Control preciso con teclado y múltiples esquemas configurables",
+    "Compatible con bibliotecas de canciones creadas por la comunidad",
+    "Estadísticas claras de exactitud, rachas y evolución personal",
+    "Ligero, directo y completamente gratuito para jugar en PC"
+  ],
+  "provider": "github",
+  "repo": "etternagame/etterna",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://etternaonline.com/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["ritmo", "accion", "musica", "indie"],
+  "coverFallbackUrl": "https://opengraph.githubassets.com/1/etternagame/etterna",
+  "preferredAssetPattern": "win64\\.exe$"
+}

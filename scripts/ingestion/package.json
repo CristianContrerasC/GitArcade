@@ -10,6 +10,7 @@
     "test": "node --test dist/*.test.js",
     "dry-run": "node dist/cli.js --dry-run",
     "ingest": "node dist/cli.js",
+    "review:blacklist": "node dist/cli.js --review-blacklist",
     "validate-only": "node dist/cli.js --validate-only"
   },
   "dependencies": {

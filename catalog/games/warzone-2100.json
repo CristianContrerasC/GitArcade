@@ -1,0 +1,21 @@
+{
+  "slug": "warzone-2100",
+  "title": "Warzone 2100",
+  "summary": "Clásico de estrategia en tiempo real en 3D ambientado tras un desastre nuclear: reconstruye tu base, investiga tecnologías y lidera a El Proyecto.",
+  "description": "Comanda las fuerzas de El Proyecto en un referente clásico de la estrategia en tiempo real totalmente gratuito. Después de que los misiles nucleares devastaran el mundo, deberás reconstruir tu base, diseñar unidades combinando chasis y armamento, defender tus posiciones y avanzar por campañas tácticas o combates multijugador en Windows.",
+  "highlights": [
+    "Clásico de estrategia en tiempo real con campaña completa y combates 3D",
+    "Amplio árbol de investigación tecnológica y diseño modular de unidades",
+    "Modos para un jugador contra la IA y enfrentamientos multijugador",
+    "Paquete portátil oficial para Windows listo para jugar sin configuración extra"
+  ],
+  "provider": "github",
+  "repo": "Warzone2100/warzone2100",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://wz2100.net",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["estrategia", "rts", "retro", "campana", "multiplayer"],
+  "coverFallbackUrl": "https://opengraph.githubassets.com/1/Warzone2100/warzone2100",
+  "preferredAssetPattern": "win_x64_archive\\.zip$"
+}

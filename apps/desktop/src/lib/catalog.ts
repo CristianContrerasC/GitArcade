@@ -29,7 +29,10 @@ export type GenreId =
   | "rpg"
   | "carreras"
   | "simulacion"
-  | "peleas";
+  | "peleas"
+  | "estrategia"
+  | "puzle"
+  | "ritmo";
 
 export interface GenreDefinition {
   id: GenreId;
@@ -144,6 +147,50 @@ export const GENRE_FILTERS: readonly GenreDefinition[] = [
       "smash",
     ],
   },
+  {
+    id: "estrategia",
+    label: "Estrategia",
+    tags: [
+      "estrategia",
+      "strategy",
+      "rts",
+      "real-time-strategy",
+      "turn-based-strategy",
+      "4x",
+      "tablero",
+      "board-game",
+      "tower-defense",
+      "tactica",
+      "tactics",
+      "ajedrez",
+      "chess",
+    ],
+  },
+  {
+    id: "puzle",
+    label: "Puzles",
+    tags: [
+      "puzle",
+      "puzles",
+      "puzzle",
+      "logica",
+      "logic",
+      "rompecabezas",
+      "habilidad",
+    ],
+  },
+  {
+    id: "ritmo",
+    label: "Ritmo",
+    tags: [
+      "ritmo",
+      "rhythm",
+      "rhythm-game",
+      "musica",
+      "music",
+      "stepmania",
+    ],
+  },
 ] as const;
 
 const GENRE_TAG_SETS: Record<GenreId, ReadonlySet<string>> = {
@@ -154,6 +201,9 @@ const GENRE_TAG_SETS: Record<GenreId, ReadonlySet<string>> = {
   carreras: new Set(GENRE_FILTERS[4].tags),
   simulacion: new Set(GENRE_FILTERS[5].tags),
   peleas: new Set(GENRE_FILTERS[6].tags),
+  estrategia: new Set(GENRE_FILTERS[7].tags),
+  puzle: new Set(GENRE_FILTERS[8].tags),
+  ritmo: new Set(GENRE_FILTERS[9].tags),
 };
 
 function normalizeTag(tag: string): string {
@@ -188,6 +238,9 @@ export function countGamesByGenre(games: CatalogGame[]): Record<GenreId, number>
     carreras: 0,
     simulacion: 0,
     peleas: 0,
+    estrategia: 0,
+    puzle: 0,
+    ritmo: 0,
   };
   for (const game of games) {
     for (const def of GENRE_FILTERS) {

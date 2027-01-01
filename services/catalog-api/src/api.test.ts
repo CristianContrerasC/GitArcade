@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
-import type { CatalogFeed } from "@gitarcade/contracts";
+import type { AgentTelemetryEvent, CatalogFeed, FolderRegistry } from "@gitarcade/contracts";
 import { SqliteGameRepository } from "./db.js";
 import { createCatalogServer } from "./server.js";
+import { TelemetryRepository, computeTelemetryHash } from "./telemetryRepo.js";
 
 const SAMPLE_FEED: CatalogFeed = {
   schemaVersion: 1,
@@ -135,6 +136,128 @@ test("SQLite FTS5 search, ETag manifest, stats, and authenticated ingest", async
     assert.equal(stats.totalGames, 2);
     assert.equal(stats.featuredCount, 2);
   } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    repo.close();
+  }
+});
+
+test("real-time telemetry API: indexed folders, 5y trends, deviation filter and SSE push", async () => {
+  const repo = new SqliteGameRepository(":memory:");
+  const telemetry = new TelemetryRepository(repo.db);
+  const registry: FolderRegistry = {
+    schemaVersion: 1,
+    policy: {
+      idPattern: "^GA-DOM-[0-9]{3}$",
+      retentionYears: 5,
+      retentionDays: 1825,
+      retentionStandard: "investment-grade-append-only-sha256",
+      noFixLogsInNotes: true,
+      notesFile: "PROJECT_NOTES.md",
+      logsStreamDir: "telemetry/streams",
+    },
+    folders: [
+      {
+        folderId: "GA-DOM-006",
+        code: "DESKTOP-UI",
+        path: "apps/desktop/src",
+        domain: "Interfaz React",
+        criticality: "high",
+        ownerRole: "cliente-ui",
+        criticalFunctions: ["hero-spotlight-cls"],
+        notesFile: "PROJECT_NOTES.md",
+        logsStreamDir: "telemetry/streams",
+        retentionYears: 5,
+      },
+    ],
+  };
+  telemetry.replaceFolderRegistry(registry);
+
+  const server = createCatalogServer({ repo, telemetry, ingestSecret: "tel-secret" });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+  const { port } = server.address() as AddressInfo;
+  const base = `http://127.0.0.1:${port}`;
+
+  const controller = new AbortController();
+  try {
+    // Open SSE stream
+    const sseRes = await fetch(`${base}/v1/telemetry/stream`, { signal: controller.signal });
+    assert.equal(sseRes.status, 200);
+    assert.ok(sseRes.headers.get("content-type")?.includes("text/event-stream"));
+    const reader = sseRes.body!.getReader();
+    const decoder = new TextDecoder();
+
+    const firstChunk = decoder.decode((await reader.read()).value);
+    assert.ok(firstChunk.includes("event: snapshot"));
+
+    // Build and ingest a live deviation event
+    const eventBase: Omit<AgentTelemetryEvent, "entryHash"> = {
+      eventId: "EVT-20270101-LIVE01",
+      schemaVersion: 1,
+      timestamp: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 1825 * 86_400_000).toISOString(),
+      retentionClass: "investment_5y",
+      folderId: "GA-DOM-006",
+      folderPath: "apps/desktop/src",
+      agentId: "bee-qa",
+      agentRole: "cliente-ui",
+      releaseVersion: "0.2.4",
+      eventType: "critical_observation",
+      severity: "warning",
+      criticalFunction: "hero-spotlight-cls",
+      summary: "Alerta temprana de CLS simulada para verificar push SSE en tiempo real.",
+      metrics: { spiralAttempt: 2, regressionRiskScore: 68, impactScore: 82 },
+      trend: {
+        direction: "critical_drift",
+        deviationSignal: true,
+        recommendedDeviationAction: "Mantener altura fija del Hero y desacoplar el fondo global.",
+      },
+      tags: ["cls", "sse"],
+      prevHash: "GENESIS",
+    };
+    const event: AgentTelemetryEvent = { ...eventBase, entryHash: computeTelemetryHash(eventBase) };
+
+    const ingestRes = await fetch(`${base}/v1/telemetry/events`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer tel-secret",
+      },
+      body: JSON.stringify(event),
+    });
+    assert.equal(ingestRes.status, 200);
+
+    // Expect live SSE push
+    const liveChunk = decoder.decode((await reader.read()).value);
+    assert.ok(liveChunk.includes("event: telemetry"));
+    assert.ok(liveChunk.includes("EVT-20270101-LIVE01"));
+
+    // Verify folders, logs, and 5-year trends endpoints
+    const foldersBody = (await (await fetch(`${base}/v1/telemetry/folders`)).json()) as {
+      folders: Array<{ folderId: string; activeDeviations: number; healthStatus: string }>;
+    };
+    assert.equal(foldersBody.folders[0].folderId, "GA-DOM-006");
+    assert.equal(foldersBody.folders[0].activeDeviations, 1);
+    assert.equal(foldersBody.folders[0].healthStatus, "critical");
+
+    const logsBody = (await (await fetch(`${base}/v1/telemetry/logs?deviationOnly=true`)).json()) as {
+      total: number;
+      retentionDays: number;
+      items: AgentTelemetryEvent[];
+    };
+    assert.equal(logsBody.total, 1);
+    assert.equal(logsBody.retentionDays, 1825);
+    assert.equal(logsBody.items[0].eventId, "EVT-20270101-LIVE01");
+
+    const trendsBody = (await (await fetch(`${base}/v1/telemetry/trends?windowDays=1825`)).json()) as {
+      windowDays: number;
+      activeDeviationCount: number;
+      spiralRetryRatePct: number;
+    };
+    assert.equal(trendsBody.windowDays, 1825);
+    assert.equal(trendsBody.activeDeviationCount, 1);
+    assert.equal(trendsBody.spiralRetryRatePct, 100);
+  } finally {
+    controller.abort();
     await new Promise<void>((resolve) => server.close(() => resolve()));
     repo.close();
   }

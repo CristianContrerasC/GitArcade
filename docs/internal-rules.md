@@ -31,6 +31,12 @@ Cruzar límites entre dominios requiere permiso explícito y actualización del 
 - Prohibido automatizar ejecuciones de binarios de terceros sin validación `SHA-256` y confirmación explícita del usuario.
 - Ante fallos de permisos, I/O o red: desconectar, limpiar temporales y abortar la acción inmediatamente sin reintentar a la fuerza.
 
+## 6. Carpetas Indexadas por ID, Separación Notas vs. Logs y Retención a 5 Años (Investment-Grade)
+- **Índice maestro:** toda carpeta de dominio posee un ID inmutable `GA-DOM-000`..`GA-DOM-008` declarado en `telemetry/folder-index.json`, un manifiesto `.folder-meta.json` y un archivo de notas limpias `PROJECT_NOTES.md`.
+- **Prohibición estricta de logs en notas:** `PROJECT_NOTES.md` solo almacena nomenclatura e invariantes permanentes. Queda **prohibido** registrar arreglos, parches o correcciones temporales (`[LOG]`, `FIX_LOG:`, volcados JSONL) dentro de `PROJECT_NOTES.md` — `npm.cmd run validate:contracts` bloquea automáticamente cualquier violación.
+- **Libro mayor a 5 años (`investment_5y`):** todo mensaje operativo, corrección, métrica, observación crítica o alerta de desvío de tendencia debe emitirse vía `npm.cmd run telemetry:log -- --folder <GA-DOM-XXX> ...` hacia `telemetry/streams/<YYYY>-Q<Q>.jsonl` (append-only, cadena `SHA-256`, `expiresAt = +1825 días`).
+- **Dashboard en tiempo real:** `services/catalog-api` ingesta y transmite estos eventos por SSE (`/v1/telemetry/stream`) y calcula tendencias a 5 años (`/v1/telemetry/trends?windowDays=1825`) para desviar tempranamente regresiones en funciones críticas.
+
 ## 6. Lista Negra y Revisión cada 30 Días (Exclusiva del Gran Administrador)
 - **Archivo maestro obligatorio:** [`catalog/blacklist.json`](../catalog/blacklist.json) (validado por `packages/contracts/blacklist.schema.json` y `validate.mjs`).
 - **Consulta previa obligatoria:** antes de nominar, crear o proponer cualquier archivo en `catalog/games/`, todo agente debe verificar que ni el `slug` ni el `repo` estén listados en `catalog/blacklist.json`.

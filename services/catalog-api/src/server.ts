@@ -1,7 +1,15 @@
 import crypto from "node:crypto";
 import http from "node:http";
-import type { CatalogFeed, QualityTier, SourceMode } from "@gitarcade/contracts";
+import type {
+  AgentTelemetryEvent,
+  CatalogFeed,
+  QualityTier,
+  SourceMode,
+  TelemetryEventType,
+  TelemetrySeverity,
+} from "@gitarcade/contracts";
 import type { GameRepository } from "./db.js";
+import type { TelemetryRepository } from "./telemetryRepo.js";
 
 const MAX_INGEST_BYTES = 10 * 1024 * 1024;
 
@@ -49,12 +57,25 @@ function readBodyWithLimit(req: http.IncomingMessage, maxBytes: number): Promise
 
 export interface ServerOptions {
   repo: GameRepository;
+  telemetry?: TelemetryRepository;
   ingestSecret?: string;
   corsOrigin?: string;
 }
 
 export function createCatalogServer(options: ServerOptions): http.Server {
   const corsOrigin = options.corsOrigin ?? "http://localhost:1420";
+  const sseClients = new Set<http.ServerResponse>();
+
+  const broadcastTelemetry = (event: AgentTelemetryEvent) => {
+    const payload = `event: telemetry\ndata: ${JSON.stringify(event)}\n\n`;
+    for (const client of sseClients) {
+      try {
+        client.write(payload);
+      } catch {
+        sseClients.delete(client);
+      }
+    }
+  };
 
   return http.createServer(async (req, res) => {
     try {
@@ -84,6 +105,76 @@ export function createCatalogServer(options: ServerOptions): http.Server {
 
       if (req.method === "GET" && pathname === "/v1/stats") {
         sendJson(res, 200, options.repo.getStats(), corsHeaders);
+        return;
+      }
+
+      if (options.telemetry && req.method === "GET" && pathname === "/v1/telemetry/folders") {
+        sendJson(res, 200, { folders: options.telemetry.listFoldersWithLiveStatus() }, corsHeaders);
+        return;
+      }
+
+      if (options.telemetry && req.method === "GET" && pathname === "/v1/telemetry/logs") {
+        const limitRaw = url.searchParams.get("limit");
+        const offsetRaw = url.searchParams.get("offset");
+        const page = options.telemetry.queryLogs({
+          folderId: url.searchParams.get("folderId") ?? undefined,
+          severity: (url.searchParams.get("severity") as TelemetrySeverity | null) ?? undefined,
+          eventType: (url.searchParams.get("eventType") as TelemetryEventType | null) ?? undefined,
+          criticalFunction: url.searchParams.get("criticalFunction") ?? undefined,
+          deviationOnly: url.searchParams.get("deviationOnly") === "true",
+          since: url.searchParams.get("since") ?? undefined,
+          until: url.searchParams.get("until") ?? undefined,
+          limit: limitRaw !== null ? Number(limitRaw) : 50,
+          offset: offsetRaw !== null ? Number(offsetRaw) : 0,
+        });
+        sendJson(res, 200, page, corsHeaders);
+        return;
+      }
+
+      if (options.telemetry && req.method === "GET" && pathname === "/v1/telemetry/trends") {
+        const windowDaysRaw = url.searchParams.get("windowDays");
+        const report = options.telemetry.computeTrends(
+          windowDaysRaw !== null ? Number(windowDaysRaw) : undefined,
+        );
+        sendJson(res, 200, report, corsHeaders);
+        return;
+      }
+
+      if (options.telemetry && req.method === "GET" && pathname === "/v1/telemetry/stream") {
+        res.writeHead(200, {
+          ...corsHeaders,
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+        });
+        const snapshot = {
+          folders: options.telemetry.listFoldersWithLiveStatus(),
+          trends: options.telemetry.computeTrends(1825),
+        };
+        res.write(`event: snapshot\ndata: ${JSON.stringify(snapshot)}\n\n`);
+        sseClients.add(res);
+        req.on("close", () => {
+          sseClients.delete(res);
+        });
+        return;
+      }
+
+      if (options.telemetry && req.method === "POST" && pathname === "/v1/telemetry/events") {
+        if (!options.ingestSecret) {
+          sendJson(res, 503, { error: "Telemetry ingest disabled (missing INGEST_SECRET)" }, corsHeaders);
+          return;
+        }
+        if (!constantTimeBearerMatch(req.headers.authorization, options.ingestSecret)) {
+          sendJson(res, 401, { error: "Unauthorized" }, corsHeaders);
+          return;
+        }
+        const raw = await readBodyWithLimit(req, MAX_INGEST_BYTES);
+        const event = JSON.parse(raw) as AgentTelemetryEvent;
+        const result = options.telemetry.insertEvent(event);
+        if (result.inserted) {
+          broadcastTelemetry(event);
+        }
+        sendJson(res, 200, { ok: true, eventId: event.eventId, inserted: result.inserted }, corsHeaders);
         return;
       }
 

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-001",
+  "code": "CONTRACTS",
+  "path": "packages/contracts",
+  "domain": "Schemas JSON, política de calidad, lista negra y contratos de telemetría",
+  "criticality": "critical",
+  "ownerRole": "orquestador",
+  "criticalFunctions": [
+    "schema-validation",
+    "quality-policy",
+    "blacklist-lock",
+    "telemetry-contract"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

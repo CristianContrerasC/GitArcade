@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-006",
+  "code": "DESKTOP-UI",
+  "path": "apps/desktop/src",
+  "domain": "Interfaz React/TS/Vite: Hero editorial, tarjetas neón, CLS=0 y lanzador instantáneo",
+  "criticality": "high",
+  "ownerRole": "cliente-ui",
+  "criticalFunctions": [
+    "hero-spotlight-cls",
+    "card-neon-rendering",
+    "instant-web-launch"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

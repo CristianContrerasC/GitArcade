@@ -22,6 +22,8 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate:contracts": "npm run validate -w @gitarcade/contracts",
+    "telemetry:log": "node ./scripts/telemetry/cli.mjs log",
+    "telemetry:summary": "node ./scripts/telemetry/cli.mjs summary",
     "check": "npm run validate:contracts && npm run build -w @gitarcade/contracts && npm run typecheck && npm run build && npm run test"
   }
 }

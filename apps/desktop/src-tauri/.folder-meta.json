@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-005",
+  "code": "DESKTOP-RUST",
+  "path": "apps/desktop/src-tauri",
+  "domain": "Runtime Tauri v2/Rust: seguridad SSRF, SHA-256, unzip seguro, updater y WebviewWindow",
+  "criticality": "critical",
+  "ownerRole": "cliente-rust",
+  "criticalFunctions": [
+    "ssrf-guard",
+    "sha256-binary-verify",
+    "safe-zip-extract",
+    "self-updater",
+    "native-webview-isolation"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

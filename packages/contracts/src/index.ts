@@ -232,6 +232,89 @@ export interface CatalogBlacklist {
   entries: BlacklistEntry[];
 }
 
+export const RETENTION_FIVE_YEARS_DAYS = 1825 as const;
+
+export type FolderCriticality = "critical" | "high" | "standard";
+
+export interface FolderRegistryEntry {
+  folderId: string;
+  code: string;
+  path: string;
+  domain: string;
+  criticality: FolderCriticality;
+  ownerRole: string;
+  criticalFunctions: string[];
+  notesFile: "PROJECT_NOTES.md";
+  logsStreamDir: "telemetry/streams";
+  retentionYears: 5;
+}
+
+export interface FolderRegistry {
+  schemaVersion: 1;
+  policy: {
+    idPattern: string;
+    retentionYears: 5;
+    retentionDays: 1825;
+    retentionStandard: "investment-grade-append-only-sha256";
+    noFixLogsInNotes: true;
+    notesFile: "PROJECT_NOTES.md";
+    logsStreamDir: "telemetry/streams";
+  };
+  folders: FolderRegistryEntry[];
+}
+
+export type TelemetryEventType =
+  | "agent_handoff"
+  | "fix_applied"
+  | "critical_observation"
+  | "security_gate"
+  | "performance_metric"
+  | "release_milestone"
+  | "trend_alert";
+
+export type TelemetrySeverity = "info" | "notice" | "warning" | "critical";
+
+export type TelemetryTrendDirection = "improving" | "stable" | "degrading" | "critical_drift";
+
+export interface AgentTelemetryMetrics {
+  spiralAttempt: 1 | 2 | 3;
+  durationMs?: number;
+  testsPassed?: number;
+  testsFailed?: number;
+  filesTouched?: number;
+  regressionRiskScore: number;
+  impactScore: number;
+}
+
+export interface AgentTelemetryTrend {
+  direction: TelemetryTrendDirection;
+  deviationSignal: boolean;
+  recommendedDeviationAction?: string;
+}
+
+export interface AgentTelemetryEvent {
+  eventId: string;
+  schemaVersion: 1;
+  timestamp: string;
+  expiresAt: string;
+  retentionClass: "investment_5y";
+  folderId: string;
+  folderPath: string;
+  agentId: string;
+  agentRole: string;
+  releaseVersion: string;
+  eventType: TelemetryEventType;
+  severity: TelemetrySeverity;
+  criticalFunction: string;
+  summary: string;
+  metrics: AgentTelemetryMetrics;
+  trend: AgentTelemetryTrend;
+  commitSha?: string;
+  tags: string[];
+  prevHash: string;
+  entryHash: string;
+}
+
 export function canonicalGameId(provider: ProviderId, repoOrSlug: string): string {
   return `${provider}:${repoOrSlug}`;
 }

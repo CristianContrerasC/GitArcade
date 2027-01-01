@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-000",
+  "code": "ROOT-GOV",
+  "path": ".",
+  "domain": "Gobernanza raíz y orquestación del monorepo",
+  "criticality": "high",
+  "ownerRole": "orquestador",
+  "criticalFunctions": [
+    "workspace-orchestration",
+    "ci-cd-gates",
+    "license-compliance"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitarcade.dev/schemas/agent-telemetry.schema.json",
+  "title": "GitArcade Agent Telemetry Event (5-Year Investment-Grade Ledger)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "schemaVersion",
+    "timestamp",
+    "expiresAt",
+    "retentionClass",
+    "folderId",
+    "folderPath",
+    "agentId",
+    "agentRole",
+    "releaseVersion",
+    "eventType",
+    "severity",
+    "criticalFunction",
+    "summary",
+    "metrics",
+    "trend",
+    "tags",
+    "prevHash",
+    "entryHash"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "pattern": "^EVT-[0-9]{8}-[A-Za-z0-9]+$" },
+    "schemaVersion": { "const": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "retentionClass": { "const": "investment_5y" },
+    "folderId": { "type": "string", "pattern": "^GA-DOM-[0-9]{3}$" },
+    "folderPath": { "type": "string", "minLength": 1 },
+    "agentId": { "type": "string", "minLength": 2 },
+    "agentRole": { "type": "string", "minLength": 2 },
+    "releaseVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$" },
+    "eventType": {
+      "enum": [
+        "agent_handoff",
+        "fix_applied",
+        "critical_observation",
+        "security_gate",
+        "performance_metric",
+        "release_milestone",
+        "trend_alert"
+      ]
+    },
+    "severity": { "enum": ["info", "notice", "warning", "critical"] },
+    "criticalFunction": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "summary": { "type": "string", "minLength": 12, "maxLength": 280 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spiralAttempt", "regressionRiskScore", "impactScore"],
+      "properties": {
+        "spiralAttempt": { "enum": [1, 2, 3] },
+        "durationMs": { "type": "number", "minimum": 0 },
+        "testsPassed": { "type": "integer", "minimum": 0 },
+        "testsFailed": { "type": "integer", "minimum": 0 },
+        "filesTouched": { "type": "integer", "minimum": 0 },
+        "regressionRiskScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "impactScore": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "trend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "deviationSignal"],
+      "properties": {
+        "direction": { "enum": ["improving", "stable", "degrading", "critical_drift"] },
+        "deviationSignal": { "type": "boolean" },
+        "recommendedDeviationAction": { "type": "string", "minLength": 5, "maxLength": 280 }
+      }
+    },
+    "commitSha": { "type": "string", "pattern": "^[a-f0-9]{7,40}$" },
+    "tags": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "prevHash": { "type": "string", "pattern": "^(GENESIS|[a-f0-9]{64})$" },
+    "entryHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

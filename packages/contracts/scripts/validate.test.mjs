@@ -1,10 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  computeTelemetryHash,
   findBlacklistViolations,
   validateBlacklist,
+  validateFolderNotesContent,
+  validateFolderRegistry,
   validateGameEntry,
   validateQualityPolicy,
+  validateTelemetryStream,
 } from "./validate.mjs";
 
 test("accepts valid itch_github game entry", () => {
@@ -246,4 +250,109 @@ test("findBlacklistViolations blocks matching slug or repo (case-insensitive)", 
     blacklist,
   );
   assert.deepEqual(clean, []);
+});
+
+test("validates indexed folder registry and rejects notes polluted with fix logs", () => {
+  const registry = {
+    schemaVersion: 1,
+    policy: {
+      idPattern: "^GA-DOM-[0-9]{3}$",
+      retentionYears: 5,
+      retentionDays: 1825,
+      retentionStandard: "investment-grade-append-only-sha256",
+      noFixLogsInNotes: true,
+      notesFile: "PROJECT_NOTES.md",
+      logsStreamDir: "telemetry/streams",
+    },
+    folders: [
+      {
+        folderId: "GA-DOM-001",
+        code: "CONTRACTS",
+        path: "packages/contracts",
+        domain: "Schemas y contratos",
+        criticality: "critical",
+        ownerRole: "orquestador",
+        criticalFunctions: ["schema-validation"],
+        notesFile: "PROJECT_NOTES.md",
+        logsStreamDir: "telemetry/streams",
+        retentionYears: 5,
+      },
+    ],
+  };
+  assert.deepEqual(validateFolderRegistry(registry), []);
+
+  const cleanNotes = "<!-- FOLDER_ID: GA-DOM-001 | NO_FIX_LOGS: TRUE -->\n# Contratos\n\nNotas permanentes de arquitectura.";
+  assert.deepEqual(validateFolderNotesContent(cleanNotes, "GA-DOM-001"), []);
+
+  const pollutedNotes = "<!-- FOLDER_ID: GA-DOM-001 -->\nFIX_LOG: se corrigio el timeout en validate.mjs";
+  const pollutedErrors = validateFolderNotesContent(pollutedNotes, "GA-DOM-001");
+  assert.ok(pollutedErrors.some((e) => e.includes("forbidden fix/correction log")));
+});
+
+test("validates 5-year SHA-256 chained telemetry stream and rejects tampering", () => {
+  const registry = {
+    schemaVersion: 1,
+    policy: {
+      idPattern: "^GA-DOM-[0-9]{3}$",
+      retentionYears: 5,
+      retentionDays: 1825,
+      retentionStandard: "investment-grade-append-only-sha256",
+      noFixLogsInNotes: true,
+      notesFile: "PROJECT_NOTES.md",
+      logsStreamDir: "telemetry/streams",
+    },
+    folders: [
+      {
+        folderId: "GA-DOM-006",
+        code: "DESKTOP-UI",
+        path: "apps/desktop/src",
+        domain: "Interfaz React",
+        criticality: "high",
+        ownerRole: "cliente-ui",
+        criticalFunctions: ["hero-spotlight-cls"],
+        notesFile: "PROJECT_NOTES.md",
+        logsStreamDir: "telemetry/streams",
+        retentionYears: 5,
+      },
+    ],
+  };
+
+  const base1 = {
+    eventId: "EVT-20270101-A001",
+    schemaVersion: 1,
+    timestamp: "2027-01-01T18:00:00Z",
+    expiresAt: "2031-12-31T18:00:00Z",
+    retentionClass: "investment_5y",
+    folderId: "GA-DOM-006",
+    folderPath: "apps/desktop/src",
+    agentId: "coordinator",
+    agentRole: "orquestador",
+    releaseVersion: "0.2.4",
+    eventType: "fix_applied",
+    severity: "notice",
+    criticalFunction: "hero-spotlight-cls",
+    summary: "Fondo estatico y altura fija del Hero aplicados para eliminar movimiento global.",
+    metrics: {
+      spiralAttempt: 1,
+      testsPassed: 15,
+      testsFailed: 0,
+      regressionRiskScore: 12,
+      impactScore: 84,
+    },
+    trend: {
+      direction: "improving",
+      deviationSignal: false,
+    },
+    tags: ["ui", "cls-zero"],
+    prevHash: "GENESIS",
+  };
+  const ev1 = { ...base1, entryHash: computeTelemetryHash(base1) };
+  assert.deepEqual(validateTelemetryStream([ev1], registry), []);
+
+  const tampered = [{ ...ev1, summary: "Resumen alterado maliciosamente en disco." }];
+  assert.ok(validateTelemetryStream(tampered, registry).some((e) => e.includes("entryHash mismatch")));
+
+  const unknownFolder = { ...base1, folderId: "GA-DOM-999" };
+  unknownFolder.entryHash = computeTelemetryHash(unknownFolder);
+  assert.ok(validateTelemetryStream([unknownFolder], registry).some((e) => e.includes("unknown folderId")));
 });

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "idPattern": "^GA-DOM-[0-9]{3}$",
+    "retentionYears": 5,
+    "retentionDays": 1825,
+    "retentionStandard": "investment-grade-append-only-sha256",
+    "noFixLogsInNotes": true,
+    "notesFile": "PROJECT_NOTES.md",
+    "logsStreamDir": "telemetry/streams"
+  },
+  "folders": [
+    {
+      "folderId": "GA-DOM-000",
+      "code": "ROOT-GOV",
+      "path": ".",
+      "domain": "Gobernanza raíz y orquestación del monorepo",
+      "criticality": "high",
+      "ownerRole": "orquestador",
+      "criticalFunctions": [
+        "workspace-orchestration",
+        "ci-cd-gates",
+        "license-compliance"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-001",
+      "code": "CONTRACTS",
+      "path": "packages/contracts",
+      "domain": "Schemas JSON, política de calidad, lista negra y contratos de telemetría",
+      "criticality": "critical",
+      "ownerRole": "orquestador",
+      "criticalFunctions": [
+        "schema-validation",
+        "quality-policy",
+        "blacklist-lock",
+        "telemetry-contract"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-002",
+      "code": "CATALOG-DATA",
+      "path": "catalog",
+      "domain": "Entradas curadas de juegos y lista negra maestra con revisión cada 30 días",
+      "criticality": "high",
+      "ownerRole": "curador-catalogo",
+      "criticalFunctions": [
+        "curated-games-integrity",
+        "blacklist-30d-governance"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-003",
+      "code": "INGESTION",
+      "path": "scripts/ingestion",
+      "domain": "Ingesta API-only de GitHub Releases, digest nativo SHA-256 y scoring",
+      "criticality": "high",
+      "ownerRole": "ci-ingesta",
+      "criticalFunctions": [
+        "github-api-fetch",
+        "sha256-digest-resolution",
+        "quality-scoring"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-004",
+      "code": "CATALOG-API",
+      "path": "services/catalog-api",
+      "domain": "Backend Node 24 + SQLite/FTS5, SSE en tiempo real y detector de tendencias a 5 años",
+      "criticality": "critical",
+      "ownerRole": "backend-api",
+      "criticalFunctions": [
+        "sqlite-fts5-search",
+        "realtime-telemetry-sse",
+        "trend-deviation-detector"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-005",
+      "code": "DESKTOP-RUST",
+      "path": "apps/desktop/src-tauri",
+      "domain": "Runtime Tauri v2/Rust: seguridad SSRF, SHA-256, unzip seguro, updater y WebviewWindow",
+      "criticality": "critical",
+      "ownerRole": "cliente-rust",
+      "criticalFunctions": [
+        "ssrf-guard",
+        "sha256-binary-verify",
+        "safe-zip-extract",
+        "self-updater",
+        "native-webview-isolation"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-006",
+      "code": "DESKTOP-UI",
+      "path": "apps/desktop/src",
+      "domain": "Interfaz React/TS/Vite: Hero editorial, tarjetas neón, CLS=0 y lanzador instantáneo",
+      "criticality": "high",
+      "ownerRole": "cliente-ui",
+      "criticalFunctions": [
+        "hero-spotlight-cls",
+        "card-neon-rendering",
+        "instant-web-launch"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-007",
+      "code": "WORKFLOWS-CI",
+      "path": ".github/workflows",
+      "domain": "Pipelines de GitHub Actions: CI (JS + Rust/Clippy + cargo-deny), ingestión y release",
+      "criticality": "critical",
+      "ownerRole": "ci-cd",
+      "criticalFunctions": [
+        "ci-rust-clippy-gate",
+        "windows-release-signing-sha256"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    },
+    {
+      "folderId": "GA-DOM-008",
+      "code": "DOCS-ADR",
+      "path": "docs",
+      "domain": "Arquitectura, ADRs, sistema de diseño, auditorías UX y reglamentos internos",
+      "criticality": "standard",
+      "ownerRole": "documentacion",
+      "criticalFunctions": [
+        "design-system-spec",
+        "internal-rules-governance"
+      ],
+      "notesFile": "PROJECT_NOTES.md",
+      "logsStreamDir": "telemetry/streams",
+      "retentionYears": 5
+    }
+  ]
+}

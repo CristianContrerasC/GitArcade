@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-003",
+  "code": "INGESTION",
+  "path": "scripts/ingestion",
+  "domain": "Ingesta API-only de GitHub Releases, digest nativo SHA-256 y scoring",
+  "criticality": "high",
+  "ownerRole": "ci-ingesta",
+  "criticalFunctions": [
+    "github-api-fetch",
+    "sha256-digest-resolution",
+    "quality-scoring"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

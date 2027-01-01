@@ -50,7 +50,7 @@ function sanitizeFtsQuery(input: string): string {
 }
 
 export class SqliteGameRepository implements GameRepository {
-  private db: DatabaseSync;
+  readonly db: DatabaseSync;
 
   constructor(dbPath: string) {
     if (dbPath !== ":memory:") {

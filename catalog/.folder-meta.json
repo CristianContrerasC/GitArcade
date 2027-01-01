@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-002",
+  "code": "CATALOG-DATA",
+  "path": "catalog",
+  "domain": "Entradas curadas de juegos y lista negra maestra con revisión cada 30 días",
+  "criticality": "high",
+  "ownerRole": "curador-catalogo",
+  "criticalFunctions": [
+    "curated-games-integrity",
+    "blacklist-30d-governance"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-008",
+  "code": "DOCS-ADR",
+  "path": "docs",
+  "domain": "Arquitectura, ADRs, sistema de diseño, auditorías UX y reglamentos internos",
+  "criticality": "standard",
+  "ownerRole": "documentacion",
+  "criticalFunctions": [
+    "design-system-spec",
+    "internal-rules-governance"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

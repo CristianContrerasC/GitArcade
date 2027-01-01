@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-004",
+  "code": "CATALOG-API",
+  "path": "services/catalog-api",
+  "domain": "Backend Node 24 + SQLite/FTS5, SSE en tiempo real y detector de tendencias a 5 años",
+  "criticality": "critical",
+  "ownerRole": "backend-api",
+  "criticalFunctions": [
+    "sqlite-fts5-search",
+    "realtime-telemetry-sse",
+    "trend-deviation-detector"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

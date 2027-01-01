@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "folderId": "GA-DOM-007",
+  "code": "WORKFLOWS-CI",
+  "path": ".github/workflows",
+  "domain": "Pipelines de GitHub Actions: CI (JS + Rust/Clippy + cargo-deny), ingestión y release",
+  "criticality": "critical",
+  "ownerRole": "ci-cd",
+  "criticalFunctions": [
+    "ci-rust-clippy-gate",
+    "windows-release-signing-sha256"
+  ],
+  "notesFile": "PROJECT_NOTES.md",
+  "logsStreamDir": "telemetry/streams",
+  "noFixLogsInNotes": true,
+  "retentionYears": 5,
+  "retentionDays": 1825,
+  "retentionClass": "investment_5y"
+}

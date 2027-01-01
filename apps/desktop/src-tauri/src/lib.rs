@@ -3,6 +3,7 @@ mod launcher;
 mod registry;
 mod security;
 mod updater;
+mod webview_player;
 
 use std::collections::HashMap;
 use std::fs;
@@ -18,6 +19,7 @@ use launcher::validate_and_spawn;
 use registry::{InstalledGame, LocalRegistry};
 use security::{ensure_contained, validate_remote_url, verify_sha256};
 use updater::{check_for_update, download_and_launch_installer, AppUpdateInfo};
+use webview_player::open_web_game;
 
 const KEYRING_SERVICE: &str = "dev.gitarcade.launcher";
 const KEYRING_USER: &str = "github-pat";
@@ -290,6 +292,7 @@ pub fn run() {
             uninstall_game,
             check_app_update,
             install_app_update,
+            open_web_game,
         ])
         .run(tauri::generate_context!())
         .expect("error while running GitArcade");

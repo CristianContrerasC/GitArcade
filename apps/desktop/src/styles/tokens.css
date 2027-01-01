@@ -1,0 +1,243 @@
+/* ==========================================================================
+   GitArcade — Design Tokens (Tier 1 Primitives + Tier 2 Semantic Contract)
+   Palette: Official GitHub Brand (https://brand.github.com/foundations/color)
+   Direction: Xbox Series X / AAA Console OS × Editorial Restraint
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------------
+     1. Official GitHub Brand Palette (Tier 1 Primitives)
+     ------------------------------------------------------------------------ */
+  --gh-gray-1: #f2f5f3;
+  --gh-gray-2: #e4ebe6;
+  --gh-gray-3: #b6bfb8;
+  --gh-gray-4: #909692;
+  --gh-gray-5: #232925;
+  --gh-gray-6: #101411;
+
+  --gh-green-1: #bfffd1;
+  --gh-green-2: #8cf2a6;
+  --gh-green-3: #5fed83;
+  --gh-green-4: #0fbf3e;
+  --gh-green-5: #08872b;
+  --gh-green-6: #0a241b;
+
+  /* Restrained wider spectrum accents */
+  --gh-blue-2: #5fb9ff;
+  --gh-blue-3: #3094ff;
+  --gh-blue-4: #1a61fe;
+  --gh-blue-7: #002f7a;
+
+  --gh-purple-2: #c898fd;
+  --gh-purple-3: #b870ff;
+  --gh-purple-4: #8534f3;
+  --gh-indigo: #583af7;
+
+  --gh-gold: #c7a60b;
+  --gh-gold-soft: #f7e479;
+  --gh-orange: #da7210;
+  --gh-red: #fa4549;
+  --gh-pink: #f73678;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Dark Surfaces & Glass Materials (Tier 2)
+     ------------------------------------------------------------------------ */
+  --surface-canvas: #101411;
+  --surface-deep: #0b100d;
+  --surface-elevated: #171d19;
+  --surface-card: #1a211c;
+  --surface-card-hover: #232925;
+  --surface-glass: rgba(35, 41, 37, 0.56);
+  --surface-glass-strong: rgba(16, 20, 17, 0.84);
+  --surface-glass-crest: rgba(11, 16, 13, 0.68);
+  --surface-glass-topbar: rgba(16, 20, 17, 0.68);
+  --surface-overlay: rgba(6, 10, 8, 0.78);
+
+  /* Optical scrim endpoints (no unmasked backdrop-filter blur seams) */
+  --surface-scrim-hero-side: linear-gradient(
+    90deg,
+    rgba(11, 16, 13, 0.94) 0%,
+    rgba(11, 16, 13, 0.78) 38%,
+    rgba(11, 16, 13, 0.34) 68%,
+    rgba(11, 16, 13, 0.14) 100%
+  );
+  --surface-scrim-hero-bottom: linear-gradient(
+    0deg,
+    rgba(11, 16, 13, 0.98) 0%,
+    rgba(11, 16, 13, 0.84) 24%,
+    rgba(11, 16, 13, 0.42) 52%,
+    rgba(11, 16, 13, 0.12) 78%,
+    rgba(11, 16, 13, 0.04) 100%
+  );
+  --surface-scrim-card: linear-gradient(
+    180deg,
+    rgba(11, 16, 13, 0) 0%,
+    rgba(11, 16, 13, 0.04) 44%,
+    rgba(11, 16, 13, 0.34) 62%,
+    rgba(11, 16, 13, 0.78) 80%,
+    rgba(11, 16, 13, 0.96) 100%
+  );
+
+  /* Backward-compatible surface aliases for existing styles.css */
+  --acrylic: var(--surface-glass);
+  --acrylic-strong: var(--surface-glass-strong);
+
+  /* ------------------------------------------------------------------------
+     3. Hairline Borders & Luminous Rims
+     ------------------------------------------------------------------------ */
+  --border-hairline: rgba(228, 235, 230, 0.1);
+  --border-subtle: rgba(228, 235, 230, 0.08);
+  --border-default: rgba(228, 235, 230, 0.14);
+  --border-strong: rgba(228, 235, 230, 0.24);
+  --border-emerald: rgba(95, 237, 131, 0.38);
+  --border-emerald-strong: rgba(95, 237, 131, 0.62);
+  --border-highlight: rgba(242, 245, 243, 0.18);
+
+  /* Backward-compatible border aliases */
+  --border: var(--border-default);
+  --border-soft: var(--border-subtle);
+
+  /* ------------------------------------------------------------------------
+     4. Text & Semantic Accent Hierarchy (WCAG AA Verified on Dark Surfaces)
+     ------------------------------------------------------------------------ */
+  --text-primary: var(--gh-gray-1);
+  --text-secondary: var(--gh-gray-2);
+  --text-muted: var(--gh-gray-3);
+  --text-subtle: var(--gh-gray-4);
+  --text-accent: var(--gh-green-3);
+  --text-accent-soft: var(--gh-green-2);
+  --text-on-emerald: #041509;
+
+  --color-accent: var(--gh-green-4);
+  --color-accent-bright: var(--gh-green-3);
+  --color-accent-deep: var(--gh-green-5);
+  --color-accent-wash: rgba(15, 191, 62, 0.16);
+  --color-info: var(--gh-blue-2);
+  --color-warning: var(--gh-orange);
+  --color-danger: var(--gh-red);
+  --color-featured: var(--gh-gold-soft);
+  --color-purple-soft: var(--gh-purple-2);
+
+  /* ------------------------------------------------------------------------
+     5. Spacing Scale (4pt / 8pt Grid — Gestalt Hierarchy)
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+
+  /* ------------------------------------------------------------------------
+     6. Radii Scale (Consistent Geometry + Nested Radius Formula)
+     ------------------------------------------------------------------------ */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-crest: 14px;
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  --radius-modal: 22px;
+  --radius-hero: 24px;
+  --radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     7. Typography Scale (UI Display + Tabular Numerals)
+     ------------------------------------------------------------------------ */
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo, monospace;
+
+  --text-micro: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-2xl: 24px;
+  --text-hero: clamp(32px, 4.1vw, 50px);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  --leading-hero: 1.04;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-editorial: 0.12em;
+
+  /* ------------------------------------------------------------------------
+     8. Motion Tokens (Silky AAA Console Choreography)
+     ------------------------------------------------------------------------ */
+  --ease-natural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-console: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --dur-press: 120ms;
+  --dur-micro: 180ms;
+  --dur-ui: 260ms;
+  --dur-copy-glide: 620ms;
+  --dur-cta-glide: 680ms;
+  --dur-card-hover: 720ms;
+  --dur-hero-crossfade: 900ms;
+  --dur-art-pan: 1150ms;
+
+  /* ------------------------------------------------------------------------
+     9. Focus Rings, Elevation & Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --focus-ring-color: var(--gh-green-3);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(15, 191, 62, 0.28);
+
+  --shadow-crest:
+    inset 0 1px 0 rgba(242, 245, 243, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-card:
+    0 10px 26px rgba(0, 0, 0, 0.42);
+  --shadow-card-hover:
+    0 18px 42px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(15, 191, 62, 0.28);
+  --shadow-hero:
+    0 28px 80px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(15, 191, 62, 0.08);
+  --shadow-modal:
+    0 32px 96px rgba(0, 0, 0, 0.72),
+    0 0 40px rgba(15, 191, 62, 0.12);
+
+  --z-base: 0;
+  --z-stage: 5;
+  --z-sticky: 25;
+  --z-modal: 50;
+  --z-toast: 80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0.01ms;
+    --dur-micro: 0.01ms;
+    --dur-ui: 0.01ms;
+    --dur-copy-glide: 0.01ms;
+    --dur-cta-glide: 0.01ms;
+    --dur-card-hover: 0.01ms;
+    --dur-hero-crossfade: 0.01ms;
+    --dur-art-pan: 0.01ms;
+  }
+}

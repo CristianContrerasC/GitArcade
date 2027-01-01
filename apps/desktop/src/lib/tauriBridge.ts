@@ -2,6 +2,7 @@ import type { CatalogFeed, CatalogGame } from "@gitarcade/contracts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { openWebGamePopup, sanitizeWebGameLabel, validateWebGameUrl } from "./webGameWindow";
 
 export interface InstalledGame {
   id: string;
@@ -48,6 +49,16 @@ export async function openExternal(url: string): Promise<void> {
     return;
   }
   window.open(parsed.toString(), "_blank", "noopener,noreferrer");
+}
+
+export async function openWebGame(slug: string, title: string, url: string): Promise<void> {
+  sanitizeWebGameLabel(slug);
+  const safeUrl = validateWebGameUrl(url);
+  if (isTauriRuntime()) {
+    await invoke("open_web_game", { slug, title, url: safeUrl });
+    return;
+  }
+  openWebGamePopup(slug, safeUrl);
 }
 
 export async function listInstalled(): Promise<InstalledGame[]> {

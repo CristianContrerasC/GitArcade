@@ -1,58 +1,9 @@
 /* ==========================================================================
-   GitArcade — Xbox Series X OS × Official GitHub Brand Palette
-   Source: https://brand.github.com/foundations/color
+   GitArcade — Shell, Views, Modal Blade & Controls (v0.2.3)
+   Core tokens live in ./styles/tokens.css
+   Hero Spotlight lives in ./styles/hero.css
+   Game Cards live in ./styles/cards.css
    ========================================================================== */
-
-@property --angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-:root {
-  color-scheme: dark;
-
-  /* Official GitHub Primary Palette — Neutrals */
-  --gh-gray-1: #f2f5f3;
-  --gh-gray-2: #e4ebe6;
-  --gh-gray-3: #b6bfb8;
-  --gh-gray-4: #909692;
-  --gh-gray-5: #232925;
-  --gh-gray-6: #101411;
-
-  /* Official GitHub Primary Palette — Green Hero */
-  --gh-green-1: #bfffd1;
-  --gh-green-2: #8cf2a6;
-  --gh-green-3: #5fed83;
-  --gh-green-4: #0fbf3e;
-  --gh-green-5: #08872b;
-  --gh-green-6: #0a241b;
-
-  /* Official GitHub Wider Spectrum Accents */
-  --gh-blue-2: #5fb9ff;
-  --gh-blue-3: #3094ff;
-  --gh-blue-4: #1a61fe;
-  --gh-blue-7: #002f7a;
-
-  --gh-purple-2: #c898fd;
-  --gh-purple-3: #b870ff;
-  --gh-purple-4: #8534f3;
-  --gh-indigo: #583af7;
-
-  --gh-gold: #c7a60b;
-  --gh-orange: #da7210;
-  --gh-red: #fa4549;
-  --gh-pink: #f73678;
-
-  /* Surfaces & Motion Curves (Xbox Series X fluid feel) */
-  --acrylic: rgba(35, 41, 37, 0.56);
-  --acrylic-strong: rgba(16, 20, 17, 0.82);
-  --border: rgba(228, 235, 230, 0.14);
-  --border-soft: rgba(228, 235, 230, 0.08);
-  --ease-console: cubic-bezier(0.22, 1, 0.36, 1);
-
-  font-family: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, sans-serif;
-}
 
 * {
   box-sizing: border-box;
@@ -62,11 +13,53 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--gh-gray-6);
-  color: var(--gh-gray-1);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 237, 131, 0.34) rgba(16, 20, 17, 0.5);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.modal::-webkit-scrollbar,
+.quick-ribbon::-webkit-scrollbar,
+.media-thumbs::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.modal::-webkit-scrollbar-track,
+.quick-ribbon::-webkit-scrollbar-track,
+.media-thumbs::-webkit-scrollbar-track {
+  background: rgba(11, 16, 13, 0.42);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+.modal::-webkit-scrollbar-thumb,
+.quick-ribbon::-webkit-scrollbar-thumb,
+.media-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(95, 237, 131, 0.28);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+.modal::-webkit-scrollbar-thumb:hover,
+.quick-ribbon::-webkit-scrollbar-thumb:hover,
+.media-thumbs::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 237, 131, 0.5);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 .console-os {
@@ -433,45 +426,7 @@ body {
   color: #ffccd0;
 }
 
-/* ---------- Xbox Series X Hero Spotlight Stage ---------- */
-
-.hero-stage {
-  position: relative;
-  border-radius: 26px;
-  overflow: hidden;
-  min-height: 455px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  margin-bottom: 34px;
-  border: 1px solid rgba(228, 235, 230, 0.14);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(15, 191, 62, 0.08);
-  background: var(--gh-gray-5);
-}
-
-.hero-stage-media {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 28%;
-  animation: heroMediaZoom 700ms var(--ease-console) both;
-}
-
-.hero-stage-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(16, 20, 17, 0.94) 0%, rgba(16, 20, 17, 0.72) 48%, rgba(16, 20, 17, 0.22) 100%),
-    linear-gradient(0deg, rgba(16, 20, 17, 0.96) 0%, rgba(16, 20, 17, 0.56) 44%, rgba(16, 20, 17, 0.12) 100%);
-}
-
-.hero-stage-content {
-  position: relative;
-  z-index: 2;
-  padding: 40px 40px 24px;
-  max-width: 720px;
-  animation: heroCopyEnter 420ms var(--ease-console) both;
-}
+/* ---------- Metadata Pills (Used in Settings & Technical Details) ---------- */
 
 .hero-eyebrow {
   display: flex;
@@ -499,29 +454,10 @@ body {
   color: var(--gh-green-2);
 }
 
-.eyebrow-web {
-  background: linear-gradient(135deg, rgba(95, 237, 131, 0.24), rgba(15, 191, 62, 0.28));
-  border-color: rgba(95, 237, 131, 0.6);
-  color: var(--gh-green-1);
-  box-shadow: 0 0 16px rgba(15, 191, 62, 0.26);
-}
-
 .eyebrow-gold {
   background: rgba(199, 166, 11, 0.2);
   border-color: rgba(199, 166, 11, 0.45);
   color: #f7e479;
-}
-
-.eyebrow-purple {
-  background: rgba(133, 52, 243, 0.24);
-  border-color: rgba(184, 112, 255, 0.45);
-  color: #dbbffd;
-}
-
-.eyebrow-blue {
-  background: rgba(26, 97, 254, 0.24);
-  border-color: rgba(95, 185, 255, 0.45);
-  color: #8dd6ff;
 }
 
 .eyebrow-neutral {
@@ -532,71 +468,21 @@ body {
   font-weight: 600;
 }
 
-.hero-title {
-  margin: 0 0 10px;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--gh-gray-1);
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
-}
-
-.hero-desc {
-  margin: 0 0 22px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--gh-gray-2);
-  max-width: 580px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.score-ring {
-  width: 52px;
-  height: 52px;
-  border-radius: 999px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 36, 27, 0.85);
-  border: 2px solid var(--gh-green-4);
-  box-shadow: 0 0 20px rgba(15, 191, 62, 0.35);
-}
-
-.score-ring strong {
-  font-size: 15px;
-  line-height: 1;
-  color: var(--gh-green-1);
-}
-
-.score-ring span {
-  font-size: 9px;
-  text-transform: uppercase;
-  color: var(--gh-green-3);
-  letter-spacing: 0.05em;
-}
-
 /* ---------- Overlapping Quick-Jump Tile Strip ---------- */
 
 .quick-ribbon-wrap {
   position: relative;
   z-index: 3;
-  padding: 6px 40px 26px;
+  padding: 4px 40px 28px;
 }
 
 .quick-ribbon-label {
-  font-size: 12px;
+  font-size: var(--text-xs, 12px);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gh-gray-3);
-  margin-bottom: 10px;
+  letter-spacing: var(--tracking-editorial, 0.12em);
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .quick-ribbon {
@@ -606,255 +492,7 @@ body {
   overflow-x: auto;
   padding: 12px 6px 16px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 191, 62, 0.45) transparent;
-}
-
-.ribbon-tile {
-  all: unset;
-  cursor: pointer;
-  position: relative;
-  flex: 0 0 168px;
-  height: 224px;
-  padding: 2px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: rgba(242, 245, 243, 0.1);
-  transition:
-    transform 420ms var(--ease-console),
-    box-shadow 420ms var(--ease-console);
-  animation: tileReveal 480ms var(--ease-console) both;
-}
-
-.ribbon-tile.is-lead {
-  flex: 0 0 300px;
-  height: 224px;
-}
-
-.ribbon-tile::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  background: conic-gradient(
-    from var(--angle),
-    var(--gh-green-4),
-    var(--gh-green-3),
-    var(--gh-blue-3),
-    var(--gh-purple-4),
-    var(--gh-green-4)
-  );
-  opacity: 0;
-  transition: opacity 420ms var(--ease-console);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.ribbon-tile:hover,
-.ribbon-tile:focus-visible,
-.ribbon-tile.is-focused {
-  transform: translateY(-8px) scale(1.04);
-  z-index: 4;
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.7),
-    0 0 32px rgba(15, 191, 62, 0.34);
-  animation: ghFocusGlow 2.6s ease-in-out infinite;
-}
-
-.ribbon-tile:hover::before,
-.ribbon-tile:focus-visible::before,
-.ribbon-tile.is-focused::before {
-  opacity: 1;
-  animation: ribbonSpin 3.5s linear infinite;
-}
-
-.ribbon-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--gh-gray-5);
-}
-
-.ribbon-flag {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #101411;
-  background: linear-gradient(135deg, #f7e479, var(--gh-gold));
-  box-shadow: 0 4px 14px rgba(199, 166, 11, 0.42);
-}
-
-.ribbon-score {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--gh-green-1);
-  background: rgba(16, 20, 17, 0.86);
-  border: 2px solid var(--gh-green-4);
-  box-shadow: 0 0 14px rgba(15, 191, 62, 0.42);
-  font-variant-numeric: tabular-nums;
-}
-
-.ribbon-info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  padding: 36px 14px 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  text-align: left;
-  background: linear-gradient(
-    0deg,
-    rgba(16, 20, 17, 0.96) 0%,
-    rgba(16, 20, 17, 0.72) 62%,
-    transparent 100%
-  );
-  backdrop-filter: blur(6px);
-}
-
-.ribbon-genre {
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gh-green-3);
-}
-
-.ribbon-title {
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.22;
-  color: var(--gh-gray-1);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-
-.ribbon-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 2px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #041509;
-  background: linear-gradient(135deg, var(--gh-green-3), var(--gh-green-4));
-  box-shadow: 0 4px 14px rgba(15, 191, 62, 0.45);
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: translateY(10px);
-  transition:
-    opacity 420ms var(--ease-console),
-    transform 420ms var(--ease-console),
-    max-height 420ms var(--ease-console),
-    padding 420ms var(--ease-console);
-}
-
-.ribbon-tile:hover .ribbon-cta,
-.ribbon-tile:focus-visible .ribbon-cta,
-.ribbon-tile.is-focused .ribbon-cta {
-  opacity: 1;
-  transform: translateY(0);
-  max-height: 28px;
-  padding: 5px 11px;
-}
-
-.game-tile {
-  all: unset;
-  cursor: pointer;
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--gh-gray-5);
-  border: 2px solid rgba(242, 245, 243, 0.09);
-  transition:
-    transform 360ms var(--ease-console),
-    border-color 320ms var(--ease-console),
-    box-shadow 360ms var(--ease-console);
-  animation: tileReveal 460ms var(--ease-console) both;
-}
-
-.game-tile:hover,
-.game-tile:focus-visible,
-.game-tile.is-focused {
-  transform: translateY(-6px) scale(1.045);
-  border-color: var(--gh-green-3);
-  z-index: 4;
-  box-shadow:
-    0 0 0 3px rgba(15, 191, 62, 0.32),
-    0 16px 38px rgba(0, 0, 0, 0.65),
-    0 0 28px rgba(15, 191, 62, 0.38);
-  animation: ghFocusGlow 2.4s ease-in-out infinite;
-}
-
-.tile-art {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  display: grid;
-  place-items: center;
-  transition: transform 700ms var(--ease-console);
-}
-
-.ribbon-tile:hover .tile-art,
-.ribbon-tile.is-focused .tile-art {
-  transform: scale(1.1);
-}
-
-.game-tile:hover .tile-art {
-  transform: scale(1.08);
-}
-
-.tile-gloss {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(125deg, transparent 28%, rgba(191, 255, 209, 0.22) 50%, transparent 72%);
-  transform: translateX(-110%);
-  transition: transform 760ms var(--ease-console);
-}
-
-.ribbon-tile:hover .tile-gloss,
-.ribbon-tile.is-focused .tile-gloss,
-.game-tile:hover .tile-gloss,
-.game-tile:focus-visible .tile-gloss {
-  transform: translateX(110%);
-}
-
-.cover-monogram {
-  font-size: 38px;
-  font-weight: 800;
-  color: rgba(242, 245, 243, 0.24);
-  letter-spacing: 0.08em;
+  scrollbar-color: rgba(95, 237, 131, 0.34) rgba(11, 16, 13, 0.35);
 }
 
 .hero-empty {
@@ -1051,118 +689,6 @@ input:focus {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
   gap: 18px;
-}
-
-.game-tile {
-  aspect-ratio: 16 / 10;
-  width: 100%;
-  display: block;
-}
-
-.tile-top {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 2;
-}
-
-.score-chip {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(16, 20, 17, 0.82);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-
-.score-chip.tier-featured {
-  color: var(--gh-green-3);
-  border-color: rgba(95, 237, 131, 0.45);
-}
-
-.score-chip.tier-verified {
-  color: var(--gh-blue-2);
-}
-
-.installed-chip,
-.web-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--gh-green-4);
-  color: #041509;
-  box-shadow: 0 4px 12px rgba(15, 191, 62, 0.4);
-}
-
-.web-chip {
-  background: linear-gradient(135deg, var(--gh-green-3), var(--gh-green-4));
-  border: 1px solid rgba(191, 255, 209, 0.65);
-  box-shadow: 0 4px 16px rgba(15, 191, 62, 0.5);
-}
-
-.tile-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 36px 14px 12px;
-  background: linear-gradient(0deg, rgba(16, 20, 17, 0.96) 12%, rgba(16, 20, 17, 0.55) 60%, transparent);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 10px;
-  z-index: 2;
-}
-
-.tile-meta-text {
-  min-width: 0;
-  text-align: left;
-}
-
-.tile-meta-text strong {
-  display: block;
-  font-size: 15px;
-  color: var(--gh-gray-1);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tile-meta-text span {
-  display: block;
-  font-size: 12px;
-  color: var(--gh-gray-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tile-icons {
-  display: flex;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-
-.tile-icons span {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 11px;
-  color: var(--gh-gray-2);
-  background: rgba(16, 20, 17, 0.72);
-  border: 1px solid var(--border-soft);
-  padding: 3px 6px;
-  border-radius: 6px;
 }
 
 /* ---------- Buttons (Silky Xbox Console Tactile Feel) ---------- */
@@ -1477,8 +1003,10 @@ input:focus {
   width: min(860px, 100%);
   max-height: 92vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 237, 131, 0.34) rgba(11, 16, 13, 0.45);
   position: relative;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72), 0 0 40px rgba(15, 191, 62, 0.12);
+  box-shadow: var(--shadow-modal);
   animation: modalZoomIn 320ms var(--ease-console) both;
 }
 
@@ -1511,17 +1039,30 @@ input:focus {
 
 .modal-header-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 20px 64px 16px 24px;
-  border-bottom: 1px solid var(--border-soft);
+  padding: 20px 68px 18px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(23, 29, 25, 0.72), rgba(16, 20, 17, 0.38));
+}
+
+.modal-header-meta {
+  min-width: 0;
+  flex: 1 1 280px;
 }
 
 .modal-header-bar h2 {
   margin: 0;
   font-size: 24px;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.modal-rail {
+  margin-top: 8px;
+  margin-bottom: 0;
 }
 
 .media-gallery {
@@ -1628,7 +1169,9 @@ input:focus {
   gap: 10px;
   margin-top: 12px;
   overflow-x: auto;
-  padding: 2px 0;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 237, 131, 0.34) rgba(11, 16, 13, 0.35);
 }
 
 .media-thumb {
@@ -1842,12 +1385,6 @@ input:focus {
   }
 }
 
-@keyframes ribbonSpin {
-  to {
-    --angle: 360deg;
-  }
-}
-
 @keyframes heroBreath {
   0%,
   100% {
@@ -1898,17 +1435,6 @@ input:focus {
   }
 }
 
-@keyframes heroCopyEnter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes tileReveal {
   from {
     opacity: 0;
@@ -1917,22 +1443,6 @@ input:focus {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes ghFocusGlow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 3px rgba(15, 191, 62, 0.32),
-      0 16px 38px rgba(0, 0, 0, 0.65),
-      0 0 24px rgba(15, 191, 62, 0.36);
-  }
-  50% {
-    box-shadow:
-      0 0 0 3px rgba(95, 237, 131, 0.48),
-      0 18px 42px rgba(0, 0, 0, 0.68),
-      0 0 36px rgba(95, 237, 131, 0.55);
   }
 }
 
@@ -1986,11 +1496,8 @@ input:focus {
   .console-stage {
     padding: 16px 18px 48px;
   }
-  .hero-stage-content {
-    padding: 28px 22px 18px;
-  }
   .quick-ribbon-wrap {
-    padding: 6px 22px 20px;
+    padding: 4px 22px 22px;
   }
   .library-row {
     flex-direction: column;

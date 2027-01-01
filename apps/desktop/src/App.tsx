@@ -11,7 +11,6 @@ import {
   FolderOpen,
   Gamepad2,
   Globe,
-  Image as ImageIcon,
   KeyRound,
   Library,
   Play,
@@ -21,11 +20,13 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
-  Star,
   Trash2,
   WifiOff,
   X,
 } from "lucide-react";
+import { HeroSpotlight } from "./components/HeroSpotlight";
+import { CatalogGridCard, QuickRibbonCard } from "./components/GameCards";
+import { createHoverIntent } from "./lib/hoverIntent";
 import {
   DEFAULT_FEEDS,
   GENRE_FILTERS,
@@ -52,6 +53,7 @@ import {
   onAppUpdateProgress,
   onDownloadProgress,
   openExternal,
+  openWebGame,
   saveGithubToken,
   setInstallDir,
   uninstallGame,
@@ -126,6 +128,11 @@ export default function App() {
   const [patInput, setPatInput] = useState("");
 
   const ribbonRef = useRef<HTMLDivElement | null>(null);
+  const hoverIntentRef = useRef<ReturnType<typeof createHoverIntent<string>> | null>(null);
+  if (!hoverIntentRef.current) {
+    hoverIntentRef.current = createHoverIntent<string>(165, (slug) => setFocusedSlug(slug));
+  }
+  const hoverIntent = hoverIntentRef.current;
   const tauri = isTauriRuntime();
 
   async function refreshAll(activeFeeds = feeds) {
@@ -232,6 +239,7 @@ export default function App() {
       cleanupUpd = unlisten;
     });
     return () => {
+      hoverIntent.dispose();
       window.clearInterval(clockTimer);
       cleanupDl?.();
       cleanupUpd?.();
@@ -327,10 +335,23 @@ export default function App() {
     }
   }
 
+  async function handlePlayWebGame(game: CatalogGame) {
+    if (!game.playUrl) return;
+    setStatusBanner(null);
+    try {
+      await openWebGame(game.slug, game.title, game.playUrl);
+    } catch (err) {
+      setStatusBanner({
+        kind: "error",
+        text: err instanceof Error ? err.message : "No se pudo abrir el juego en ventana integrada.",
+      });
+    }
+  }
+
   async function handleInstall(game: CatalogGame) {
     setStatusBanner(null);
     if (isWebPlayable(game) && game.playUrl) {
-      await handleOpenExternal(game.playUrl);
+      await handlePlayWebGame(game);
       return;
     }
     try {
@@ -431,7 +452,7 @@ export default function App() {
           </span>
           <span className="guide-wordmark">
             <strong>GitArcade</strong>
-            <small>v0.2.2</small>
+            <small>v0.2.3</small>
           </span>
         </button>
 
@@ -534,146 +555,42 @@ export default function App() {
 
         {tab === "discover" && (
           <div className="view-enter" key="view-discover">
-            {/* Hero Spotlight Stage + Overlapping Quick Ribbon (Xbox Series X signature layout) */}
+            {/* Hero Spotlight Stage + Overlapping Quick Ribbon (AAA Editorial Layout) */}
             {spotlightGame ? (
-              <section className="hero-stage">
-                <div
-                  key={`hero-bg-${spotlightGame.id}`}
-                  className="hero-stage-media"
-                  style={
-                    spotlightGame.cover.url
-                      ? { backgroundImage: `url("${spotlightGame.cover.url}")` }
-                      : { background: gradientForSlug(spotlightGame.slug) }
-                  }
-                />
-                <div className="hero-stage-scrim" />
-
-                <div key={`hero-copy-${spotlightGame.id}`} className="hero-stage-content">
-                  <div className="hero-eyebrow">
-                    {isWebPlayable(spotlightGame) ? (
-                      <span className="eyebrow-pill eyebrow-web">
-                        <Globe size={12} /> Web gratis
-                      </span>
-                    ) : (
-                      <span className="eyebrow-pill eyebrow-green">
-                        <ShieldCheck size={12} /> Gratis
-                      </span>
-                    )}
-                    {spotlightGame.quality.tier === "featured" && (
-                      <span className="eyebrow-pill eyebrow-gold">
-                        <Star size={12} /> Destacado
-                      </span>
-                    )}
-                    {spotlightGame.sourceMode === "itch_github" && (
-                      <span className="eyebrow-pill eyebrow-purple">Indie</span>
-                    )}
-                    {spotlightGame.tags.slice(0, 2).map((t) => (
-                      <span key={t} className="eyebrow-pill eyebrow-neutral">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <h1 className="hero-title">{spotlightGame.title}</h1>
-                  <p className="hero-desc">{spotlightGame.summary}</p>
-
-                  <div className="hero-actions">
-                    {isWebPlayable(spotlightGame) ? (
-                      <button
-                        type="button"
-                        className="btn btn-hero btn-web-play"
-                        onClick={() => void handleOpenExternal(spotlightGame.playUrl)}
-                      >
-                        <Play size={16} /> Jugar ahora (Web)
-                      </button>
-                    ) : spotlightInstalled ? (
-                      <button
-                        className="btn btn-hero"
-                        onClick={() => setConfirmLaunch({ game: spotlightInstalled, title: spotlightGame.title })}
-                      >
-                        <Play size={16} /> Jugar ahora
-                      </button>
-                    ) : (
-                      <button className="btn btn-hero" onClick={() => void handleInstall(spotlightGame)}>
-                        <Download size={16} /> Instalar gratis
-                      </button>
-                    )}
-                    <button className="btn btn-glass" onClick={() => openGameBlade(spotlightGame)}>
-                      {spotlightGame.trailer ? <Film size={15} /> : <Compass size={15} />} Ver ficha y tráiler
-                    </button>
-                    <div className="score-ring" title="Valoración general">
-                      <strong>{spotlightGame.quality.score}</strong>
-                      <span>pts</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Overlapping Xbox Series X quick-jump tile strip */}
+              <HeroSpotlight
+                game={spotlightGame}
+                isInstalled={Boolean(spotlightInstalled)}
+                onInstall={(g) => void handleInstall(g)}
+                onLaunch={(g) => {
+                  const local = installedBySlug.get(g.slug);
+                  if (local) setConfirmLaunch({ game: local, title: g.title });
+                }}
+                onOpenWeb={(g) => void handlePlayWebGame(g)}
+                onOpenDetails={openGameBlade}
+              >
                 <div className="quick-ribbon-wrap">
                   <div className="quick-ribbon-label">
                     {installed.length > 0 ? "Continuar y destacados" : "Destacados para ti"}
                   </div>
                   <div className="quick-ribbon" ref={ribbonRef}>
-                    {quickRibbonGames.map((game, idx) => {
-                      const isActive = spotlightGame.slug === game.slug;
-                      const isInst = installedBySlug.has(game.slug);
-                      return (
-                        <button
-                          key={game.id}
-                          type="button"
-                          className={`ribbon-tile ${idx === 0 ? "is-lead" : ""} ${isActive ? "is-focused" : ""}`}
-                          onMouseEnter={() => setFocusedSlug(game.slug)}
-                          onFocus={() => setFocusedSlug(game.slug)}
-                          onClick={() => openGameBlade(game)}
-                          onKeyDown={(e) => handleTileKeyNav(e, quickRibbonGames, idx)}
-                          style={{ animationDelay: `${idx * 45}ms` }}
-                        >
-                          <div className="ribbon-inner">
-                            <div
-                              className="tile-art"
-                              style={
-                                game.cover.url
-                                  ? { backgroundImage: `url("${game.cover.url}")` }
-                                  : { background: gradientForSlug(game.slug) }
-                              }
-                            >
-                              {!game.cover.url && (
-                                <span className="cover-monogram">{game.title.slice(0, 2).toUpperCase()}</span>
-                              )}
-                            </div>
-                            <div className="tile-gloss" />
-                            {idx === 0 && (
-                              <span className="ribbon-flag">
-                                <Star size={11} /> Top
-                              </span>
-                            )}
-                            <span className="ribbon-score">{game.quality.score}</span>
-                            <div className="ribbon-info">
-                              <span className="ribbon-genre">{game.tags[0]}</span>
-                              <strong className="ribbon-title">{game.title}</strong>
-                              <span className="ribbon-cta">
-                                {isWebPlayable(game) ? (
-                                  <>
-                                    <Globe size={12} /> Jugar en web
-                                  </>
-                                ) : isInst ? (
-                                  <>
-                                    <Play size={12} /> Jugar
-                                  </>
-                                ) : (
-                                  <>
-                                    <Download size={12} /> Ver y descargar
-                                  </>
-                                )}
-                              </span>
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
+                    {quickRibbonGames.map((game, idx) => (
+                      <QuickRibbonCard
+                        key={game.id}
+                        game={game}
+                        index={idx}
+                        isLead={idx === 0}
+                        isActive={spotlightGame.slug === game.slug}
+                        isInstalled={installedBySlug.has(game.slug)}
+                        onHoverEnter={(g) => hoverIntent.enter(g.slug)}
+                        onHoverLeave={() => hoverIntent.leave()}
+                        onFocusImmediate={(g) => hoverIntent.immediate(g.slug)}
+                        onOpen={openGameBlade}
+                        onKeyDown={(e) => handleTileKeyNav(e, quickRibbonGames, idx)}
+                      />
+                    ))}
                   </div>
                 </div>
-              </section>
+              </HeroSpotlight>
             ) : (
               <section className="hero-empty">
                 <div className="guide-orb orb-lg">
@@ -777,65 +694,20 @@ export default function App() {
                 </div>
               ) : (
                 <div className="tile-grid">
-                  {visibleGames.map((game, idx) => {
-                    const local = installedBySlug.get(game.slug);
-                    const isFocused = focusedSlug === game.slug;
-                    const webPlayable = isWebPlayable(game);
-                    return (
-                      <button
-                        key={game.id}
-                        type="button"
-                        className={`game-tile ${isFocused ? "is-focused" : ""}`}
-                        onMouseEnter={() => setFocusedSlug(game.slug)}
-                        onFocus={() => setFocusedSlug(game.slug)}
-                        onClick={() => openGameBlade(game)}
-                        onKeyDown={(e) => handleTileKeyNav(e, visibleGames, idx)}
-                        style={{ animationDelay: `${Math.min(idx, 12) * 35}ms` }}
-                      >
-                        <div
-                          className="tile-art"
-                          style={
-                            game.cover.url
-                              ? { backgroundImage: `url("${game.cover.url}")` }
-                              : { background: gradientForSlug(game.slug) }
-                          }
-                        >
-                          {!game.cover.url && (
-                            <span className="cover-monogram">{game.title.slice(0, 2).toUpperCase()}</span>
-                          )}
-                        </div>
-                        <div className="tile-gloss" />
-                        <div className="tile-top">
-                          <span className={`score-chip tier-${game.quality.tier}`}>{game.quality.score}</span>
-                          {webPlayable ? (
-                            <span className="web-chip">
-                              <Globe size={10} /> Web gratis
-                            </span>
-                          ) : local ? (
-                            <span className="installed-chip">Instalado</span>
-                          ) : null}
-                        </div>
-                        <div className="tile-bottom">
-                          <div className="tile-meta-text">
-                            <strong>{game.title}</strong>
-                            <span>{game.tags.slice(0, 2).join(" · ")}</span>
-                          </div>
-                          <div className="tile-icons">
-                            {game.trailer && (
-                              <span title="Incluye video">
-                                <Film size={12} />
-                              </span>
-                            )}
-                            {game.screenshots && game.screenshots.length > 0 && (
-                              <span title="Capturas">
-                                <ImageIcon size={12} /> {game.screenshots.length}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
+                  {visibleGames.map((game, idx) => (
+                    <CatalogGridCard
+                      key={game.id}
+                      game={game}
+                      index={idx}
+                      isActive={focusedSlug === game.slug}
+                      isInstalled={installedBySlug.has(game.slug)}
+                      onHoverEnter={(g) => hoverIntent.enter(g.slug)}
+                      onHoverLeave={() => hoverIntent.leave()}
+                      onFocusImmediate={(g) => hoverIntent.immediate(g.slug)}
+                      onOpen={openGameBlade}
+                      onKeyDown={(e) => handleTileKeyNav(e, visibleGames, idx)}
+                    />
+                  ))}
                 </div>
               )}
             </section>
@@ -974,7 +846,7 @@ export default function App() {
                 <RefreshCw size={16} /> Actualizaciones de GitArcade
               </h3>
               <p className="muted">
-                Versión instalada: <strong>v0.2.2</strong>.{" "}
+                Versión instalada: <strong>v0.2.3</strong>.{" "}
                 {appUpdate?.updateAvailable
                   ? `Hay una nueva versión disponible (v${appUpdate.latestVersion}).`
                   : "GitArcade busca actualizaciones automáticamente al abrirse."}
@@ -1163,35 +1035,55 @@ export default function App() {
                 </button>
 
                 <div className="modal-header-bar">
-                  <div>
+                  <div className="modal-header-meta">
                     <h2>{selected.title}</h2>
-                    <div className="hero-eyebrow" style={{ marginTop: 6, marginBottom: 0 }}>
-                      {selectedWebPlayable ? (
-                        <span className="eyebrow-pill eyebrow-web">
-                          <Globe size={12} /> Web gratis
+                    <div className="hero-rail modal-rail">
+                      <span className="hero-rail__kicker-group">
+                        <span className="hero-rail__beacon" aria-hidden="true" />
+                        <span className="hero-rail__kicker">
+                          {selected.trust.catalogVerified ? "SELECCIÓN OFICIAL" : "LISTA EXTERNA"}
                         </span>
-                      ) : (
-                        <span className="eyebrow-pill eyebrow-green">
-                          <ShieldCheck size={12} /> Gratis
-                        </span>
-                      )}
-                      {selected.trust.catalogVerified ? (
-                        <span className="eyebrow-pill eyebrow-blue">Selección oficial</span>
-                      ) : (
-                        <span className="eyebrow-pill eyebrow-gold">
-                          <AlertTriangle size={12} /> Lista externa
-                        </span>
-                      )}
+                      </span>
+                      <span className="hero-rail__divider" aria-hidden="true" />
+                      <span className="hero-rail__platform">
+                        {selectedWebPlayable ? "Juego directo · Gratuito" : "PC · Gratuito"}
+                      </span>
                       {selected.releases[0]?.assets[0] && (
-                        <span className="eyebrow-pill eyebrow-neutral">
-                          {formatBytes(selected.releases[0].assets[0].size)}
-                        </span>
+                        <>
+                          <span className="hero-rail__divider" aria-hidden="true" />
+                          <span className="hero-rail__genre">
+                            {formatBytes(selected.releases[0].assets[0].size)}
+                          </span>
+                        </>
                       )}
                     </div>
                   </div>
-                  <div className="score-ring">
-                    <strong>{selected.quality.score}</strong>
-                    <span>pts</span>
+                  <div
+                    className="hero-score-crest"
+                    role="group"
+                    aria-label={`Índice de calidad: ${selected.quality.score} sobre 100`}
+                  >
+                    <div className="hero-score-crest__header">
+                      <span className="hero-score-crest__label">ÍNDICE DE CALIDAD</span>
+                      <span className="hero-score-crest__readout">
+                        <strong className="hero-score-crest__value">
+                          {Number.isInteger(selected.quality.score)
+                            ? selected.quality.score
+                            : selected.quality.score.toFixed(1)}
+                        </strong>
+                        <span className="hero-score-crest__scale">/100</span>
+                      </span>
+                    </div>
+                    <div className="hero-score-crest__track" aria-hidden="true">
+                      <div
+                        className="hero-score-crest__fill"
+                        style={
+                          {
+                            "--score-ratio": Math.min(1, Math.max(0, selected.quality.score / 100)),
+                          } as React.CSSProperties
+                        }
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -1262,9 +1154,9 @@ export default function App() {
                       <button
                         type="button"
                         className="btn btn-hero btn-web-play"
-                        onClick={() => void handleOpenExternal(selected.playUrl)}
+                        onClick={() => void handlePlayWebGame(selected)}
                       >
-                        <Play size={15} /> Jugar ahora (Web)
+                        <Play size={15} /> Jugar al instante
                       </button>
                     ) : selectedLocal ? (
                       <button

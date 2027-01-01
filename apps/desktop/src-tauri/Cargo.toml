@@ -1,6 +1,6 @@
 [package]
 name = "gitarcade"
-version = "0.2.2"
+version = "0.2.3"
 description = "Open-source PC game launcher (MIT) for curated free games from itch.io and GitHub Releases."
 authors = ["Cristian Contreras and GitArcade contributors"]
 license = "MIT"

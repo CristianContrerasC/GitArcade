@@ -1,0 +1,37 @@
+{
+  "slug": "ivan",
+  "title": "IVAN (Iter Vehemens ad Necem)",
+  "summary": "Roguelike RPG gráfico de culto famoso por su combate por extremidades, simulación de materiales, dioses y humor negro.",
+  "description": "Iter Vehemens ad Necem (IVAN) es un RPG roguelike gráfico con personalidad única donde cada extremidad puede resultar herida, amputada o reemplazada por materiales exóticos como acero, oro o banano. Explora mazmorras impredecibles, negocia favores con un panteón caprichoso de dioses y sobrevive a sus mecánicas emergentes.",
+  "highlights": [
+    "Sistema único de daño por extremidades y reemplazos hechos de distintos materiales",
+    "Física de materiales interactiva: objetos que se oxidan, funden, rompen o transforman",
+    "Panteón de dioses que conceden milagros o castigos según tus ofrendas",
+    "Gráficos pixel art con tiles completos y versión portable lista para Windows"
+  ],
+  "provider": "github",
+  "repo": "Attnam/ivan",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://attnam.com/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["rpg", "roguelike", "turn-based", "pixel-art", "classic"],
+  "coverPathCandidates": ["Graphics/Menu.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/Attnam/ivan/master/Graphics/Menu.png",
+  "screenshots": [
+    {
+      "url": "https://i.ytimg.com/vi/WLkMmnLRqmo/maxresdefault.jpg",
+      "caption": "Exploración gráfica con tiles y combates letales en las tierras de Attnam"
+    },
+    {
+      "url": "https://i.ytimg.com/vi/8bTgZFBMopQ/maxresdefault.jpg",
+      "caption": "Sistema de extremidades, inventario y encuentros emergentes en IVAN"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "WLkMmnLRqmo",
+    "url": "https://www.youtube.com/watch?v=WLkMmnLRqmo",
+    "title": "IVAN: Iter Vehemens ad Necem - Violent Roguelike Game"
+  },
+  "preferredAssetPattern": "IVAN-.*-win\\.zip$"
+}

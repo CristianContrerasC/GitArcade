@@ -1,0 +1,40 @@
+{
+  "slug": "freeorion",
+  "title": "FreeOrion",
+  "summary": "Simulador 4X de imperios galácticos inspirado en Master of Orion donde colonizas sistemas estelares, investigas tecnologías y diseñas naves.",
+  "description": "FreeOrion te coloca al frente de una civilización interestelar en galaxias generadas al azar repletas de especies exóticas, anomalías y rutas estelares estratégicas. Administra colonias planetarias, desarrolla un extenso árbol científico, personaliza cascos y armamento de tus flotas y negocia o conquista la galaxia por turnos.",
+  "highlights": [
+    "Simulación galáctica 4X por turnos con decenas de especies y entornos planetarios",
+    "Diseñador completo de naves espaciales combinando cascos, motores, escudos y armas",
+    "Extenso árbol de investigación científica, política imperial y gestión de producción",
+    "Partidas contra IA avanzada, multijugador y soporte total para personalización"
+  ],
+  "provider": "github",
+  "repo": "freeorion/freeorion",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.freeorion.org/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["simulacion", "espacio", "4x", "gestion", "estrategia"],
+  "coverFallbackUrl": "https://dl.flathub.org/media/org/freeorion/FreeOrion/11ca5e265aeef297f19c75b5fa2c8ea4/screenshots/image-1_orig.png",
+  "screenshots": [
+    {
+      "url": "https://dl.flathub.org/media/org/freeorion/FreeOrion/11ca5e265aeef297f19c75b5fa2c8ea4/screenshots/image-1_orig.png",
+      "caption": "Mapa galáctico con rutas estelares y estadísticas detalladas de sistemas"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/freeorion/FreeOrion/11ca5e265aeef297f19c75b5fa2c8ea4/screenshots/image-3_orig.png",
+      "caption": "Cola de producción imperial para colonias, edificios y flotas espaciales"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/freeorion/FreeOrion/11ca5e265aeef297f19c75b5fa2c8ea4/screenshots/image-4_orig.png",
+      "caption": "Árbol tecnológico de investigación científica y desarrollo galáctico"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "gF3_RFsXeU8",
+    "url": "https://www.youtube.com/watch?v=gF3_RFsXeU8",
+    "title": "FreeOrion Official Gameplay"
+  },
+  "preferredAssetPattern": "^FreeOrion_v[0-9.]+_Win(32|64)_Setup\\.exe$"
+}

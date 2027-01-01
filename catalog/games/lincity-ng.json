@@ -1,0 +1,41 @@
+{
+  "slug": "lincity-ng",
+  "title": "LinCity-NG",
+  "summary": "Simulador clásico de construcción de ciudades en vista isométrica enfocado en economía, recursos y sostenibilidad ecológica.",
+  "description": "LinCity-NG te reta a diseñar, financiar y hacer crecer una metrópolis equilibrando vivienda, agricultura, industria, transporte y educación. Gana construyendo una economía 100% sostenible con energías renovables o desarrollando un programa espacial para evacuar a tu población antes de agotar los recursos naturales.",
+  "highlights": [
+    "Gestión profunda de presupuesto, empleos, suministros, contaminación y servicios públicos",
+    "Dos caminos hacia la victoria: sostenibilidad ecológica total o evacuación espacial",
+    "Gráficos isométricos nítidos con escenarios predefinidos y generación aleatoria de mapas",
+    "Versión portable y ligera para Windows lista para jugar sin complicaciones"
+  ],
+  "provider": "github",
+  "repo": "lincity-ng/lincity-ng",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://github.com/lincity-ng/lincity-ng",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["simulacion", "ciudades", "gestion", "ecologia", "tycoon"],
+  "coverPathCandidates": ["contrib/screenshots/screenshot-1.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/lincity-ng/lincity-ng/master/contrib/screenshots/screenshot-1.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/lincity-ng/lincity-ng/master/contrib/screenshots/screenshot-1.png",
+      "caption": "Metrópolis isométrica con zonas residenciales, parques y red energética"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lincity-ng/lincity-ng/master/contrib/screenshots/screenshot-2.png",
+      "caption": "Gestión de industria, transporte y transición hacia energías renovables"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lincity-ng/lincity-ng/master/contrib/screenshots/screenshot-3.png",
+      "caption": "Crecimiento urbano avanzado y planificación sostenible a largo plazo"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "vLmiqLxD2Eo",
+    "url": "https://www.youtube.com/watch?v=vLmiqLxD2Eo",
+    "title": "LinCity-NG Gameplay 4K (Windows)"
+  },
+  "preferredAssetPattern": "^lincity-ng-[0-9.]+-win64\\.zip$"
+}

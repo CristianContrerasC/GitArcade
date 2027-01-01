@@ -1,0 +1,40 @@
+{
+  "slug": "ring-racers",
+  "title": "Dr. Robotnik's Ring Racers",
+  "summary": "Frenético juego de carreras arcade de karts de alto nivel técnico con cientos de circuitos, copas, batalla y modo online.",
+  "description": "Dr. Robotnik's Ring Racers es un ambicioso juego gratuito de carreras de karts creado por Kart Krew Dev sobre el motor de código abierto de SRB2. Combina una estética retro vibrante con mecánicas profundas de derrape, anillos de velocidad, rebufo y objetos estratégicos, ofreciendo decenas de copas de Grand Prix, desafíos de habilidad, batallas en arena, pantalla dividida local y servidores multijugador.",
+  "highlights": [
+    "Mecánicas técnicas de karting con derrapes encadenados, anillos y rebufo",
+    "Cientos de circuitos creativos, modos Grand Prix, Contrarreloj y Batalla",
+    "Multijugador en pantalla dividida local y partidas en línea con servidores dedicados",
+    "Enorme soporte para mods comunitarios con nuevos personajes y pistas"
+  ],
+  "provider": "github",
+  "repo": "KartKrewDev/RingRacers",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.kartkrew.org/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["carreras", "kart", "arcade", "multijugador", "retro"],
+  "coverFallbackUrl": "https://i.ytimg.com/vi/KvAJCrdhrrQ/maxresdefault.jpg",
+  "screenshots": [
+    {
+      "url": "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-2_orig.png",
+      "caption": "Derrape a toda velocidad en Robotnik Coaster Zone"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-4_orig.png",
+      "caption": "Duelo rueda a rueda en los circuitos de Sonic Speedway Zone"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/kartkrew/RingRacers/f109f604f0fcc9e4af4cbb82cee2d5cd/screenshots/image-5_orig.png",
+      "caption": "Uso táctico de objetos y anillos en pleno adelantamiento"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "KvAJCrdhrrQ",
+    "url": "https://www.youtube.com/watch?v=KvAJCrdhrrQ",
+    "title": "Dr. Robotnik's Ring Racers - Promo (2024)"
+  },
+  "preferredAssetPattern": "Installer\\.exe$"
+}

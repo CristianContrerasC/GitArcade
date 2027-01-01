@@ -1,0 +1,42 @@
+{
+  "slug": "stickman-3d",
+  "title": "StickMan 3D: First Round",
+  "summary": "Juego indie de peleas 3D de código abierto en C++ y OpenGL inspirado en Tekken y los clásicos duelos de stickman, con modo 2 jugadores local e IA.",
+  "description": "StickMan 3D: First Round combina la nostalgia de las peleas de muñecos de palitos con un sistema de combate tridimensional ágil inspirado en Tekken. Desarrollado sobre un motor propio en C++ y OpenGL con estética cel-shading y lluvia estilizada, permite disfrutar de intensos duelos 1 contra 1 frente a la inteligencia artificial o contra un amigo en el mismo PC usando teclado o mando.",
+  "highlights": [
+    "Combate 3D fluido inspirado en Tekken con estilo visual cel-shading",
+    "Modos 1 jugador contra IA y multijugador local 1v1 en la misma pantalla",
+    "Compatible con teclado y mandos en un paquete portátil y ultra ligero para Windows",
+    "Proyecto indie libre en C++ y OpenGL 4.1 bajo licencia BSD-3-Clause"
+  ],
+  "provider": "github",
+  "repo": "stanislawfortonski/StickMan-3D",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://stan-fortonski.itch.io/stickman-3d-first-round",
+  "homepageUrl": "https://stan-fortonski.itch.io/stickman-3d-first-round",
+  "license": "BSD-3-Clause",
+  "freeVerified": true,
+  "tags": ["peleas", "3d", "indie", "multijugador-local", "arcade"],
+  "coverPathCandidates": ["ss/3.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/stanislawfortonski/StickMan-3D/master/ss/3.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/stanislawfortonski/StickMan-3D/master/ss/1.png",
+      "caption": "Duelo de artes marciales 3D con estética cel-shading en arena abierta"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stanislawfortonski/StickMan-3D/master/ss/2.png",
+      "caption": "Inicio de combate 1 contra 1 en StickMan 3D: First Round"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stanislawfortonski/StickMan-3D/master/ss/4.png",
+      "caption": "Intercambio de golpes y patadas bajo lluvia estilizada"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "XC_Xxf7IHnU",
+    "url": "https://www.youtube.com/watch?v=XC_Xxf7IHnU",
+    "title": "StickMan 3D: First Round — Gameplay oficial en C++ OpenGL"
+  },
+  "preferredAssetPattern": "_win64\\.zip$"
+}

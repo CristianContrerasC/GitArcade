@@ -1,0 +1,40 @@
+{
+  "slug": "pioneer",
+  "title": "Pioneer Space Sim",
+  "summary": "Simulador espacial 3D en mundo abierto con física newtoniana realista, aterrizajes planetarios sin cortes y comercio interestelar.",
+  "description": "Pioneer Space Sim te pone al mando de tu propia nave en una Vía Láctea repleta de millones de sistemas estelares explorables inspirada en Frontier: Elite 2. Calcula órbitas y frenadas gravitacionales reales, desciende sin pantallas de carga hasta puertos espaciales planetarios y forja tu destino como comerciante, explorador o cazarrecompensas.",
+  "highlights": [
+    "Modelo de vuelo newtoniano realista con órbitas, gravedad y maniobras de precisión",
+    "Transición continua sin cortes desde el espacio profundo hasta la superficie planetaria",
+    "Galaxia masiva con sistemas estelares reales y generados proceduralmente",
+    "Economía galáctica, misiones dinámicas, minería, combate espacial y soporte de mods"
+  ],
+  "provider": "github",
+  "repo": "pioneerspacesim/pioneer",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://pioneerspacesim.net/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["simulacion", "espacio", "vuelo", "comercio", "mundo-abierto"],
+  "coverFallbackUrl": "https://dl.flathub.org/media/net/pioneerspacesim/Pioneer/454dea21666edc2d57d2098ccb2dc52b/screenshots/image-1_orig.png",
+  "screenshots": [
+    {
+      "url": "https://dl.flathub.org/media/net/pioneerspacesim/Pioneer/454dea21666edc2d57d2098ccb2dc52b/screenshots/image-1_orig.png",
+      "caption": "Aproximación orbital y vuelo espacial con física newtoniana realista"
+    },
+    {
+      "url": "https://dl.flathub.org/media/net/pioneerspacesim/Pioneer/454dea21666edc2d57d2098ccb2dc52b/screenshots/image-2_orig.png",
+      "caption": "Exploración de sistemas solares a escala real y estaciones espaciales"
+    },
+    {
+      "url": "https://dl.flathub.org/media/net/pioneerspacesim/Pioneer/454dea21666edc2d57d2098ccb2dc52b/screenshots/image-3_orig.png",
+      "caption": "Instrumentación de cabina, comercio interestelar y navegación planetaria"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "xICFPVT9Iyw",
+    "url": "https://www.youtube.com/watch?v=xICFPVT9Iyw",
+    "title": "Pioneer Space Sim - A Bold New Frontier"
+  },
+  "preferredAssetPattern": "^pioneer-[0-9]+-win\\.exe$"
+}

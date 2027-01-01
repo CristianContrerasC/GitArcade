@@ -1,6 +1,6 @@
-export type ProviderId = "github" | "gitlab" | "gitea" | "feed";
+export type ProviderId = "github" | "gitlab" | "gitea" | "feed" | "web";
 
-export type SourceMode = "itch_github" | "github_oss" | "external_feed";
+export type SourceMode = "itch_github" | "github_oss" | "external_feed" | "web_playable";
 
 export type QualityTier = "featured" | "verified" | "review" | "quarantine";
 
@@ -31,9 +31,10 @@ export interface GameEntry {
   highlights?: string[];
   screenshots?: ScreenshotItem[];
   trailer?: TrailerInfo;
-  provider: "github";
-  repo: string;
-  sourceMode: "itch_github" | "github_oss";
+  provider: "github" | "web";
+  repo?: string;
+  sourceMode: "itch_github" | "github_oss" | "web_playable";
+  playUrl?: string;
   itchUrl?: string;
   homepageUrl?: string;
   license: string;
@@ -101,7 +102,7 @@ export interface CatalogGame {
   id: string;
   slug: string;
   provider: ProviderId;
-  repo: string;
+  repo?: string;
   title: string;
   summary: string;
   description?: string;
@@ -109,6 +110,7 @@ export interface CatalogGame {
   screenshots?: ScreenshotItem[];
   trailer?: TrailerInfo;
   sourceMode: SourceMode;
+  playUrl?: string;
   itchUrl?: string;
   homepageUrl?: string;
   repoUrl: string;
@@ -191,6 +193,6 @@ export type AppErrorCode =
   | "NOT_FOUND"
   | "CANCELLED";
 
-export function canonicalGameId(provider: ProviderId, repo: string): string {
-  return `${provider}:${repo}`;
+export function canonicalGameId(provider: ProviderId, repoOrSlug: string): string {
+  return `${provider}:${repoOrSlug}`;
 }

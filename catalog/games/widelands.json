@@ -1,0 +1,40 @@
+{
+  "slug": "widelands",
+  "title": "Widelands",
+  "summary": "Simulador de construcción de asentamientos y gestión económica inspirado en The Settlers II con cinco tribus jugables.",
+  "description": "En Widelands lideras a una pequeña tribu desde sus primeros edificios hasta levantar una civilización próspera mediante redes de caminos, transporte logístico y cadenas de producción detalladas. Administra leñadores, minas, granjas y astilleros en campañas narrativas, partidas contra la IA o enfrentamientos multijugador.",
+  "highlights": [
+    "Cinco tribus distintas con economías, arquitectura y cadenas productivas propias",
+    "Simulación logística minuciosa donde cada recurso viaja físicamente por tus caminos",
+    "Campañas completas para un jugador, modo escaramuza y multijugador en línea",
+    "Editor de mapas integrado y amplia colección de complementos gratuitos"
+  ],
+  "provider": "github",
+  "repo": "widelands/widelands",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.widelands.org/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["simulacion", "construccion", "economia", "gestion", "estrategia"],
+  "coverFallbackUrl": "https://dl.flathub.org/media/org/widelands/Widelands/07688f77ee219fb3940c807cf1129876/screenshots/image-4_orig.png",
+  "screenshots": [
+    {
+      "url": "https://dl.flathub.org/media/org/widelands/Widelands/07688f77ee219fb3940c807cf1129876/screenshots/image-4_orig.png",
+      "caption": "Vista detallada de un asentamiento de la tribu Atlante con cadenas de producción"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/widelands/Widelands/07688f77ee219fb3940c807cf1129876/screenshots/image-3_orig.png",
+      "caption": "Desarrollo de la tribu Amazona y panel de evaluación militar y económica"
+    },
+    {
+      "url": "https://dl.flathub.org/media/org/widelands/Widelands/07688f77ee219fb3940c807cf1129876/screenshots/image-2_orig.png",
+      "caption": "Selección entre las cinco tribus jugables con estilos arquitectónicos únicos"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "rXD93g7J11g",
+    "url": "https://www.youtube.com/watch?v=rXD93g7J11g",
+    "title": "Widelands Official Trailer"
+  },
+  "preferredAssetPattern": "^Widelands-[0-9.]+-x64\\.exe$"
+}

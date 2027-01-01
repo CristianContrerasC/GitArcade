@@ -1,0 +1,39 @@
+{
+  "slug": "opentyrian",
+  "title": "OpenTyrian",
+  "summary": "Legendario matamarcianos espacial de desplazamiento vertical con mejoras de nave, campaña narrativa y cooperativo.",
+  "description": "OpenTyrian trae de vuelta el aclamado shoot 'em up clásico Tyrian con soporte nativo para equipos modernos y los datos completos freeware de la versión 2.1 incluidos. Pilota tu caza espacial a través de cinco episodios, invierte créditos entre misiones para mejorar armas, escudos y generadores, y desata combos devastadores.",
+  "highlights": [
+    "Incluye el juego completo listo para jugar con los datos oficiales freeware de Tyrian 2.1",
+    "Profundo sistema de tienda para personalizar cañones frontales, traseros, naves y escudos",
+    "Modo historia de cinco episodios, modo arcade para uno o dos jugadores y secretos desbloqueables",
+    "Banda sonora clásica sintetizada fiel al original y compilación ligera de Windows x64"
+  ],
+  "provider": "github",
+  "repo": "opentyrian/opentyrian",
+  "sourceMode": "github_oss",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["accion", "shmup", "space", "arcade", "retro"],
+  "coverFallbackUrl": "https://dl.flathub.org/media/com/github/opentyrian.OpenTyrian/06cba44a6eef72a461e3a2b4d99804c8/screenshots/image-6_orig.png",
+  "screenshots": [
+    {
+      "url": "https://dl.flathub.org/media/com/github/opentyrian.OpenTyrian/06cba44a6eef72a461e3a2b4d99804c8/screenshots/image-3_orig.png",
+      "caption": "Acción espacial vertical enfrentando escuadrones y jefes enemigos"
+    },
+    {
+      "url": "https://dl.flathub.org/media/com/github/opentyrian.OpenTyrian/06cba44a6eef72a461e3a2b4d99804c8/screenshots/image-4_orig.png",
+      "caption": "Combate arcade con armas mejoradas, láseres y explosiones retro"
+    },
+    {
+      "url": "https://dl.flathub.org/media/com/github/opentyrian.OpenTyrian/06cba44a6eef72a461e3a2b4d99804c8/screenshots/image-5_orig.png",
+      "caption": "Sobrevuelo planetario esquivando oleadas enemigas a toda velocidad"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "ethDMkdDk_c",
+    "url": "https://www.youtube.com/watch?v=ethDMkdDk_c",
+    "title": "Tyrian Gameplay Showcase"
+  },
+  "preferredAssetPattern": "windows-x86_64\\.zip$"
+}

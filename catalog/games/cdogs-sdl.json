@@ -1,0 +1,41 @@
+{
+  "slug": "cdogs-sdl",
+  "title": "C-Dogs SDL",
+  "summary": "Frenético shooter arcade de vista cenital con campañas explosivas, cooperativo local y online, y editor de misiones.",
+  "description": "C-Dogs SDL moderniza el clásico run-and-gun de los años noventa con combates tácticos rápidos, entornos destructibles y decenas de armas. Juega en solitario o con hasta cuatro amigos en cooperativo o todos contra todos, cumpliendo objetivos mientras esquivas explosiones y hordas enemigas.",
+  "highlights": [
+    "Cooperativo local, pantalla dividida y multijugador en red con soporte para mandos",
+    "Decenas de campañas oficiales y comunitarias con misiones variadas y niveles destructibles",
+    "Gran arsenal de armas clásicas y explosivos, además de personalización completa de personajes",
+    "Editor de campañas integrado para crear y compartir tus propios mapas y objetivos"
+  ],
+  "provider": "github",
+  "repo": "cxong/cdogs-sdl",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://congusbongus.itch.io/cdogs-sdl",
+  "homepageUrl": "https://cxong.github.io/cdogs-sdl/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["accion", "shooter", "arcade", "co-op", "retro"],
+  "coverFallbackUrl": "https://img.itch.zone/aW1hZ2UvNzYxNy8yMDI5MS5wbmc=/original/cpsxwq.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/cxong/cdogs-sdl/gh-pages/_posts/multiplayer_screenshot.png",
+      "caption": "Partida multijugador con pantalla dividida y tiroteos cenitales"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cxong/cdogs-sdl/gh-pages/_posts/dm_screen.png",
+      "caption": "Acción intensa en modo duelo a muerte con gran variedad de armas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cxong/cdogs-sdl/gh-pages/_posts/ai_insurgency_2.png",
+      "caption": "Misiones de campaña enfrentando escuadrones enemigos en interiores"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "hgX3jz_HajE",
+    "url": "https://www.youtube.com/watch?v=hgX3jz_HajE",
+    "title": "C-Dogs SDL Gameplay Trailer"
+  },
+  "preferredAssetPattern": "win(64|32)\\.zip$"
+}

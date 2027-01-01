@@ -27,7 +27,6 @@ export function validateGameEntry(entry, fileName = "<memory>") {
     "title",
     "summary",
     "provider",
-    "repo",
     "sourceMode",
     "license",
     "freeVerified",
@@ -42,15 +41,37 @@ export function validateGameEntry(entry, fileName = "<memory>") {
   if (typeof entry.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug)) {
     errors.push(`${fileName}: invalid slug "${entry.slug}"`);
   }
-  if (entry.provider !== "github") {
-    errors.push(`${fileName}: unsupported provider "${entry.provider}"`);
-  }
-  if (typeof entry.repo !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.repo)) {
-    errors.push(`${fileName}: invalid repo "${entry.repo}"`);
-  }
-  if (entry.sourceMode !== "itch_github" && entry.sourceMode !== "github_oss") {
+
+  const validSourceModes = new Set(["itch_github", "github_oss", "web_playable"]);
+  if (!validSourceModes.has(entry.sourceMode)) {
     errors.push(`${fileName}: invalid sourceMode "${entry.sourceMode}"`);
   }
+
+  const isWebPlayable = entry.sourceMode === "web_playable";
+  const validProviders = isWebPlayable ? new Set(["github", "web"]) : new Set(["github"]);
+  if (!validProviders.has(entry.provider)) {
+    errors.push(`${fileName}: unsupported provider "${entry.provider}" for sourceMode "${entry.sourceMode}"`);
+  }
+
+  const repoPattern = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+  if (entry.provider === "github" || !isWebPlayable) {
+    if (typeof entry.repo !== "string" || !repoPattern.test(entry.repo)) {
+      errors.push(`${fileName}: invalid or missing repo "${entry.repo}"`);
+    }
+  } else if (entry.repo !== undefined) {
+    if (typeof entry.repo !== "string" || !repoPattern.test(entry.repo)) {
+      errors.push(`${fileName}: invalid optional reference repo "${entry.repo}"`);
+    }
+  }
+
+  if (isWebPlayable) {
+    if (!isHttpsUrl(entry.playUrl)) {
+      errors.push(`${fileName}: sourceMode "web_playable" requires a valid https:// playUrl`);
+    }
+  } else if (entry.playUrl !== undefined && !isHttpsUrl(entry.playUrl)) {
+    errors.push(`${fileName}: playUrl must use https://`);
+  }
+
   if (entry.sourceMode === "itch_github") {
     if (!isHttpsUrl(entry.itchUrl) || !/^https:\/\/[a-z0-9-]+\.itch\.io\/[a-z0-9-]+\/?$/.test(entry.itchUrl)) {
       errors.push(`${fileName}: sourceMode "itch_github" requires a valid https://*.itch.io/* itchUrl`);
@@ -177,9 +198,12 @@ export function runValidation() {
         errors.push(`${file}: filename must match slug "${entry.slug}"`);
       }
       if (slugs.has(entry.slug)) errors.push(`${file}: duplicate slug "${entry.slug}"`);
-      if (repos.has(entry.repo.toLowerCase())) errors.push(`${file}: duplicate repo "${entry.repo}"`);
       slugs.add(entry.slug);
-      repos.add(entry.repo.toLowerCase());
+      if (typeof entry.repo === "string" && entry.repo.length > 0) {
+        const repoKey = entry.repo.toLowerCase();
+        if (repos.has(repoKey)) errors.push(`${file}: duplicate repo "${entry.repo}"`);
+        repos.add(repoKey);
+      }
       gameCount += 1;
     }
   }

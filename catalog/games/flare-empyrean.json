@@ -1,0 +1,40 @@
+{
+  "slug": "flare-empyrean",
+  "title": "Flare: Empyrean Campaign",
+  "summary": "Action RPG isométrico de fantasía oscura al estilo Diablo clásico, con combate ágil, botín y una campaña completa.",
+  "description": "Flare: Empyrean Campaign es un RPG de acción en perspectiva isométrica construido sobre el motor libre FLARE. Tras ser exiliado de la ciudad de Empyrean, recorre regiones hostiles y mazmorras repletas de monstruos, mejora tus atributos y habilidades mágicas o marciales, y reúne botín legendario para forjar tu regreso.",
+  "highlights": [
+    "Campaña completa para un jugador con misiones, mazmorras y jefes finales",
+    "Progresión flexible de personaje orientada a combate cuerpo a cuerpo, arco o magia",
+    "Sistema clásico de botín, pociones, encantamientos y gestión de inventario",
+    "Motor ligero y totalmente modificable con soporte para mods de la comunidad"
+  ],
+  "provider": "github",
+  "repo": "flareteam/flare-game",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://flarerpg.org/",
+  "license": "GPL-3.0 AND CC-BY-SA-3.0",
+  "freeVerified": true,
+  "tags": ["rpg", "action-rpg", "isometric", "dark-fantasy", "hack-and-slash"],
+  "coverFallbackUrl": "https://flarerpg.org/wp-content/uploads/2026/05/empyrean_2.jpg",
+  "screenshots": [
+    {
+      "url": "https://flarerpg.org/wp-content/uploads/2026/05/empyrean_1.jpg",
+      "caption": "Combate isométrico de acción y exploración de mazmorras oscuras"
+    },
+    {
+      "url": "https://flarerpg.org/wp-content/uploads/2026/05/empyrean_2.jpg",
+      "caption": "Hechizos, habilidades y enfrentamientos contra grupos de enemigos"
+    },
+    {
+      "url": "https://flarerpg.org/wp-content/uploads/2026/05/empyrean_3.jpg",
+      "caption": "Recorrido por las tierras exteriores de la campaña Empyrean"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "rj7XfoCERK4",
+    "url": "https://www.youtube.com/watch?v=rj7XfoCERK4",
+    "title": "Flare: Empyrean Campaign (v1.15) Trailer"
+  },
+  "preferredAssetPattern": "^flare-win-.*\\.zip$"
+}

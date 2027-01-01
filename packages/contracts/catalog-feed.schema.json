@@ -23,7 +23,6 @@
         "id",
         "slug",
         "provider",
-        "repo",
         "title",
         "summary",
         "sourceMode",
@@ -37,9 +36,9 @@
         "releases"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^(github|gitlab|gitea|feed):.+" },
+        "id": { "type": "string", "pattern": "^(github|gitlab|gitea|feed|web):.+" },
         "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-        "provider": { "type": "string", "enum": ["github", "gitlab", "gitea", "feed"] },
+        "provider": { "type": "string", "enum": ["github", "gitlab", "gitea", "feed", "web"] },
         "repo": { "type": "string", "minLength": 3 },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
@@ -70,7 +69,8 @@
             "title": { "type": "string" }
           }
         },
-        "sourceMode": { "type": "string", "enum": ["itch_github", "github_oss", "external_feed"] },
+        "sourceMode": { "type": "string", "enum": ["itch_github", "github_oss", "external_feed", "web_playable"] },
+        "playUrl": { "type": "string", "pattern": "^https://.+" },
         "itchUrl": { "type": "string", "pattern": "^https://.+" },
         "homepageUrl": { "type": "string", "pattern": "^https://.+" },
         "repoUrl": { "type": "string", "pattern": "^https://.+" },
@@ -154,7 +154,27 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "sourceMode": { "const": "web_playable" } },
+            "required": ["sourceMode"]
+          },
+          "then": {
+            "required": ["playUrl"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "provider": { "const": "github" } },
+            "required": ["provider"]
+          },
+          "then": {
+            "required": ["repo"]
+          }
+        }
+      ]
     }
   }
 }

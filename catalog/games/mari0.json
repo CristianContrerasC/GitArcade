@@ -1,0 +1,40 @@
+{
+  "slug": "mari0",
+  "title": "Mari0",
+  "summary": "Plataformas 2D retro que fusiona la acción clásica de 8 bits con la pistola de portales, modo cooperativo local y editor de mapas.",
+  "description": "Mari0 combina la jugabilidad icónica de los plataformas clásicos de desplazamiento lateral con la física de portales inspirada en Portal. Atraviesa mundos conocidos y cámaras de pruebas usando portales en tiempo real, invita hasta a cuatro jugadores en cooperativo local o crea y comparte tus propios paquetes de niveles desde el editor integrado.",
+  "highlights": [
+    "Fusión brillante de plataformas 2D clásicas con física de portales y cubos",
+    "Modo multijugador cooperativo local para hasta 4 jugadores en la misma pantalla",
+    "Editor de niveles completo con soporte para paquetes de mapas comunitarios",
+    "Incluye campañas clásicas y cámaras de pruebas personalizadas listas para jugar"
+  ],
+  "provider": "github",
+  "repo": "Stabyourself/mari0",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://stabyourself.net/mari0/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["plataforma", "puzle", "2d", "retro", "cooperativo"],
+  "coverFallbackUrl": "https://stabyourself.net/images/screenshots/mari0-1.png",
+  "screenshots": [
+    {
+      "url": "https://stabyourself.net/images/screenshots/mari0-2.png",
+      "caption": "Resuelve puzles clásicos usando la pistola de portales en escenarios retro"
+    },
+    {
+      "url": "https://stabyourself.net/images/screenshots/mari0-3.png",
+      "caption": "Cámaras de pruebas con láseres, botones y físicas de impulso"
+    },
+    {
+      "url": "https://stabyourself.net/images/screenshots/mari0-4.png",
+      "caption": "Acción cooperativa multijugador y sombreros personalizables"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "SaoHMjS04vU",
+    "url": "https://www.youtube.com/watch?v=SaoHMjS04vU",
+    "title": "Mari0 Teaser Trailer - Mario Portals"
+  },
+  "preferredAssetPattern": "win64\\.zip$"
+}

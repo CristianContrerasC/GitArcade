@@ -1,0 +1,40 @@
+{
+  "slug": "dust-racing-2d",
+  "title": "Dust Racing 2D",
+  "summary": "Clásico juego de carreras 2D con vista cenital, desgaste de neumáticos, paradas en boxes, pantalla dividida y editor.",
+  "description": "Dust Racing 2D (Dustrac) es un homenaje de código abierto a los clásicos juegos de carreras de vista superior. Compite contra 11 pilotos controlados por la IA en carreras reñidas donde la gestión de trazadas, el desgaste de neumáticos y las paradas en boxes marcan la diferencia. Incluye modos Carrera, Contrarreloj y Duelo, pantalla dividida local para dos jugadores y un completo editor de circuitos.",
+  "highlights": [
+    "Carreras de 12 coches en pista con 3 niveles de dificultad y física fluida",
+    "Gestión de desgaste de neumáticos con paradas estratégicas en boxes",
+    "Multijugador local en pantalla dividida horizontal o vertical para 2 jugadores",
+    "Editor de circuitos integrado para crear y compartir tus propias pistas"
+  ],
+  "provider": "github",
+  "repo": "juzzlin/DustRacing2D",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://juzzlin.github.io/DustRacing2D/index.html",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["carreras", "arcade", "2d", "top-down", "multijugador"],
+  "coverFallbackUrl": "https://juzzlin.github.io/DustRacing2D/img/og.jpg",
+  "screenshots": [
+    {
+      "url": "https://juzzlin.github.io/DustRacing2D/img/Pack-960.webp",
+      "caption": "Carreras cenitales con pelotón compacto de 12 coches en pista"
+    },
+    {
+      "url": "https://juzzlin.github.io/DustRacing2D/img/SplitScreen-960.webp",
+      "caption": "Modo multijugador local en pantalla dividida para dos jugadores"
+    },
+    {
+      "url": "https://juzzlin.github.io/DustRacing2D/img/Editor.webp",
+      "caption": "Editor visual integrado para diseñar nuevos circuitos personalizados"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "3hrIzzItggQ",
+    "url": "https://www.youtube.com/watch?v=3hrIzzItggQ",
+    "title": "Dust Racing 2D Official Gameplay"
+  },
+  "preferredAssetPattern": "windows-x86\\.zip$"
+}

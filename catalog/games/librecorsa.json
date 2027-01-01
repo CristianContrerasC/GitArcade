@@ -1,0 +1,41 @@
+{
+  "slug": "librecorsa",
+  "title": "LibreCorsa",
+  "summary": "Simulador de automovilismo 3D de código abierto con física a 500 Hz, monoplazas, GT3, carreras con IA y multijugador.",
+  "description": "LibreCorsa es un ambicioso simulador de carreras de código abierto (AGPL-3.0) con modelo dinámico de 6 grados de libertad a 500 Hz y simulación térmica de neumáticos. Ofrece monoplazas modernos y clásicos, deportivos GT3, prototipos y turismos en más de 30 circuitos internacionales y tramos de montaña, con modo carrera, paradas en boxes, telemetría por vuelta, repeticiones, multijugador en línea y soporte para volante con force feedback.",
+  "highlights": [
+    "Motor de física vehicular a 500 Hz con temperatura de neumáticos y lluvia",
+    "Más de 30 circuitos (53 trazados) con monoplazas, GT3, prototipos y clásicos",
+    "Modo carrera, contrarreloj con fantasmas, paradas en boxes y telemetría",
+    "Multijugador en línea y soporte para teclado, mando, volante force feedback y VR"
+  ],
+  "provider": "github",
+  "repo": "librecorsa/librecorsa",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://librecorsa.org/",
+  "license": "AGPL-3.0",
+  "freeVerified": true,
+  "tags": ["carreras", "simulacion", "3d", "multijugador"],
+  "coverPathCandidates": ["docs/media/banner.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/docs/media/banner.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/docs/media/race-grid-rise.jpg",
+      "caption": "Parrilla de salida en RISE Motordrome frente a rivales controlados por IA"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/docs/media/on-track.jpg",
+      "caption": "Acción en pista con física vehicular a 500 Hz y telemetría en vivo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/docs/media/title-menu.jpg",
+      "caption": "Interfaz principal con acceso a carrera, contrarreloj y salas online"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "BeVR7FCTR8U",
+    "url": "https://www.youtube.com/watch?v=BeVR7FCTR8U",
+    "title": "LibreCorsa - F1 & Motorsport Gameplay"
+  },
+  "preferredAssetPattern": "win-x64\\.zip$"
+}

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { CatalogGame } from "@gitarcade/contracts";
-import { filterAndSortGames, formatBytes, normalizeFeedGames } from "./catalog";
+import {
+  GENRE_FILTERS,
+  countGamesByGenre,
+  filterAndSortGames,
+  formatBytes,
+  isWebPlayable,
+  matchesGenre,
+  normalizeFeedGames,
+} from "./catalog";
 
 const makeGame = (overrides: Partial<CatalogGame>): CatalogGame => ({
   id: "github:a/b",
@@ -39,6 +47,98 @@ describe("catalog helpers", () => {
 
     const sorted = filterAndSortGames(games, { query: "", sourceFilter: "all", tag: "all", sort: "score" });
     expect(sorted[0].slug).toBe("unciv");
+  });
+
+  it("maps Spanish and English tags to the 7 Xbox-style genres", () => {
+    expect(GENRE_FILTERS.map((g) => g.label)).toEqual([
+      "Todos",
+      "Acción",
+      "Plataforma",
+      "RPG",
+      "Carreras",
+      "Simulación",
+      "Peleas",
+    ]);
+
+    const games = [
+      makeGame({ slug: "osu-lazer", tags: ["rhythm", "arcade"] }),
+      makeGame({ slug: "shooter-es", tags: ["accion", "shooter"] }),
+      makeGame({ slug: "supertux", tags: ["platformer", "2d"] }),
+      makeGame({ slug: "plat-es", tags: ["plataforma", "metroidvania"] }),
+      makeGame({ slug: "spd", tags: ["roguelike", "pixel-art"] }),
+      makeGame({ slug: "supertuxkart", tags: ["racing", "3d"] }),
+      makeGame({ slug: "rally-es", tags: ["carreras", "rally"] }),
+      makeGame({ slug: "powder-toy", tags: ["sandbox", "physics", "simulation"] }),
+      makeGame({ slug: "openra", tags: ["rts", "strategy"] }),
+      makeGame({
+        id: "web:conchetufight",
+        slug: "conchetufight",
+        title: "ConchetuFight",
+        provider: "web",
+        repo: undefined,
+        sourceMode: "web_playable",
+        playUrl: "https://conchetufight.cl/jugar/",
+        repoUrl: "https://conchetufight.cl/",
+        tags: ["peleas", "lucha", "arcade", "chile"],
+      }),
+      makeGame({ slug: "brawler-en", title: "Brawler EN", tags: ["fighting", "brawler"] }),
+    ];
+
+    expect(matchesGenre(games[2], "plataforma")).toBe(true);
+    expect(matchesGenre(games[4], "rpg")).toBe(true);
+    expect(matchesGenre(games[5], "carreras")).toBe(true);
+    expect(matchesGenre(games[7], "simulacion")).toBe(true);
+    expect(matchesGenre(games[8], "simulacion")).toBe(true);
+    expect(matchesGenre(games[9], "peleas")).toBe(true);
+    expect(matchesGenre(games[10], "peleas")).toBe(true);
+
+    const peleas = filterAndSortGames(games, {
+      query: "",
+      sourceFilter: "all",
+      genre: "peleas",
+      tag: "all",
+      sort: "score",
+    });
+    expect(peleas.map((g) => g.slug)).toEqual(["brawler-en", "conchetufight"]);
+
+    const webOnly = filterAndSortGames(games, {
+      query: "conchetu",
+      sourceFilter: "web_playable",
+      genre: "peleas",
+      tag: "all",
+      sort: "score",
+    });
+    expect(webOnly.map((g) => g.slug)).toEqual(["conchetufight"]);
+
+    const counts = countGamesByGenre(games);
+    expect(counts.all).toBe(11);
+    expect(counts.plataforma).toBe(2);
+    expect(counts.carreras).toBe(2);
+    expect(counts.peleas).toBe(2);
+    expect(counts.simulacion).toBe(2);
+    expect(counts.rpg).toBe(1);
+    expect(counts.accion).toBeGreaterThanOrEqual(2);
+  });
+
+  it("identifies safe HTTPS web_playable games cleanly", () => {
+    expect(
+      isWebPlayable({
+        sourceMode: "web_playable",
+        playUrl: "https://conchetufight.cl/jugar/",
+      }),
+    ).toBe(true);
+    expect(
+      isWebPlayable({
+        sourceMode: "web_playable",
+        playUrl: "http://insecure.example/play",
+      }),
+    ).toBe(false);
+    expect(
+      isWebPlayable({
+        sourceMode: "github_oss",
+        playUrl: "https://example.com/play",
+      }),
+    ).toBe(false);
   });
 
   it("strips official verification badge on community feeds", () => {

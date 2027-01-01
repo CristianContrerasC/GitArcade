@@ -9,7 +9,6 @@
     "title",
     "summary",
     "provider",
-    "repo",
     "sourceMode",
     "license",
     "freeVerified",
@@ -72,7 +71,7 @@
     },
     "provider": {
       "type": "string",
-      "enum": ["github"]
+      "enum": ["github", "web"]
     },
     "repo": {
       "type": "string",
@@ -80,7 +79,11 @@
     },
     "sourceMode": {
       "type": "string",
-      "enum": ["itch_github", "github_oss"]
+      "enum": ["itch_github", "github_oss", "web_playable"]
+    },
+    "playUrl": {
+      "type": "string",
+      "pattern": "^https://.+"
     },
     "itchUrl": {
       "type": "string",
@@ -155,7 +158,36 @@
         "required": ["sourceMode"]
       },
       "then": {
-        "required": ["itchUrl"]
+        "required": ["itchUrl", "repo"],
+        "properties": { "provider": { "const": "github" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "sourceMode": { "const": "github_oss" } },
+        "required": ["sourceMode"]
+      },
+      "then": {
+        "required": ["repo"],
+        "properties": { "provider": { "const": "github" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "sourceMode": { "const": "web_playable" } },
+        "required": ["sourceMode"]
+      },
+      "then": {
+        "required": ["playUrl"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "provider": { "const": "github" } },
+        "required": ["provider"]
+      },
+      "then": {
+        "required": ["repo"]
       }
     }
   ]

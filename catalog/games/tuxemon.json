@@ -1,0 +1,40 @@
+{
+  "slug": "tuxemon",
+  "title": "Tuxemon",
+  "summary": "RPG retro pixel art de captura y combate de monstruos por turnos, de código abierto y con cientos de criaturas originales.",
+  "description": "Tuxemon es un RPG clásico de colección y entrenamiento de monstruos inspirado en los grandes títulos portátiles de 16 bits. Recorre pueblos, rutas y cuevas, captura y evoluciona cientos de criaturas creadas por la comunidad, y domina combates elementales por turnos en una aventura completamente gratuita y libre.",
+  "highlights": [
+    "Más de 300 monstruos originales con tipos elementales, técnicas y evoluciones",
+    "Combates estratégicos por turnos individuales y dobles con estados alterados",
+    "Estilo gráfico pixel art nostálgico con campaña, misiones y exploración",
+    "Arquitectura abierta que facilita crear mapas, historias y criaturas propias"
+  ],
+  "provider": "github",
+  "repo": "Tuxemon/Tuxemon",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.tuxemon.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["rpg", "monster-tamer", "pixel-art", "turn-based", "retro"],
+  "coverFallbackUrl": "https://www.tuxemon.org/images/banner-03.png",
+  "screenshots": [
+    {
+      "url": "https://www.tuxemon.org/images/banner-01.png",
+      "caption": "Exploración de pueblos y rutas con estética pixel art clásica"
+    },
+    {
+      "url": "https://www.tuxemon.org/images/banner-02.png",
+      "caption": "Batallas por turnos y captura de criaturas elementales"
+    },
+    {
+      "url": "https://www.tuxemon.org/images/featurette-01.png",
+      "caption": "Combates tácticos de monstruos y gestión del equipo"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "kTgTd16MnZ8",
+    "url": "https://www.youtube.com/watch?v=kTgTd16MnZ8",
+    "title": "Tuxemon Gameplay: Open Source Linux Pokemon Clone"
+  },
+  "preferredAssetPattern": "tuxemon-installer\\.exe$"
+}

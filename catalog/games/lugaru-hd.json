@@ -1,0 +1,40 @@
+{
+  "slug": "lugaru-hd",
+  "title": "Lugaru HD",
+  "summary": "Aclamado juego de peleas y artes marciales 3D de código abierto creado por Wolfire Games, protagonizado por Turner el conejo guerrero.",
+  "description": "Lugaru HD es el célebre juego de combate cuerpo a cuerpo y parkour acrobático que sentó las bases de Overgrowth, liberado como software libre bajo GPL-2.0. Encarna a Turner, un maestro de artes marciales que busca vengar a su aldea usando patadas giratorias, contraataques precisos, desarmes de cuchillos y sigilo a lo largo de una campaña completa y arenas de desafío.",
+  "highlights": [
+    "Sistema de combate marcial 3D táctico basado en ritmo, bloqueos, llaves y contraataques",
+    "Campaña de historia completa más múltiples arenas de combate y campañas comunitarias",
+    "Combate cuerpo a cuerpo acrobático con armas cuerpo a cuerpo y física ragdoll clásica",
+    "Versión HD libre (código GPL-2.0 y recursos CC-BY-SA) lista para jugar en Windows 64-bit"
+  ],
+  "provider": "github",
+  "repo": "osslugaru/lugaru",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://osslugaru.gitlab.io/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["peleas", "artes-marciales", "accion", "3d", "campana"],
+  "coverFallbackUrl": "https://osslugaru.gitlab.io/images/lugaru-banner.png",
+  "screenshots": [
+    {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25010/ss_c4d0d9e50c91331d9f2f58b2004a7457345d0492.1920x1080.jpg",
+      "caption": "Turner ejecutando una patada aérea acrobática en combate abierto"
+    },
+    {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25010/ss_5d7acc125d781e7a2b8e2422179098e5e44da340.1920x1080.jpg",
+      "caption": "Enfrentamiento de artes marciales contra múltiples rivales en la nieve"
+    },
+    {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25010/ss_8f7930cdde959a1e6a4bf8b86ee6c2ba4ea1f38d.1920x1080.jpg",
+      "caption": "Duelo en el desierto usando desarmes y contraataques precisos"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "LWTxaAj5w-4",
+    "url": "https://www.youtube.com/watch?v=LWTxaAj5w-4",
+    "title": "Lugaru HD — Tráiler oficial de Wolfire Games"
+  },
+  "preferredAssetPattern": "Windows64\\.zip$"
+}

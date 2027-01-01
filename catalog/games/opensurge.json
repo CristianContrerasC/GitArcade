@@ -1,0 +1,40 @@
+{
+  "slug": "opensurge",
+  "title": "Open Surge",
+  "summary": "Plataformas 2D de alta velocidad al estilo 16 bits protagonizado por Surge the Rabbit, con física fluida, editor integrado y motor SurgeScript.",
+  "description": "Open Surge combina un vibrante plataformas 2D inspirado en la época dorada de los 16 bits con un motor abierto muy versátil. Corre por bucles, rampas y escenarios repletos de secretos junto a Surge y sus compañeros, o diseña tus propios mundos, jefes y mecánicas usando el editor de niveles incluido y el lenguaje SurgeScript.",
+  "highlights": [
+    "Campaña protagonizada por Surge the Rabbit con física rápida de pendientes y bucles",
+    "Gráficos pixel art coloridos de 16 bits y banda sonora original llena de energía",
+    "Editor de niveles integrado en tiempo real para crear y probar escenarios al instante",
+    "Incluye el lenguaje SurgeScript para programar enemigos, jefes y juegos propios"
+  ],
+  "provider": "github",
+  "repo": "alemart/opensurge",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://opensurge2d.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["plataforma", "2d", "retro", "velocidad", "editor-niveles"],
+  "coverFallbackUrl": "https://opensurge2d.org/img/sunshine_classic.png",
+  "screenshots": [
+    {
+      "url": "https://opensurge2d.org/img/waterworks_2.png",
+      "caption": "Niveles acuáticos con rampas, anillos y detalles pixel art de 16 bits"
+    },
+    {
+      "url": "https://opensurge2d.org/img/level_editor_1.png",
+      "caption": "Editor de niveles integrado para construir fases y objetos personalizados"
+    },
+    {
+      "url": "https://opensurge2d.org/img/debug_mode.png",
+      "caption": "Modo de depuración y pruebas en vivo con el motor Open Surge"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "yfB1X-oe97M",
+    "url": "https://www.youtube.com/watch?v=yfB1X-oe97M",
+    "title": "Open Surge SAGE 2019 Trailer"
+  },
+  "preferredAssetPattern": "windows\\.zip$"
+}

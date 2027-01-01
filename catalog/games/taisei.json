@@ -1,0 +1,40 @@
+{
+  "slug": "taisei",
+  "title": "Taisei Project",
+  "summary": "Intenso bullet hell vertical de estilo danmaku con patrones hipnóticos, gráficos 3D en tiempo real y banda sonora original.",
+  "description": "Taisei Project es un fangame independiente y de código abierto inspirado en la saga Touhou Project. Elige entre varias heroínas y estilos de disparo para esquivar cortinas imposibles de proyectiles, dominar cartas de hechizo en seis fases llenas de jefes y superar desafíos en múltiples niveles de dificultad.",
+  "highlights": [
+    "Acción danmaku a 60 FPS con motor propio y escenarios 3D llenos de efectos visuales",
+    "Tres personajes jugables con variantes de disparo, bombas y mecánicas de riesgo-recompensa",
+    "Modo práctica por fase o jefe, repeticiones descargables y cuatro niveles de dificultad",
+    "Versión portátil de Windows lista para extraer y jugar sin instalación compleja"
+  ],
+  "provider": "github",
+  "repo": "taisei-project/taisei",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://taisei-project.org/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["accion", "bullet-hell", "shmup", "arcade"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/taisei-project/taisei-website/master/static/banner.webp",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/taisei-project/taisei-website/master/static/screenshots/009_1.4/taisei_20230908_01-32-03-510.png",
+      "caption": "Patrones de proyectiles danmaku y fondos 3D en la versión 1.4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/taisei-project/taisei-website/master/static/screenshots/009_1.4/taisei_20230908_01-34-30-656.png",
+      "caption": "Combate contra jefes con cartas de hechizo y disparos concentrados"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/taisei-project/taisei-website/master/static/screenshots/009_1.4/taisei_20230908_01-39-12-483.png",
+      "caption": "Lluvias de balas de alta precisión e iluminación renovada"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "4DsIH0bM3nI",
+    "url": "https://www.youtube.com/watch?v=4DsIH0bM3nI",
+    "title": "Taisei Project 1.4 Gameplay"
+  },
+  "preferredAssetPattern": "windows-x86_64\\.zip$"
+}

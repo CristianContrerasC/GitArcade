@@ -53,25 +53,43 @@ function findRepoRoot(): string {
   return path.resolve(here, "../../..");
 }
 
+function resolveCanonicalId(entry: GameEntry): string {
+  if (entry.provider === "web") {
+    return canonicalGameId("web", entry.slug);
+  }
+  return canonicalGameId(entry.provider, entry.repo ?? entry.slug);
+}
+
+function resolveRepoUrl(entry: GameEntry, fallbackHomepage?: string): string {
+  if (entry.repo) {
+    return `https://github.com/${entry.repo}`;
+  }
+  return entry.homepageUrl ?? fallbackHomepage ?? entry.playUrl ?? "";
+}
+
 async function resolveCover(
   client: GitHubApiClient,
   entry: GameEntry,
-  defaultBranch: string,
+  defaultBranch?: string,
 ): Promise<CoverInfo> {
-  const candidates = [...(entry.coverPathCandidates ?? []), ...DEFAULT_COVER_CANDIDATES];
-  for (const rel of candidates) {
-    if (rel.includes("..") || rel.startsWith("/") || rel.includes("\\")) continue;
-    const url = `https://raw.githubusercontent.com/${entry.repo}/${defaultBranch}/${rel}`;
-    if (await client.headOk(url)) {
-      return { source: "github_repo", url };
+  if (entry.repo && defaultBranch) {
+    const candidates = [...(entry.coverPathCandidates ?? []), ...DEFAULT_COVER_CANDIDATES];
+    for (const rel of candidates) {
+      if (rel.includes("..") || rel.startsWith("/") || rel.includes("\\")) continue;
+      const url = `https://raw.githubusercontent.com/${entry.repo}/${defaultBranch}/${rel}`;
+      if (await client.headOk(url)) {
+        return { source: "github_repo", url };
+      }
     }
   }
   if (entry.coverFallbackUrl?.startsWith("https://")) {
     return { source: "external", url: entry.coverFallbackUrl };
   }
-  const ogUrl = `https://opengraph.githubassets.com/1/${entry.repo}`;
-  if (await client.headOk(ogUrl)) {
-    return { source: "github_repo", url: ogUrl };
+  if (entry.repo) {
+    const ogUrl = `https://opengraph.githubassets.com/1/${entry.repo}`;
+    if (await client.headOk(ogUrl)) {
+      return { source: "github_repo", url: ogUrl };
+    }
   }
   return { source: "fallback", url: "" };
 }
@@ -86,16 +104,21 @@ function loadEntries(repoRoot: string): GameEntry[] {
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as GameEntry);
 }
 
-function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): CatalogGame {
-  const syntheticAsset = {
-    name: `${entry.slug}-win64.zip`,
-    url: `https://github.com/${entry.repo}/releases`,
-    size: 0,
-    os: "windows" as const,
-    architecture: "x64" as const,
-    format: "zip" as const,
-  };
-  const cover: CoverInfo = entry.coverFallbackUrl
+export function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): CatalogGame {
+  const isWebPlayable = entry.sourceMode === "web_playable";
+  const syntheticAssets = isWebPlayable
+    ? []
+    : [
+        {
+          name: `${entry.slug}-win64.zip`,
+          url: `https://github.com/${entry.repo}/releases`,
+          size: 0,
+          os: "windows" as const,
+          architecture: "x64" as const,
+          format: "zip" as const,
+        },
+      ];
+  const cover: CoverInfo = entry.coverFallbackUrl?.startsWith("https://")
     ? { source: "external", url: entry.coverFallbackUrl }
     : { source: "fallback", url: "" };
   const quality = evaluateQuality(
@@ -104,20 +127,20 @@ function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): Catalo
       stars: 0,
       forks: 0,
       totalDownloads: 0,
-      daysSinceLastRelease: 30,
-      hasDescription: true,
-      hasHomepage: Boolean(entry.homepageUrl),
+      daysSinceLastRelease: isWebPlayable ? 0 : 30,
+      hasDescription: Boolean(entry.description || entry.summary.length >= 30),
+      hasHomepage: Boolean(entry.homepageUrl || entry.playUrl),
       hasCover: cover.source !== "fallback",
       coverSource: cover.source,
-      windowsAssets: [syntheticAsset],
+      windowsAssets: syntheticAssets,
     },
     policy,
   );
   return {
-    id: canonicalGameId(entry.provider, entry.repo),
+    id: resolveCanonicalId(entry),
     slug: entry.slug,
     provider: entry.provider,
-    repo: entry.repo,
+    ...(entry.repo ? { repo: entry.repo } : {}),
     title: entry.title,
     summary: entry.summary,
     description: entry.description,
@@ -125,9 +148,10 @@ function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): Catalo
     screenshots: entry.screenshots,
     trailer: entry.trailer,
     sourceMode: entry.sourceMode,
+    ...(entry.playUrl ? { playUrl: entry.playUrl } : {}),
     itchUrl: entry.itchUrl,
-    homepageUrl: entry.homepageUrl,
-    repoUrl: `https://github.com/${entry.repo}`,
+    homepageUrl: entry.homepageUrl ?? (isWebPlayable ? entry.playUrl : undefined),
+    repoUrl: resolveRepoUrl(entry),
     license: entry.license,
     freeVerified: entry.freeVerified,
     tags: entry.tags,
@@ -140,6 +164,184 @@ function buildOfflineDryRunGame(entry: GameEntry, policy: QualityPolicy): Catalo
     quality,
     releases: [],
   };
+}
+
+export async function ingestEntry(
+  entry: GameEntry,
+  client: GitHubApiClient,
+  policy: QualityPolicy,
+): Promise<CatalogGame | null> {
+  const isWebPlayable = entry.sourceMode === "web_playable";
+
+  if (isWebPlayable && entry.provider === "web") {
+    const cover: CoverInfo = entry.coverFallbackUrl?.startsWith("https://")
+      ? { source: "external", url: entry.coverFallbackUrl }
+      : { source: "fallback", url: "" };
+    const quality = evaluateQuality(
+      {
+        entry,
+        stars: 0,
+        forks: 0,
+        totalDownloads: 0,
+        daysSinceLastRelease: 0,
+        hasDescription: Boolean(entry.description || entry.summary.length >= 30),
+        hasHomepage: Boolean(entry.homepageUrl || entry.playUrl),
+        hasCover: cover.source !== "fallback",
+        coverSource: cover.source,
+        windowsAssets: [],
+      },
+      policy,
+    );
+
+    if (quality.tier === "quarantine") {
+      console.warn(`SKIP/QUARANTINE ${entry.slug} (web_playable, score=${quality.score})`);
+      return null;
+    }
+
+    const game: CatalogGame = {
+      id: resolveCanonicalId(entry),
+      slug: entry.slug,
+      provider: "web",
+      ...(entry.repo ? { repo: entry.repo } : {}),
+      title: entry.title,
+      summary: entry.summary,
+      description: entry.description,
+      highlights: entry.highlights,
+      screenshots: entry.screenshots,
+      trailer: entry.trailer,
+      sourceMode: "web_playable",
+      playUrl: entry.playUrl,
+      itchUrl: entry.itchUrl,
+      homepageUrl: entry.homepageUrl ?? entry.playUrl,
+      repoUrl: resolveRepoUrl(entry),
+      license: entry.license,
+      freeVerified: entry.freeVerified,
+      tags: entry.tags,
+      cover,
+      trust: {
+        hostDigestPresent: false,
+        catalogVerified: true,
+        originFeed: "official",
+      },
+      quality,
+      releases: [],
+    };
+    console.log(
+      `OK ${entry.slug} (web): score=${quality.score} (${quality.tier}) cover=${cover.source} playUrl=${entry.playUrl}`,
+    );
+    return game;
+  }
+
+  if (!entry.repo) {
+    throw new Error(`Missing required GitHub repo for ${entry.slug}`);
+  }
+
+  const repo = await client.getJson<GitHubRepoRaw>(`https://api.github.com/repos/${entry.repo}`);
+  let rawReleases: GitHubReleaseRaw[] = [];
+  if (isWebPlayable) {
+    try {
+      rawReleases = await client.getJson<GitHubReleaseRaw[]>(
+        `https://api.github.com/repos/${entry.repo}/releases?per_page=15`,
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes("HTTP 404")) {
+        rawReleases = [];
+      } else {
+        throw err;
+      }
+    }
+  } else {
+    rawReleases = await client.getJson<GitHubReleaseRaw[]>(
+      `https://api.github.com/repos/${entry.repo}/releases?per_page=15`,
+    );
+  }
+
+  const releases: GameRelease[] = [];
+  let totalDownloads = 0;
+  for (const rel of rawReleases) {
+    if (rel.draft) continue;
+    for (const a of rel.assets) totalDownloads += a.download_count ?? 0;
+    const winAssets = selectWindowsAssets(rel.assets, {
+      preferredPattern: entry.preferredAssetPattern,
+      entrypoint: entry.entrypoint,
+    });
+    if (winAssets.length === 0) continue;
+    releases.push({
+      version: rel.tag_name,
+      releasedAt: rel.published_at,
+      prerelease: rel.prerelease,
+      notes: (rel.body ?? "").slice(0, 2000),
+      assets: winAssets,
+    });
+  }
+
+  // Always prefer stable (non-prerelease) releases first
+  releases.sort((a, b) => Number(a.prerelease) - Number(b.prerelease));
+  const stable = releases[0];
+  const winAssets = stable?.assets ?? [];
+  const cover = await resolveCover(client, entry, repo.default_branch);
+  const lastDate = stable?.releasedAt ? new Date(stable.releasedAt) : new Date(repo.pushed_at);
+  const daysSince = Math.max(0, (Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
+  const hostDigestPresent = winAssets.some((a) => Boolean(a.sha256));
+  const repoHomepage = repo.homepage?.startsWith("https://") ? repo.homepage : undefined;
+
+  const quality = evaluateQuality(
+    {
+      entry,
+      stars: repo.stargazers_count,
+      forks: repo.forks_count,
+      totalDownloads,
+      daysSinceLastRelease: daysSince,
+      hasDescription: Boolean(repo.description || entry.description),
+      hasHomepage: Boolean(repo.homepage || entry.homepageUrl || (isWebPlayable && entry.playUrl)),
+      hasCover: cover.source !== "fallback",
+      coverSource: cover.source,
+      windowsAssets: winAssets,
+    },
+    policy,
+  );
+
+  if (quality.tier === "quarantine") {
+    console.warn(`SKIP/QUARANTINE ${entry.slug} (score=${quality.score}, assets=${winAssets.length})`);
+    return null;
+  }
+
+  const game: CatalogGame = {
+    id: resolveCanonicalId(entry),
+    slug: entry.slug,
+    provider: entry.provider,
+    repo: entry.repo,
+    title: entry.title,
+    summary: entry.summary,
+    description: entry.description,
+    highlights: entry.highlights,
+    screenshots: entry.screenshots,
+    trailer: entry.trailer,
+    sourceMode: entry.sourceMode,
+    ...(entry.playUrl ? { playUrl: entry.playUrl } : {}),
+    itchUrl: entry.itchUrl,
+    homepageUrl: entry.homepageUrl ?? repoHomepage ?? (isWebPlayable ? entry.playUrl : undefined),
+    repoUrl: resolveRepoUrl(entry, repoHomepage),
+    license: entry.license,
+    freeVerified: entry.freeVerified,
+    tags: entry.tags,
+    stars: repo.stargazers_count,
+    forks: repo.forks_count,
+    downloads: totalDownloads,
+    cover,
+    trust: {
+      hostDigestPresent,
+      catalogVerified: true,
+      originFeed: "official",
+    },
+    quality,
+    releases: releases.slice(0, 3),
+  };
+  console.log(
+    `OK ${entry.slug}: score=${quality.score} (${quality.tier}) digest=${hostDigestPresent} cover=${cover.source} releases=${releases.length}`,
+  );
+  return game;
 }
 
 async function run(): Promise<void> {
@@ -182,93 +384,10 @@ async function run(): Promise<void> {
 
   for (const entry of entries) {
     try {
-      const repo = await client.getJson<GitHubRepoRaw>(`https://api.github.com/repos/${entry.repo}`);
-      const rawReleases = await client.getJson<GitHubReleaseRaw[]>(
-        `https://api.github.com/repos/${entry.repo}/releases?per_page=15`,
-      );
-
-      const releases: GameRelease[] = [];
-      let totalDownloads = 0;
-      for (const rel of rawReleases) {
-        if (rel.draft) continue;
-        for (const a of rel.assets) totalDownloads += a.download_count ?? 0;
-        const winAssets = selectWindowsAssets(rel.assets, {
-          preferredPattern: entry.preferredAssetPattern,
-          entrypoint: entry.entrypoint,
-        });
-        if (winAssets.length === 0) continue;
-        releases.push({
-          version: rel.tag_name,
-          releasedAt: rel.published_at,
-          prerelease: rel.prerelease,
-          notes: (rel.body ?? "").slice(0, 2000),
-          assets: winAssets,
-        });
+      const game = await ingestEntry(entry, client, policy);
+      if (game) {
+        games.push(game);
       }
-
-      // Always prefer stable (non-prerelease) releases first
-      releases.sort((a, b) => Number(a.prerelease) - Number(b.prerelease));
-      const stable = releases[0];
-      const winAssets = stable?.assets ?? [];
-      const cover = await resolveCover(client, entry, repo.default_branch);
-      const lastDate = stable?.releasedAt ? new Date(stable.releasedAt) : new Date(repo.pushed_at);
-      const daysSince = Math.max(0, (Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
-      const hostDigestPresent = winAssets.some((a) => Boolean(a.sha256));
-
-      const quality = evaluateQuality(
-        {
-          entry,
-          stars: repo.stargazers_count,
-          forks: repo.forks_count,
-          totalDownloads,
-          daysSinceLastRelease: daysSince,
-          hasDescription: Boolean(repo.description),
-          hasHomepage: Boolean(repo.homepage),
-          hasCover: cover.source !== "fallback",
-          coverSource: cover.source,
-          windowsAssets: winAssets,
-        },
-        policy,
-      );
-
-      if (quality.tier === "quarantine") {
-        console.warn(`SKIP/QUARANTINE ${entry.slug} (score=${quality.score}, assets=${winAssets.length})`);
-        continue;
-      }
-
-      games.push({
-        id: canonicalGameId(entry.provider, entry.repo),
-        slug: entry.slug,
-        provider: entry.provider,
-        repo: entry.repo,
-        title: entry.title,
-        summary: entry.summary,
-        description: entry.description,
-        highlights: entry.highlights,
-        screenshots: entry.screenshots,
-        trailer: entry.trailer,
-        sourceMode: entry.sourceMode,
-        itchUrl: entry.itchUrl,
-        homepageUrl: entry.homepageUrl ?? (repo.homepage?.startsWith("https://") ? repo.homepage : undefined),
-        repoUrl: `https://github.com/${entry.repo}`,
-        license: entry.license,
-        freeVerified: entry.freeVerified,
-        tags: entry.tags,
-        stars: repo.stargazers_count,
-        forks: repo.forks_count,
-        downloads: totalDownloads,
-        cover,
-        trust: {
-          hostDigestPresent,
-          catalogVerified: true,
-          originFeed: "official",
-        },
-        quality,
-        releases: releases.slice(0, 3),
-      });
-      console.log(
-        `OK ${entry.slug}: score=${quality.score} (${quality.tier}) digest=${hostDigestPresent} cover=${cover.source} releases=${releases.length}`,
-      );
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       errors.push(`${entry.slug}: ${msg}`);
@@ -312,7 +431,13 @@ async function run(): Promise<void> {
   }
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+
+if (isMain) {
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "alien",
+  "title": "ALIEN",
+  "summary": "Simulador de vida artificial y evolución acelerado por GPU capaz de simular ecosistemas con millones de células y partículas.",
+  "description": "ALIEN (Artificial Life Environment) combina un motor 2D de cuerpos blandos y fluidos con organismos celulares controlados por redes neuronales y genomas mutables. Diseña criaturas desde cero, altera las leyes físicas en vivo u observa cómo surgen ecosistemas completos en tiempo real (requiere tarjeta gráfica NVIDIA con CUDA).",
+  "highlights": [
+    "Simulación en tiempo real de millones de partículas, fluidos y células mediante CUDA",
+    "Organismos digitales con sensores, músculos, constructores y redes neuronales propias",
+    "Evolución abierta con mutaciones genéticas y ecosistemas emergentes autónomos",
+    "Editor de genomas integrado y galería de mundos creados por la comunidad"
+  ],
+  "provider": "github",
+  "repo": "chrxh/alien",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://alien-project.org/",
+  "license": "BSD-3-Clause",
+  "freeVerified": true,
+  "tags": ["simulacion", "evolucion", "vida-artificial", "sandbox", "fisica"],
+  "coverFallbackUrl": "https://alien-project.org/shared/img/garden-greenstars.webp",
+  "screenshots": [
+    {
+      "url": "https://alien-project.org/shared/img/garden-greenstars.webp",
+      "caption": "Ecosistemas emergentes con millones de partículas y células simuladas en GPU"
+    },
+    {
+      "url": "https://alien-project.org/shared/img/vort-coral-creature.webp",
+      "caption": "Organismos digitales con redes neuronales que evolucionan de forma autónoma"
+    },
+    {
+      "url": "https://alien-project.org/shared/img/gui-genome-editor.webp",
+      "caption": "Editor de genomas e interfaz interactiva para diseñar criaturas celulares"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "qwbMGPkoJmg",
+    "url": "https://www.youtube.com/watch?v=qwbMGPkoJmg",
+    "title": "ALIEN: Emerging Ecosystems (ALIFE 2024 Winner)"
+  },
+  "preferredAssetPattern": "^alien-setup\\.exe$"
+}

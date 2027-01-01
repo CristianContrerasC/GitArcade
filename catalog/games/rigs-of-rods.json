@@ -1,0 +1,40 @@
+{
+  "slug": "rigs-of-rods",
+  "title": "Rigs of Rods",
+  "summary": "Simulador de física de carrocería deformable en mundo abierto donde conduces camiones, autos, grúas, barcos y aeronaves.",
+  "description": "Rigs of Rods simula vehículos completos mediante una malla en tiempo real de nodos y vigas elásticas que se doblan, flexionan y deforman ante cada impacto o carga. Explora terrenos abiertos por tierra, mar y aire, opera maquinaria pesada con cables y cabrestantes, y amplía tu garaje con miles de vehículos creados por la comunidad.",
+  "highlights": [
+    "Física de cuerpos blandos en tiempo real con deformación realista de chasis y suspensión",
+    "Conducción terrestre, navegación marítima y simulación aérea dentro del mismo motor",
+    "Operación interactiva de grúas, remolques, cargas pesadas y vehículos de rescate",
+    "Modo multijugador en línea y soporte masivo para mods gratuitos de la comunidad"
+  ],
+  "provider": "github",
+  "repo": "RigsOfRods/rigs-of-rods",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.rigsofrods.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["simulacion", "vehiculos", "fisica", "sandbox", "conduccion"],
+  "coverFallbackUrl": "https://www.rigsofrods.org/_astro/background-truckrally.yzwuDcdj.png",
+  "screenshots": [
+    {
+      "url": "https://www.rigsofrods.org/_astro/background-truckrally.yzwuDcdj.png",
+      "caption": "Camiones de rally con física de carrocería deformable sobre terreno irregular"
+    },
+    {
+      "url": "https://www.rigsofrods.org/_astro/background-sunset.D6vCUCv4.png",
+      "caption": "Conducción libre al atardecer con simulación realista de suspensión y chasis"
+    },
+    {
+      "url": "https://www.rigsofrods.org/_astro/background-helicopter.CPc5UldY.png",
+      "caption": "Simulación aérea de helicópteros y aeronaves dentro del mismo mundo abierto"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "OagiMx2zwTA",
+    "url": "https://www.youtube.com/watch?v=OagiMx2zwTA",
+    "title": "Rigs of Rods 2022.12 Release Trailer"
+  },
+  "preferredAssetPattern": "^(rigs-of-rods-[0-9.]+|RoR_[0-9.]+_Setup)\\.exe$"
+}

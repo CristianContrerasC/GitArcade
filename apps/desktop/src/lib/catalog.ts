@@ -22,23 +22,204 @@ export const DEFAULT_FEEDS: FeedSubscription[] = [
   },
 ];
 
+export type GenreId =
+  | "all"
+  | "accion"
+  | "plataforma"
+  | "rpg"
+  | "carreras"
+  | "simulacion"
+  | "peleas";
+
+export interface GenreDefinition {
+  id: GenreId;
+  label: string;
+  tags: readonly string[];
+}
+
+export const GENRE_FILTERS: readonly GenreDefinition[] = [
+  { id: "all", label: "Todos", tags: [] },
+  {
+    id: "accion",
+    label: "Acción",
+    tags: [
+      "accion",
+      "action",
+      "arcade",
+      "shooter",
+      "fps",
+      "tps",
+      "bullet-hell",
+      "shmup",
+      "twin-stick",
+      "arena",
+      "mech",
+      "rhythm",
+      "hack-and-slash",
+      "action-arcade",
+    ],
+  },
+  {
+    id: "plataforma",
+    label: "Plataforma",
+    tags: [
+      "plataforma",
+      "plataformas",
+      "platformer",
+      "platform",
+      "metroidvania",
+      "jump-and-run",
+      "side-scroller",
+    ],
+  },
+  {
+    id: "rpg",
+    label: "RPG",
+    tags: [
+      "rpg",
+      "roguelike",
+      "roguelite",
+      "arpg",
+      "action-rpg",
+      "jrpg",
+      "tactical-rpg",
+      "dungeon-crawler",
+      "adventure",
+      "aventura",
+      "monster-tamer",
+    ],
+  },
+  {
+    id: "carreras",
+    label: "Carreras",
+    tags: [
+      "carreras",
+      "racing",
+      "race",
+      "kart",
+      "rally",
+      "driving",
+      "motorsport",
+      "drift",
+    ],
+  },
+  {
+    id: "simulacion",
+    label: "Simulación",
+    tags: [
+      "simulacion",
+      "simulation",
+      "sim",
+      "sandbox",
+      "strategy",
+      "estrategia",
+      "rts",
+      "4x",
+      "tycoon",
+      "city-builder",
+      "management",
+      "physics",
+      "building",
+      "factory",
+      "automation",
+      "flight",
+      "survival",
+    ],
+  },
+  {
+    id: "peleas",
+    label: "Peleas",
+    tags: [
+      "peleas",
+      "pelea",
+      "lucha",
+      "fighting",
+      "fighter",
+      "brawler",
+      "beat-em-up",
+      "beatemup",
+      "versus",
+      "martial-arts",
+      "wrestling",
+      "smash",
+    ],
+  },
+] as const;
+
+const GENRE_TAG_SETS: Record<GenreId, ReadonlySet<string>> = {
+  all: new Set(),
+  accion: new Set(GENRE_FILTERS[1].tags),
+  plataforma: new Set(GENRE_FILTERS[2].tags),
+  rpg: new Set(GENRE_FILTERS[3].tags),
+  carreras: new Set(GENRE_FILTERS[4].tags),
+  simulacion: new Set(GENRE_FILTERS[5].tags),
+  peleas: new Set(GENRE_FILTERS[6].tags),
+};
+
+function normalizeTag(tag: string): string {
+  return tag
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+export function isWebPlayable(game: Pick<CatalogGame, "sourceMode" | "playUrl">): boolean {
+  return (
+    game.sourceMode === "web_playable" &&
+    typeof game.playUrl === "string" &&
+    game.playUrl.startsWith("https://")
+  );
+}
+
+export function matchesGenre(game: Pick<CatalogGame, "tags">, genre: GenreId): boolean {
+  if (genre === "all") return true;
+  const tagSet = GENRE_TAG_SETS[genre];
+  if (!tagSet) return false;
+  return game.tags.some((t) => tagSet.has(normalizeTag(t)));
+}
+
+export function countGamesByGenre(games: CatalogGame[]): Record<GenreId, number> {
+  const counts: Record<GenreId, number> = {
+    all: games.length,
+    accion: 0,
+    plataforma: 0,
+    rpg: 0,
+    carreras: 0,
+    simulacion: 0,
+    peleas: 0,
+  };
+  for (const game of games) {
+    for (const def of GENRE_FILTERS) {
+      if (def.id !== "all" && matchesGenre(game, def.id)) {
+        counts[def.id] += 1;
+      }
+    }
+  }
+  return counts;
+}
+
 export function filterAndSortGames(
   games: CatalogGame[],
   opts: {
     query: string;
-    sourceFilter: "all" | "itch_github" | "github_oss" | "community";
+    sourceFilter: "all" | "itch_github" | "github_oss" | "web_playable" | "community";
+    genre?: GenreId;
     tag: string;
     sort: "score" | "stars" | "downloads" | "title";
   },
 ): CatalogGame[] {
   const q = opts.query.trim().toLowerCase();
+  const genre = opts.genre ?? "all";
   const filtered = games.filter((g) => {
     if (opts.sourceFilter === "itch_github" && g.sourceMode !== "itch_github") return false;
     if (opts.sourceFilter === "github_oss" && g.sourceMode !== "github_oss") return false;
+    if (opts.sourceFilter === "web_playable" && g.sourceMode !== "web_playable") return false;
     if (opts.sourceFilter === "community" && g.trust.originFeed !== "community") return false;
+    if (genre !== "all" && !matchesGenre(g, genre)) return false;
     if (opts.tag !== "all" && !g.tags.includes(opts.tag)) return false;
     if (q) {
-      const hay = `${g.title} ${g.summary} ${g.tags.join(" ")} ${g.repo}`.toLowerCase();
+      const hay = `${g.title} ${g.summary} ${g.tags.join(" ")} ${g.repo ?? ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

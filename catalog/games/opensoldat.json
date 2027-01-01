@@ -1,0 +1,39 @@
+{
+  "slug": "opensoldat",
+  "title": "OpenSoldat",
+  "summary": "Clásico shooter 2D lateral de acción vertiginosa con jetpacks, volteretas acrobáticas, bots y partidas multijugador.",
+  "description": "OpenSoldat es la versión abierta y comunitaria del legendario juego de acción 2D Soldat, mezclando la velocidad de Quake con tiroteos tácticos en arenas laterales. Vuela con propulsores, realiza saltos acrobáticos y domina un arsenal letal en modos clásicos como Capturar la Bandera, Duelo a Muerte e Infiltración.",
+  "highlights": [
+    "Combates 2D ultrarrápidos con físicas de movimiento, volteretas y propulsores jetpack",
+    "Amplio arsenal realista y clásico que incluye rifles, escopetas, lanzacohetes y sierra eléctrica",
+    "Modos multijugador online y partidas offline contra bots en decenas de mapas icónicos",
+    "Proyecto 100% libre bajo licencia MIT mantenido activamente por la comunidad"
+  ],
+  "provider": "github",
+  "repo": "opensoldat/opensoldat",
+  "sourceMode": "github_oss",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["accion", "shooter", "arena", "multiplayer", "2d"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/opensoldat/website-defunk/master/src/assets/images/home_hero/video_poster.jpg",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/opensoldat/website-defunk/master/src/assets/images/screenshots/ss_1.jpg",
+      "caption": "Combates aéreos con jetpack y armas pesadas en arena 2D"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/opensoldat/website-defunk/master/src/assets/images/screenshots/ss_2.jpg",
+      "caption": "Partida de Capturar la Bandera entre escuadrones rivales"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/opensoldat/website-defunk/master/src/assets/images/screenshots/ss_3.jpg",
+      "caption": "Tiroteos acrobáticos y explosiones en escenarios multinivel"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "TCT3StQ3zsY",
+    "url": "https://www.youtube.com/watch?v=TCT3StQ3zsY",
+    "title": "Soldat Official Gameplay Trailer"
+  },
+  "preferredAssetPattern": "^OpenSoldat-win32-x64.*\\.zip$"
+}

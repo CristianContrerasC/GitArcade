@@ -1,0 +1,41 @@
+{
+  "slug": "sulis",
+  "title": "Sulis",
+  "summary": "RPG táctico isométrico por turnos escrito en Rust, con gestión de grupo de héroes, campañas narrativas y combate profundo.",
+  "description": "Sulis es un CRPG táctico inspirado en clásicos de rol de fantasía como Baldur's Gate y los juegos de tablero. Crea a tu protagonista, recluta compañeros de distintas clases y razas, y avanza por campañas llenas de decisiones, mazmorras y batallas tácticas sobre cuadrícula donde cada habilidad y flanqueo cuentan.",
+  "highlights": [
+    "Combate táctico por turnos con grupo de aventureros, flanqueo y ataques de oportunidad",
+    "Varias campañas jugables incluidas con misiones, diálogos y exploración isométrica",
+    "Creación detallada de personajes con clases, árboles de habilidades y equipamiento",
+    "Motor nativo escrito en Rust con soporte abierto para campañas y mods en Lua"
+  ],
+  "provider": "github",
+  "repo": "Grokmoo/sulis",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.sulisgame.com/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["rpg", "tactical-rpg", "turn-based", "crpg", "fantasy"],
+  "coverPathCandidates": ["screenshot.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/Grokmoo/sulis/master/screenshot.png",
+  "screenshots": [
+    {
+      "url": "https://www.sulisgame.com/images/screenshots/sulis_screen01.png",
+      "caption": "Combate táctico por turnos liderando a tu grupo de aventureros"
+    },
+    {
+      "url": "https://www.sulisgame.com/images/screenshots/sulis_screen02.png",
+      "caption": "Exploración de mapas isométricos y diálogos de campaña"
+    },
+    {
+      "url": "https://www.sulisgame.com/images/screenshots/sulis_screen03.png",
+      "caption": "Gestión de habilidades, inventario y posicionamiento estratégico"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "gvibvDiVzn8",
+    "url": "https://www.youtube.com/watch?v=gvibvDiVzn8",
+    "title": "Sulis -- An RPG Created using Rust (Open Source Too!)"
+  },
+  "preferredAssetPattern": "win64\\.zip$"
+}

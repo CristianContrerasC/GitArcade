@@ -1,0 +1,40 @@
+{
+  "slug": "stunt-rally-3",
+  "title": "Stunt Rally 3",
+  "summary": "Juego 3D de rally y acrobacias con elementos de ciencia ficción, más de 230 circuitos, 33 vehículos y editor propio.",
+  "description": "Stunt Rally 3 combina conducción de rally basada en la física de VDrift con espectaculares circuitos acrobáticos de bucles, saltos gigantes, tuberías y campos de antigravedad. Impulsado por el motor gráfico Ogre-Next 3.0, incluye más de 230 pistas repartidas en 40 biomas que van desde selvas y desiertos hasta planetas alienígenas, junto a campeonatos, desafíos, pantalla dividida y un completo editor de pistas 3D.",
+  "highlights": [
+    "Más de 230 circuitos en 40 biomas naturales, volcánicos y de ciencia ficción",
+    "33 vehículos variados entre coches de rally, motos, vehículos extremos y futuristas",
+    "Modos Carrera rápida, Campeonatos, Desafíos, Colecciones y rebobinado instantáneo",
+    "Pantalla dividida para hasta 6 jugadores, juego en red y editor de circuitos 3D"
+  ],
+  "provider": "github",
+  "repo": "stuntrally/stuntrally3",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://cryham.org/stuntrally/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["carreras", "rally", "3d", "sci-fi", "multijugador"],
+  "coverFallbackUrl": "https://cryham.org/wp-content/uploads/2025/02/01-1024x640.jpg",
+  "screenshots": [
+    {
+      "url": "https://cryham.org/wp-content/uploads/2025/02/01-1024x640.jpg",
+      "caption": "Tramos de rally 3D en escenarios naturales y de ciencia ficción"
+    },
+    {
+      "url": "https://cryham.org/wp-content/uploads/2025/02/02-1024x640.jpg",
+      "caption": "Circuitos acrobáticos con saltos, peraltes extremos y física avanzada"
+    },
+    {
+      "url": "https://cryham.org/wp-content/uploads/2025/02/03-1024x640.jpg",
+      "caption": "Amplia variedad de vehículos, biomas y efectos gráficos en Ogre-Next"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "PWlyksN4vJk",
+    "url": "https://www.youtube.com/watch?v=PWlyksN4vJk",
+    "title": "Stunt Rally 3.3 Gameplay Showcase"
+  },
+  "preferredAssetPattern": "installer\\.exe$"
+}

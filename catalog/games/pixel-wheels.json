@@ -1,0 +1,46 @@
+{
+  "slug": "pixel-wheels",
+  "title": "Pixel Wheels",
+  "summary": "Juego arcade de carreras retro con vista cenital, derrapes rápidos, potenciadores y multijugador local en el mismo PC.",
+  "description": "Pixel Wheels recupera la esencia de los clásicos de carreras desde arriba con estética pixel art cuidada y controles directos. Compite en campeonatos temáticos a través de circuitos de asfalto, nieve, playas y ciudades, domina el derrape en curvas cerradas, aprovecha turbos y armas arcade para superar a tus rivales, y desafía a un amigo en modo local para dos jugadores.",
+  "highlights": [
+    "Estética pixel art retro y física de derrapes ágil de estilo arcade clásico",
+    "Múltiples campeonatos, circuitos variados y vehículos desbloqueables",
+    "Potenciadores en pista como turbo, misiles, minas y ametralladoras",
+    "Partidas en solitario o multijugador local para dos personas en un mismo PC"
+  ],
+  "provider": "github",
+  "repo": "agateau/pixelwheels",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://agateau.itch.io/pixelwheels",
+  "itchRating": {
+    "score": 3.9,
+    "votes": 17
+  },
+  "homepageUrl": "https://agateau.com/projects/pixelwheels/",
+  "license": "GPL-3.0-or-later",
+  "freeVerified": true,
+  "tags": ["carreras", "arcade", "2d", "retro", "indie"],
+  "coverPathCandidates": ["fastlane/metadata/android/en-US/images/featureGraphic.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/agateau/pixelwheels/master/fastlane/metadata/android/en-US/images/featureGraphic.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/agateau/pixelwheels/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1-go.png",
+      "caption": "Salida en parrilla sobre circuitos retro de vista cenital"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agateau/pixelwheels/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3-turbo.png",
+      "caption": "Aceleración con turbo y trazadas rápidas en curvas cerradas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agateau/pixelwheels/master/fastlane/metadata/android/en-US/images/phoneScreenshots/4-gun.png",
+      "caption": "Uso de armas y potenciadores arcade en plena carrera"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "dfTI45BL1Vs",
+    "url": "https://www.youtube.com/watch?v=dfTI45BL1Vs",
+    "title": "Pixel Wheels Official Trailer"
+  },
+  "preferredAssetPattern": "windows64\\.zip$"
+}

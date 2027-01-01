@@ -28,11 +28,15 @@ import {
 } from "lucide-react";
 import {
   DEFAULT_FEEDS,
+  GENRE_FILTERS,
+  countGamesByGenre,
   filterAndSortGames,
   formatBytes,
   gradientForSlug,
+  isWebPlayable,
   normalizeFeedGames,
   type FeedSubscription,
+  type GenreId,
 } from "./lib/catalog";
 import {
   cancelDownload,
@@ -104,7 +108,8 @@ export default function App() {
   const [clock, setClock] = useState(() => formatClock(new Date()));
 
   const [query, setQuery] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<"all" | "itch_github" | "github_oss" | "community">("all");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "itch_github" | "github_oss" | "web_playable" | "community">("all");
+  const [genreFilter, setGenreFilter] = useState<GenreId>("all");
   const [tagFilter, setTagFilter] = useState("all");
   const [sortBy, setSortBy] = useState<"score" | "stars" | "downloads" | "title">("score");
 
@@ -249,9 +254,11 @@ export default function App() {
     return ["all", ...[...set].sort()];
   }, [games]);
 
+  const genreCounts = useMemo(() => countGamesByGenre(games), [games]);
+
   const visibleGames = useMemo(
-    () => filterAndSortGames(games, { query, sourceFilter, tag: tagFilter, sort: sortBy }),
-    [games, query, sourceFilter, tagFilter, sortBy],
+    () => filterAndSortGames(games, { query, sourceFilter, genre: genreFilter, tag: tagFilter, sort: sortBy }),
+    [games, query, sourceFilter, genreFilter, tagFilter, sortBy],
   );
 
   const installedBySlug = useMemo(() => {
@@ -309,6 +316,10 @@ export default function App() {
 
   async function handleInstall(game: CatalogGame) {
     setStatusBanner(null);
+    if (isWebPlayable(game) && game.playUrl) {
+      window.open(game.playUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
     try {
       setSelected(null);
       setTab("downloads");
@@ -407,7 +418,7 @@ export default function App() {
           </span>
           <span className="guide-wordmark">
             <strong>GitArcade</strong>
-            <small>v0.2.0</small>
+            <small>v0.2.1</small>
           </span>
         </button>
 
@@ -526,9 +537,15 @@ export default function App() {
 
                 <div key={`hero-copy-${spotlightGame.id}`} className="hero-stage-content">
                   <div className="hero-eyebrow">
-                    <span className="eyebrow-pill eyebrow-green">
-                      <ShieldCheck size={12} /> Gratis
-                    </span>
+                    {isWebPlayable(spotlightGame) ? (
+                      <span className="eyebrow-pill eyebrow-web">
+                        <Globe size={12} /> Web gratis
+                      </span>
+                    ) : (
+                      <span className="eyebrow-pill eyebrow-green">
+                        <ShieldCheck size={12} /> Gratis
+                      </span>
+                    )}
                     {spotlightGame.quality.tier === "featured" && (
                       <span className="eyebrow-pill eyebrow-gold">
                         <Star size={12} /> Destacado
@@ -548,7 +565,16 @@ export default function App() {
                   <p className="hero-desc">{spotlightGame.summary}</p>
 
                   <div className="hero-actions">
-                    {spotlightInstalled ? (
+                    {isWebPlayable(spotlightGame) ? (
+                      <a
+                        className="btn btn-hero btn-web-play"
+                        href={spotlightGame.playUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Play size={16} /> Jugar ahora (Web)
+                      </a>
+                    ) : spotlightInstalled ? (
                       <button
                         className="btn btn-hero"
                         onClick={() => setConfirmLaunch({ game: spotlightInstalled, title: spotlightGame.title })}
@@ -605,7 +631,11 @@ export default function App() {
                           <div className="tile-gloss" />
                           <div className="tile-scrim">
                             <span className="tile-title">{game.title}</span>
-                            {isInst && <span className="tile-dot-installed">Instalado</span>}
+                            {isWebPlayable(game) ? (
+                              <span className="tile-dot-web">Web gratis</span>
+                            ) : isInst ? (
+                              <span className="tile-dot-installed">Instalado</span>
+                            ) : null}
                           </div>
                         </button>
                       );
@@ -646,6 +676,7 @@ export default function App() {
                         ["all", "Todos"],
                         ["itch_github", "Indies"],
                         ["github_oss", "Clásicos libres"],
+                        ["web_playable", "Web gratis"],
                         ["community", "Listas externas"],
                       ] as const
                     ).map(([value, label]) => (
@@ -662,7 +693,7 @@ export default function App() {
                     <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)}>
                       {allTags.map((t) => (
                         <option key={t} value={t}>
-                          {t === "all" ? "Todos los géneros" : t}
+                          {t === "all" ? "Todas las etiquetas" : t}
                         </option>
                       ))}
                     </select>
@@ -676,17 +707,49 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Xbox Series X-styled Genre Filter Bar */}
+              <div className="genre-bar" role="group" aria-label="Filtrar por género">
+                {GENRE_FILTERS.map((genre) => {
+                  const isActive = genreFilter === genre.id;
+                  const count = genreCounts[genre.id];
+                  return (
+                    <button
+                      key={genre.id}
+                      type="button"
+                      className={`genre-pill ${isActive ? "active" : ""}`}
+                      aria-pressed={isActive}
+                      onClick={() => setGenreFilter(genre.id)}
+                    >
+                      <span>{genre.label}</span>
+                      {games.length > 0 && <em className="genre-count">{count}</em>}
+                    </button>
+                  );
+                })}
+              </div>
+
               {visibleGames.length === 0 ? (
                 <div className="empty-tile">
                   <Sparkles size={26} />
                   <h3>Sin coincidencias</h3>
                   <p>Prueba con otra búsqueda o limpia los filtros para volver a ver todo el catálogo.</p>
+                  <button
+                    className="btn btn-glass"
+                    onClick={() => {
+                      setQuery("");
+                      setGenreFilter("all");
+                      setSourceFilter("all");
+                      setTagFilter("all");
+                    }}
+                  >
+                    Ver todos los juegos
+                  </button>
                 </div>
               ) : (
                 <div className="tile-grid">
                   {visibleGames.map((game, idx) => {
                     const local = installedBySlug.get(game.slug);
                     const isFocused = focusedSlug === game.slug;
+                    const webPlayable = isWebPlayable(game);
                     return (
                       <button
                         key={game.id}
@@ -713,7 +776,13 @@ export default function App() {
                         <div className="tile-gloss" />
                         <div className="tile-top">
                           <span className={`score-chip tier-${game.quality.tier}`}>{game.quality.score}</span>
-                          {local && <span className="installed-chip">Instalado</span>}
+                          {webPlayable ? (
+                            <span className="web-chip">
+                              <Globe size={10} /> Web gratis
+                            </span>
+                          ) : local ? (
+                            <span className="installed-chip">Instalado</span>
+                          ) : null}
                         </div>
                         <div className="tile-bottom">
                           <div className="tile-meta-text">
@@ -874,7 +943,7 @@ export default function App() {
                 <RefreshCw size={16} /> Actualizaciones de GitArcade
               </h3>
               <p className="muted">
-                Versión instalada: <strong>v0.2.0</strong>.{" "}
+                Versión instalada: <strong>v0.2.1</strong>.{" "}
                 {appUpdate?.updateAvailable
                   ? `Hay una nueva versión disponible (v${appUpdate.latestVersion}).`
                   : "GitArcade busca actualizaciones automáticamente al abrirse."}
@@ -1053,6 +1122,7 @@ export default function App() {
           }
           const currentMedia = mediaItems[activeMediaIdx] ?? mediaItems[0];
           const selectedLocal = installedBySlug.get(selected.slug);
+          const selectedWebPlayable = isWebPlayable(selected);
 
           return (
             <div className="modal-backdrop" onClick={() => setSelected(null)}>
@@ -1065,9 +1135,15 @@ export default function App() {
                   <div>
                     <h2>{selected.title}</h2>
                     <div className="hero-eyebrow" style={{ marginTop: 6, marginBottom: 0 }}>
-                      <span className="eyebrow-pill eyebrow-green">
-                        <ShieldCheck size={12} /> Gratis
-                      </span>
+                      {selectedWebPlayable ? (
+                        <span className="eyebrow-pill eyebrow-web">
+                          <Globe size={12} /> Web gratis
+                        </span>
+                      ) : (
+                        <span className="eyebrow-pill eyebrow-green">
+                          <ShieldCheck size={12} /> Gratis
+                        </span>
+                      )}
                       {selected.trust.catalogVerified ? (
                         <span className="eyebrow-pill eyebrow-blue">Selección oficial</span>
                       ) : (
@@ -1151,7 +1227,16 @@ export default function App() {
 
                 <div className="modal-content">
                   <div className="modal-actions">
-                    {selectedLocal ? (
+                    {selectedWebPlayable ? (
+                      <a
+                        className="btn btn-hero btn-web-play"
+                        href={selected.playUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Play size={15} /> Jugar ahora (Web)
+                      </a>
+                    ) : selectedLocal ? (
                       <button
                         className="btn btn-hero"
                         onClick={() => {
@@ -1176,9 +1261,11 @@ export default function App() {
                         <ExternalLink size={14} /> Página en itch.io
                       </a>
                     )}
-                    <a className="btn btn-glass" href={selected.repoUrl} target="_blank" rel="noreferrer">
-                      <ExternalLink size={14} /> Sitio oficial / código
-                    </a>
+                    {selected.repoUrl && selected.repoUrl !== selected.playUrl && (
+                      <a className="btn btn-glass" href={selected.repoUrl} target="_blank" rel="noreferrer">
+                        <ExternalLink size={14} /> {selected.repo ? "Sitio oficial / código" : "Sitio oficial"}
+                      </a>
+                    )}
                   </div>
 
                   <div className="about-block">
@@ -1206,7 +1293,11 @@ export default function App() {
                     </summary>
                     <div className="tech-details-body">
                       <div className="hero-eyebrow" style={{ marginBottom: 0 }}>
-                        {selected.trust.hostDigestPresent ? (
+                        {selectedWebPlayable ? (
+                          <span className="eyebrow-pill eyebrow-green">
+                            <Globe size={12} /> Ejecución directa en navegador (HTTPS)
+                          </span>
+                        ) : selected.trust.hostDigestPresent ? (
                           <span className="eyebrow-pill eyebrow-green">
                             <ShieldCheck size={12} /> Integridad SHA-256 verificable
                           </span>

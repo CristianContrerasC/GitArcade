@@ -1,0 +1,41 @@
+{
+  "slug": "angband",
+  "title": "Angband",
+  "summary": "Legendario RPG roguelike de fantasía oscura inspirado en Tolkien, con 100 niveles de mazmorra procedural y combate táctico.",
+  "description": "Angband es uno de los pilares históricos del rol roguelike. Partiendo de un pueblo en la superficie donde compras provisiones, desciende cien niveles procedurales repletos de artefactos únicos, dragones y señores oscuros hasta enfrentarte a Morgoth en las profundidades, eligiendo entre múltiples razas, clases y estilos gráficos con tiles o ASCII.",
+  "highlights": [
+    "Cien niveles de mazmorra procedural con monstruos únicos y artefactos legendarios",
+    "Gran abanico de razas y clases con escuelas de magia, sigilo y combate táctico",
+    "Incluye paquetes gráficos (tilesets) modernos además del modo ASCII tradicional",
+    "Más de tres décadas de desarrollo comunitario continuo y equilibrio refinado"
+  ],
+  "provider": "github",
+  "repo": "angband/angband",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://rephial.org/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["rpg", "roguelike", "turn-based", "dungeon-crawler", "classic"],
+  "coverPathCandidates": ["screenshots/title.png", "screenshots/game.png"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/angband/angband/master/screenshots/title.png",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/angband/angband/master/screenshots/game.png",
+      "caption": "Exploración clásica por turnos en las profundidades de Angband"
+    },
+    {
+      "url": "https://rephial.org/img/shot4.png",
+      "caption": "Modo gráfico con sprites y gestión de equipo en la mazmorra"
+    },
+    {
+      "url": "https://rephial.org/img/shot3.png",
+      "caption": "Enfrentamiento táctico frente a enemigos en niveles subterráneos"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "BDidsq-HQP8",
+    "url": "https://www.youtube.com/watch?v=BDidsq-HQP8",
+    "title": "Let's Play Angband: Ep 1 - To Use Graphics or Ascii?"
+  },
+  "preferredAssetPattern": "Angband-.*-win\\.zip$"
+}

@@ -56,3 +56,105 @@ test("rejects non-100 quality policy weight sum", () => {
   });
   assert.equal(errors.length, 1);
 });
+
+test("accepts valid web_playable game entry with provider web and no repo", () => {
+  const errors = validateGameEntry({
+    slug: "conchetufight",
+    title: "ConchetuFight",
+    summary: "Juego chileno de peleas arcade gratis directo en el navegador.",
+    provider: "web",
+    sourceMode: "web_playable",
+    playUrl: "https://conchetufight.cl/jugar/",
+    homepageUrl: "https://conchetufight.cl/",
+    license: "Freeware (Web Oficial)",
+    freeVerified: true,
+    tags: ["peleas", "lucha", "arcade", "indie", "chile"],
+  });
+  assert.deepEqual(errors, []);
+});
+
+test("accepts valid web_playable game entry with provider web and optional reference repo", () => {
+  const errors = validateGameEntry({
+    slug: "conchetufight",
+    title: "ConchetuFight",
+    summary: "Juego chileno de peleas arcade gratis directo en el navegador.",
+    provider: "web",
+    repo: "lextrack/Conchetufight",
+    sourceMode: "web_playable",
+    playUrl: "https://conchetufight.cl/jugar/",
+    license: "Freeware (Web Oficial)",
+    freeVerified: true,
+    tags: ["peleas", "arcade"],
+  });
+  assert.deepEqual(errors, []);
+});
+
+test("accepts valid web_playable game entry with provider github and repo", () => {
+  const errors = validateGameEntry({
+    slug: "conchetufight",
+    title: "ConchetuFight",
+    summary: "Juego chileno de peleas arcade gratis directo en el navegador.",
+    provider: "github",
+    repo: "lextrack/Conchetufight",
+    sourceMode: "web_playable",
+    playUrl: "https://conchetufight.cl/jugar/",
+    license: "MIT",
+    freeVerified: true,
+    tags: ["peleas", "arcade"],
+  });
+  assert.deepEqual(errors, []);
+});
+
+test("rejects web_playable without valid https playUrl", () => {
+  const missing = validateGameEntry({
+    slug: "missing-play",
+    title: "Missing Play",
+    summary: "A valid summary with more than ten characters.",
+    provider: "web",
+    sourceMode: "web_playable",
+    license: "Freeware",
+    freeVerified: true,
+    tags: ["peleas"],
+  });
+  assert.ok(missing.some((e) => e.includes("playUrl")));
+
+  const insecure = validateGameEntry({
+    slug: "http-play",
+    title: "HTTP Play",
+    summary: "A valid summary with more than ten characters.",
+    provider: "web",
+    sourceMode: "web_playable",
+    playUrl: "http://example.com/play",
+    license: "Freeware",
+    freeVerified: true,
+    tags: ["peleas"],
+  });
+  assert.ok(insecure.some((e) => e.includes("playUrl")));
+});
+
+test("rejects provider web for non-web_playable sourceMode and rejects github without repo", () => {
+  const badProvider = validateGameEntry({
+    slug: "bad-provider",
+    title: "Bad Provider",
+    summary: "A valid summary with more than ten characters.",
+    provider: "web",
+    sourceMode: "github_oss",
+    license: "MIT",
+    freeVerified: true,
+    tags: ["accion"],
+  });
+  assert.ok(badProvider.some((e) => e.includes("provider")));
+
+  const missingRepo = validateGameEntry({
+    slug: "gh-no-repo",
+    title: "GitHub No Repo",
+    summary: "A valid summary with more than ten characters.",
+    provider: "github",
+    sourceMode: "web_playable",
+    playUrl: "https://example.com/play",
+    license: "MIT",
+    freeVerified: true,
+    tags: ["peleas"],
+  });
+  assert.ok(missingRepo.some((e) => e.includes("repo")));
+});

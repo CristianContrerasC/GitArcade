@@ -1,0 +1,41 @@
+{
+  "slug": "veloren",
+  "title": "Veloren",
+  "summary": "RPG de acción en mundo abierto 3D con estética voxel, exploración libre, mazmorras, planeadores y modo cooperativo online.",
+  "description": "Veloren es un ambicioso RPG de acción y mundo abierto construido en Rust e inspirado en Cube World, Breath of the Wild y Dwarf Fortress. Explora un continente procedural lleno de ciudades, mazmorras, jefes y biomas dinámicos, crea equipo artesanal, domina distintas armas y magias, y juega en solitario o en servidores multijugador.",
+  "highlights": [
+    "Mundo abierto 3D voxel generado proceduralmente con clima, fauna y ciudades vivas",
+    "Combate en tiempo real con múltiples estilos de armas, habilidades y hechizos",
+    "Planeadores, escalada, crafteo profundo y mascotas domesticables",
+    "Modo un jugador local y multijugador cooperativo 100 % gratuito y libre"
+  ],
+  "provider": "github",
+  "repo": "veloren/veloren",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://veloren.net/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["rpg", "action-rpg", "open-world", "voxel", "multiplayer"],
+  "coverPathCandidates": ["assets/voxygen/background/bg_1.jpg"],
+  "coverFallbackUrl": "https://raw.githubusercontent.com/veloren/veloren/master/assets/voxygen/background/bg_1.jpg",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/veloren/veloren/master/assets/voxygen/background/bg_10.jpg",
+      "caption": "Exploración de biomas abiertos y paisajes voxel en Veloren"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/veloren/veloren/master/assets/voxygen/background/bg_12.jpg",
+      "caption": "Ciudades vivas, montañas y horizontes dinámicos del mundo abierto"
+    },
+    {
+      "url": "https://veloren.net/processed_images/gallery-0.50cacb0aa6b9efab.jpg",
+      "caption": "Aventuras en grupo y exploración aérea con planeador"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "weIK41W3tX0",
+    "url": "https://www.youtube.com/watch?v=weIK41W3tX0",
+    "title": "Veloren 0.15 Release Party Trailer"
+  },
+  "preferredAssetPattern": "weekly-windows-x86_64-.*\\.zip$"
+}

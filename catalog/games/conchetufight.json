@@ -1,0 +1,39 @@
+{
+  "slug": "conchetufight",
+  "title": "ConchetuFight 3.0",
+  "summary": "Juego de peleas arcade 2D en pixel art 100 % chileno, satírico y gratis directo en tu navegador, con 23 luchadores icónicos y escenarios nacionales.",
+  "description": "ConchetuFight 3.0 es el fenómeno indie chileno creado por Ricardo Valencia (El Tío IA) que lleva la cultura pop, la televisión y el humor criollo al ring de los clásicos arcade de 16 bits. Elige entre 23 luchadores y un personaje secreto para combatir en escenarios reconocibles como Valparaíso, Talca, Rapa Nui, el Estadio Nacional o arriba de una micro amarilla, con modos Arcade, Versus, Supervivencia, Torneo, La Vuelta a Chile y tazos digitales coleccionables.",
+  "highlights": [
+    "23 luchadores inspirados en figuras icónicas de la cultura pop chilena, más un personaje secreto",
+    "Escenarios emblemáticos de Chile como Valparaíso, Rapa Nui, Talca, Chiloé y el Estadio Nacional",
+    "Modos Arcade, Versus, Supervivencia, Torneo, La Vuelta a Chile, La Micro Llena y ranking online",
+    "100 % gratuito y jugable al instante en navegador web con teclado, control o pantalla táctil"
+  ],
+  "provider": "web",
+  "sourceMode": "web_playable",
+  "playUrl": "https://conchetufight.cl/jugar/",
+  "homepageUrl": "https://conchetufight.cl/",
+  "license": "Freeware (Web Oficial)",
+  "freeVerified": true,
+  "tags": ["peleas", "lucha", "arcade", "indie", "chile"],
+  "coverFallbackUrl": "https://conchetufight.cl/img/v3/portada3.webp",
+  "screenshots": [
+    {
+      "url": "https://conchetufight.cl/img/v3/s3-valpo.webp",
+      "caption": "Duelo nocturno en Valparaíso con los fuegos artificiales de Año Nuevo sobre la bahía"
+    },
+    {
+      "url": "https://conchetufight.cl/img/v3/s3-talca.webp",
+      "caption": "Combate en Talca frente al completo gigante en ConchetuFight 3.0"
+    },
+    {
+      "url": "https://conchetufight.cl/img/v3/s3-rapanui.webp",
+      "caption": "Pelea en Rapa Nui frente a los moái con estilo pixel art arcade"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "HV0dk61WzHc",
+    "url": "https://www.youtube.com/watch?v=HV0dk61WzHc",
+    "title": "ConchetuFight 3.0 — Gameplay y reseña en español (Tío Sektor)"
+  }
+}

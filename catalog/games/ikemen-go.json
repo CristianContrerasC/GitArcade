@@ -1,0 +1,36 @@
+{
+  "slug": "ikemen-go",
+  "title": "Ikemen GO",
+  "summary": "Juego y motor de peleas 2D de código abierto compatible con M.U.G.E.N, listo para jugar con Kung Fu Man, escenarios 2D/3D y multijugador online con rollback.",
+  "description": "Ikemen GO es el sucesor moderno y libre de M.U.G.E.N escrito en Go. Su paquete oficial de Windows incluye el screenpack completo, múltiples variantes jugables de Kung Fu Man y escenarios interactivos en 2D y 3D listos para combatir al instante, además de soportar miles de luchadores comunitarios, modos Tag/Equipo, entrenamiento avanzado y partidas en línea con netcode de rollback.",
+  "highlights": [
+    "Listo para jugar al instante con el paquete oficial de Kung Fu Man y escenarios 2D y 3D",
+    "Compatible con personajes, escenarios y screenpacks clásicos de M.U.G.E.N 1.1",
+    "Multijugador online integrado con netcode de rollback, modo entrenamiento y combates por equipos",
+    "Motor moderno en Go bajo licencia MIT con soporte para scripts Lua y ZSS"
+  ],
+  "provider": "github",
+  "repo": "ikemen-engine/Ikemen-GO",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://ikemen-engine.github.io/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["peleas", "arcade", "2d", "rollback", "mugen"],
+  "coverFallbackUrl": "https://ikemen-engine.github.io/resources/ikemen-go-logo-big.png",
+  "screenshots": [
+    {
+      "url": "https://i.ytimg.com/vi/jUl9HIMC8kM/maxresdefault.jpg",
+      "caption": "Combate en vivo corriendo sobre la versión estable Ikemen GO 1.0"
+    },
+    {
+      "url": "https://i.ytimg.com/vi/enVhulcYFtI/maxresdefault.jpg",
+      "caption": "Demostración de escenarios 3D integrados en Ikemen GO"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "jUl9HIMC8kM",
+    "url": "https://www.youtube.com/watch?v=jUl9HIMC8kM",
+    "title": "Ikemen GO 1.0 — Combate de prueba en vivo"
+  },
+  "preferredAssetPattern": "Ikemen_GO-.*-windows\\.zip$"
+}

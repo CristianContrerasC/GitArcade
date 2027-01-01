@@ -1,0 +1,40 @@
+{
+  "slug": "neverball",
+  "title": "Neverball",
+  "summary": "Clásico plataformas 3D de física y precisión donde inclinas el escenario para guiar una esfera por circuitos llenos de monedas y precipicios.",
+  "description": "Neverball propone un adictivo reto de habilidad y equilibrio en 3D en el que controlas la inclinación del suelo en lugar del personaje. Recolecta las monedas necesarias para abrir la meta antes de que se agote el tiempo a lo largo de cientos de niveles comunitarios, e incluye además el modo minigolf Neverputt.",
+  "highlights": [
+    "Mecánica precisa de inclinación del escenario con física fluida y respuesta inmediata",
+    "Cientos de pistas progresivas desde recorridos accesibles hasta retos extremos",
+    "Incluye Neverputt, un completo juego de minigolf 3D multijugador en el mismo paquete",
+    "Repeticiones guardables, soporte para mando y ratón, y amplia comunidad de mapas"
+  ],
+  "provider": "github",
+  "repo": "Neverball/neverball",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://neverball.org/",
+  "license": "GPL-2.0-or-later",
+  "freeVerified": true,
+  "tags": ["plataforma", "3d", "fisica", "arcade", "precision"],
+  "coverFallbackUrl": "https://neverball.org/images/anim.jpg",
+  "screenshots": [
+    {
+      "url": "https://neverball.org/images/screenshots/neverball-01.jpg",
+      "caption": "Plataformas suspendidas y rampas que exigen control milimétrico"
+    },
+    {
+      "url": "https://neverball.org/images/screenshots/neverball-03.jpg",
+      "caption": "Recoge monedas para desbloquear la meta antes de que termine el contador"
+    },
+    {
+      "url": "https://neverball.org/images/screenshots/neverball-05.jpg",
+      "caption": "Circuitos avanzados con curvas estrechas, saltos y obstáculos móviles"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "4TER-IRjvSo",
+    "url": "https://www.youtube.com/watch?v=4TER-IRjvSo",
+    "title": "Neverball 1.6 Gameplay"
+  },
+  "preferredAssetPattern": "win64\\.zip$"
+}

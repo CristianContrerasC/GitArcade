@@ -1,0 +1,41 @@
+{
+  "slug": "celeste-64",
+  "title": "Celeste 64: Fragments of the Mountain",
+  "summary": "Aventura oficial de plataformas en 3D creada por los autores de Celeste, con saltos precisos, impulsos aéreos y estética retro de 64 bits.",
+  "description": "Celeste 64: Fragments of the Mountain reimagina el universo de Celeste en un encantador plataformas 3D de estilo Nintendo 64 creado por Maddy Makes Games por el sexto aniversario del juego original. Explora una isla montañosa repleta de fresas ocultas, domina el salto doble y el impulso direccional, y descubre retos opcionales llenos de nostalgia y precisión.",
+  "highlights": [
+    "Creado por el equipo original de Celeste con música de Lena Raine y arte de 64 bits",
+    "Plataformas 3D de alta precisión con impulsos aéreos, agarres y rebotes",
+    "Decenas de fresas secretas, desafíos contrarreloj y diálogos con personajes queridos",
+    "Versión portátil para Windows de 64 bits completamente gratuita y lista para jugar"
+  ],
+  "provider": "github",
+  "repo": "ExOK/Celeste64",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://maddymakesgamesinc.itch.io/celeste64",
+  "homepageUrl": "https://maddymakesgamesinc.itch.io/celeste64",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["plataforma", "3d", "precision", "retro", "indie"],
+  "coverFallbackUrl": "https://img.itch.zone/aW1nLzE0ODYxNjEyLnBuZw==/original/kGrp4c.png",
+  "screenshots": [
+    {
+      "url": "https://img.itch.zone/aW1hZ2UvMjQ5MjA0Ny8xNDg2MTYyNS5wbmc=/original/2Gi6LA.png",
+      "caption": "Madeline explorando la montaña en el colorido mundo 3D de Celeste 64"
+    },
+    {
+      "url": "https://img.itch.zone/aW1nLzE0ODYyNTQxLmdpZg==/original/BGdUll.gif",
+      "caption": "Estética clásica de 64 bits y animaciones fluidas de salto e impulso"
+    },
+    {
+      "url": "https://i.ytimg.com/vi/_iOPEMnjAvI/maxresdefault.jpg",
+      "caption": "Retos de precisión y recolección de fresas por toda la montaña"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "_iOPEMnjAvI",
+    "url": "https://www.youtube.com/watch?v=_iOPEMnjAvI",
+    "title": "Celeste 64: Fragments of the Mountain - 100% Playthrough - No Commentary"
+  },
+  "preferredAssetPattern": "Windows-x64\\.zip$"
+}

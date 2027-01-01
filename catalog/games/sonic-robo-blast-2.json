@@ -1,0 +1,40 @@
+{
+  "slug": "sonic-robo-blast-2",
+  "title": "Sonic Robo Blast 2",
+  "summary": "Aclamado plataformas 3D de alta velocidad con campaña completa, múltiples personajes jugables, multijugador online y enorme escena de mods.",
+  "description": "Sonic Robo Blast 2 es un ambicioso plataformas 3D gratuito de código abierto desarrollado durante más de dos décadas por la comunidad de Sonic Team Junior. Recorre zonas vibrantes llenas de rutas alternativas, anillos y jefes memorables controlando a personajes con habilidades únicas, o únete a partidas cooperativas y competitivas en línea.",
+  "highlights": [
+    "Campaña 3D extensa con zonas repletas de secretos, emblemas y jefes clásicos",
+    "Múltiples personajes desbloqueables con habilidades distintas de vuelo, impulso y escalada",
+    "Modos multijugador en línea y pantalla dividida: cooperativo, carrera y captura la bandera",
+    "Soporte nativo para complementos comunitarios, niveles extra y personajes creados por fans"
+  ],
+  "provider": "github",
+  "repo": "STJr/SRB2",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://www.srb2.org/",
+  "license": "GPL-2.0",
+  "freeVerified": true,
+  "tags": ["plataforma", "3d", "velocidad", "retro", "multijugador"],
+  "coverFallbackUrl": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/gfz1st.png",
+  "screenshots": [
+    {
+      "url": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/GFZ2.png",
+      "caption": "Velocidad y exploración vertical en Greenflower Zone Acto 2"
+    },
+    {
+      "url": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/THZ1.png",
+      "caption": "Niveles industriales llenos de resortes, anillos y rutas secretas"
+    },
+    {
+      "url": "https://srb2wp-data.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/srb2-title.png",
+      "caption": "Pantalla principal de Sonic Robo Blast 2 v2.2 con soporte completo para mods"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "Ia097A0pKNM",
+    "url": "https://www.youtube.com/watch?v=Ia097A0pKNM",
+    "title": "Sonic Robo Blast 2 v2.2 - Release Trailer"
+  },
+  "preferredAssetPattern": "Installer\\.exe$"
+}

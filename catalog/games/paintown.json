@@ -1,0 +1,40 @@
+{
+  "slug": "paintown",
+  "title": "Paintown",
+  "summary": "Clásico beat 'em up 2D de desplazamiento lateral al estilo Streets of Rage, con campaña propia, cooperativo local y modo de peleas M.U.G.E.N integrado.",
+  "description": "Paintown es un juego de peleas callejeras de código abierto inspirado en los arcades dorados de los 90 como Streets of Rage y Final Fight. Avanza por niveles llenos de pandillas usando combos, armas y golpes especiales en solitario o cooperativo, y alterna cuando quieras a su motor M.U.G.E.N integrado para disfrutar de combates 1 contra 1 y contenido creado por la comunidad.",
+  "highlights": [
+    "Campaña beat 'em up completa de desplazamiento lateral con combos, agarres y jefes",
+    "Juego cooperativo local y soporte para múltiples personajes seleccionables",
+    "Incluye motor M.U.G.E.N integrado para combates clásicos de lucha 1v1",
+    "Código abierto bajo licencia BSD-3-Clause con instalador directo para Windows"
+  ],
+  "provider": "github",
+  "repo": "kazzmir/paintown",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://paintown.org/",
+  "license": "BSD-3-Clause",
+  "freeVerified": true,
+  "tags": ["peleas", "beat-em-up", "arcade", "2d", "cooperativo"],
+  "coverFallbackUrl": "https://paintown.org/assets/scr1.png",
+  "screenshots": [
+    {
+      "url": "https://paintown.org/assets/scr1.png",
+      "caption": "Acción beat 'em up callejera enfrentando oleadas de enemigos en Paintown"
+    },
+    {
+      "url": "https://paintown.org/assets/scr2.png",
+      "caption": "Combate cuerpo a cuerpo con múltiples luchadores en pantalla"
+    },
+    {
+      "url": "https://paintown.org/assets/scr3.jpg",
+      "caption": "Escenarios arcade y ataques especiales en el modo historia"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "Yc4AvZpPp2Y",
+    "url": "https://www.youtube.com/watch?v=Yc4AvZpPp2Y",
+    "title": "Paintown — Gameplay clásico beat 'em up"
+  },
+  "preferredAssetPattern": "paintown-win32-.*\\.exe$"
+}

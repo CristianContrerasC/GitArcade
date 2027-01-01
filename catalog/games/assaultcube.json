@@ -1,0 +1,40 @@
+{
+  "slug": "assaultcube",
+  "title": "AssaultCube",
+  "summary": "Ligero y ágil shooter en primera persona con acción arcade, bots para un jugador, multijugador online y editor de mapas.",
+  "description": "AssaultCube ofrece tiroteos en primera persona rápidos y directos en escenarios urbanos y tácticos con un paquete ultraligero que funciona en prácticamente cualquier PC. Disfruta de más de una decena de modos de juego como Duelo a Muerte, Capturar la Bandera y Superviviente, tanto offline contra bots como en servidores en línea.",
+  "highlights": [
+    "Shooter FPS ágil y competitivo con descarga diminuta y rendimiento excelente en cualquier equipo",
+    "Doce modos de juego clásicos con soporte completo para bots offline y partidas multijugador",
+    "Decenas de mapas preinstalados más un editor integrado en tiempo real, incluso cooperativo",
+    "Código abierto bajo licencia tipo Zlib, sin micropagos y con sistema integrado de grabaciones"
+  ],
+  "provider": "github",
+  "repo": "assaultcube/AC",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://assault.cubers.net/",
+  "license": "Zlib",
+  "freeVerified": true,
+  "tags": ["accion", "fps", "shooter", "arena", "multiplayer"],
+  "coverFallbackUrl": "https://user-images.githubusercontent.com/7680684/69888836-9a931d80-12b3-11ea-8123-bbf06908a96f.jpg",
+  "screenshots": [
+    {
+      "url": "https://assault.cubers.net/screenshots/screenshots-large/ac_complex_DM_SG_large00.jpg",
+      "caption": "Combate cercano con escopeta en Duelo a Muerte dentro de ac_complex"
+    },
+    {
+      "url": "https://assault.cubers.net/screenshots/screenshots-large/ac_mines_CTF_SMG_large00.jpg",
+      "caption": "Partida de Capturar la Bandera con subfusil en el mapa de minas"
+    },
+    {
+      "url": "https://assault.cubers.net/screenshots/screenshots-large/ac_shine_CTF_unknown_large00.jpg",
+      "caption": "Acción táctica por equipos en entornos exteriores luminosos"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "RtJKVMQgUIY",
+    "url": "https://www.youtube.com/watch?v=RtJKVMQgUIY",
+    "title": "AssaultCube Trailer"
+  },
+  "preferredAssetPattern": "\\.exe$"
+}

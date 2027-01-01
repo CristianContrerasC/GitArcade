@@ -1,0 +1,41 @@
+{
+  "slug": "naev",
+  "title": "Naev",
+  "summary": "Juego de acción y combate espacial 2D en mundo abierto con dogfights tácticos, facciones galácticas y naves personalizables.",
+  "description": "Naev te pone a los mandos de una nave espacial en una galaxia viva llena de piratas, imperios rivales, nebulosas y contratos de alto riesgo. Participa en intensos combates espaciales en tiempo real con física newtoniana, equipa armamento especializado y forja tu reputación a través de cientos de sistemas y misiones.",
+  "highlights": [
+    "Combates espaciales dinámicos con físicas de inercia, misiles, rayos y guerra electrónica",
+    "Más de cien naves pilotables y cientos de módulos para ajustar velocidad, blindaje y potencia de fuego",
+    "Galaxia abierta con múltiples facciones en conflicto, misiones narrativas y comercio interestelar",
+    "Gráficos 3D prerrenderizados en alta resolución y soporte nativo de complementos en Lua"
+  ],
+  "provider": "github",
+  "repo": "naev/naev",
+  "sourceMode": "itch_github",
+  "itchUrl": "https://naev.itch.io/naev",
+  "homepageUrl": "https://naev.org/",
+  "license": "GPL-3.0",
+  "freeVerified": true,
+  "tags": ["accion", "space", "combat", "sandbox"],
+  "coverFallbackUrl": "https://img.itch.zone/aW1hZ2UvNzQ5NTI1LzEwODQ4NDU0LnBuZw==/original/3jztbl.png",
+  "screenshots": [
+    {
+      "url": "https://img.itch.zone/aW1hZ2UvNzQ5NTI1LzEwODQ4NDU0LnBuZw==/original/3jztbl.png",
+      "caption": "Combate de cazas y fragatas en espacio profundo con efectos de armas"
+    },
+    {
+      "url": "https://img.itch.zone/aW1hZ2UvNzQ5NTI1LzEwODQ4NDU1LnBuZw==/original/OHLNdd.png",
+      "caption": "Batalla espacial contra flotas hostiles en sectores disputados"
+    },
+    {
+      "url": "https://img.itch.zone/aW1hZ2UvNzQ5NTI1LzEwODQ4NDU4LnBuZw==/original/wixx2%2B.png",
+      "caption": "Navegación entre estaciones orbitales, rutas hiperespaciales y nebulosas"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "voeB--pGsoY",
+    "url": "https://www.youtube.com/watch?v=voeB--pGsoY",
+    "title": "Naev 0.12.0 Official Trailer"
+  },
+  "preferredAssetPattern": "win64\\.exe$"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "openomf",
+  "title": "OpenOMF (One Must Fall 2097)",
+  "summary": "Remake de código abierto del legendario juego de peleas de robots gigantes One Must Fall 2097, completo con datos freeware, torneo y online con rollback.",
+  "description": "OpenOMF revive en sistemas modernos el clásico de peleas de mechas One Must Fall 2097 (1994), incluyendo directamente en su paquete de Windows los recursos freeware originales y música remezclada. Pilota 11 robots gigantes (HAR) en arenas interactivas con peligros ambientales, mejora tu mecha en el adictivo modo Torneo y desafía a otros jugadores online gracias a su netcode con rollback.",
+  "highlights": [
+    "Incluye los archivos freeware oficiales de One Must Fall 2097 listos para jugar sin configuración extra",
+    "Combates de robots gigantes con arenas interactivas, movimientos especiales y remates destructivos",
+    "Modo Torneo completo para mejorar tu mecha, comprar habilidades y subir de categoría",
+    "Multijugador en línea moderno con netcode de rollback, modo espectador y soporte para mods"
+  ],
+  "provider": "github",
+  "repo": "omf2097/openomf",
+  "sourceMode": "github_oss",
+  "homepageUrl": "https://openomf.org/",
+  "license": "MIT",
+  "freeVerified": true,
+  "tags": ["peleas", "mechas", "retro", "arcade", "rollback"],
+  "coverFallbackUrl": "https://openomf.org/assets/intro.png",
+  "screenshots": [
+    {
+      "url": "https://openomf.org/assets/firepit.png",
+      "caption": "Duelo de robots gigantes en la arena Fire Pit con fuego y trampas activas"
+    },
+    {
+      "url": "https://openomf.org/assets/stadium.png",
+      "caption": "Combate clásico en el estadio principal con todos los sprites originales"
+    },
+    {
+      "url": "https://openomf.org/assets/dangerroom.png",
+      "caption": "Enfrentamiento en la sala de pruebas Danger Room con obstáculos móviles"
+    }
+  ],
+  "trailer": {
+    "youtubeId": "MOMJdJeTOkM",
+    "url": "https://www.youtube.com/watch?v=MOMJdJeTOkM",
+    "title": "OpenOMF 0.8.0 — Tráiler oficial de lanzamiento"
+  },
+  "preferredAssetPattern": "_windows\\.zip$"
+}

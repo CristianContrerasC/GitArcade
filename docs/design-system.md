@@ -1,4 +1,4 @@
-# Sistema de Diseño — GitArcade (`v0.2.3`)
+# Sistema de Diseño — GitArcade (`v0.2.4`)
 
 Guía visual y contrato técnico para la interfaz de escritorio (`apps/desktop/`). Combina la paleta oficial de **GitHub Brand** ([brand.github.com/foundations/color](https://brand.github.com/foundations/color)) con la sobriedad, profundidad y fluidez de un sistema operativo de consola **Xbox Series X / AAA**.
 
@@ -59,19 +59,14 @@ Cada contenedor padre respira aprox. `1.4×` respecto a sus hijos (`8px` → `12
 - **Crossfade de doble capa:** `{ currentGame, previousGame }` con `--dur-hero-crossfade` (`900ms`) y asentamiento suave `scale(1.035 → 1.0)`; el texto entra con `--dur-copy-glide` (`620ms`) y `--ease-natural`. Limpiar siempre temporizadores en desmontaje o cambio.
 - **Scrims ópticos:** usar `--surface-scrim-hero-side` y `--surface-scrim-hero-bottom` para garantizar contraste AA sobre arte claro u oscuro.
 
-### Tarjetas (`QuickRibbonCard`, `CatalogGridCard`) — Corrección Chromium/WebView2
-1. **Recorte estricto de esquinas en hover:** prohibido `all: unset`. Reiniciar estilos de `<button>` explícitamente y declarar en la raíz:
-   ```css
-   display: block;
-   box-sizing: border-box;
-   border-radius: var(--radius-card);
-   clip-path: inset(0 round var(--radius-card));
-   overflow: hidden;
-   isolation: isolate;
-   transform: translateZ(0);
-   ```
-2. **Prohibido `::before` cuadrado (`inset: -40%`):** el borde luminoso en hover/foco/activo se dibuja en `::after` con máscara exclusiva:
-   `inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;`
+### Tarjetas (`QuickRibbonCard`, `CatalogGridCard`) — Arquitectura de 2 capas (`v0.2.4`)
+1. **Separación de halo neón y recorte de esquinas:**
+   - `.gc-card` (raíz `<button>`): sin `all: unset`, `overflow: visible; isolation: isolate;` para que la difusión exterior respire alrededor de la tarjeta.
+   - `.gc-neon-aura` (`z-index: 0`, detrás de la superficie): difusión multicapa (`blur(18px)` + `::after` `blur(28px)`) con `conic-gradient` girando lentamente (`gcNeonOrbit 9.5s linear infinite`) usando **GitHub Primary Green + Wider Spectrum** (`#0fbf3e`, `#5fed83`, `#3094ff`, `#583af7`, `#8534f3`, `#f73678`, `#5fb9ff`). Entra y sale en **`1150ms`** (`--dur-neon-bloom`, `--ease-neon`).
+   - `.gc-surface` (`z-index: 2`): concentra el recorte estricto en Chromium/WebView2:
+     `border-radius: var(--radius-card); clip-path: inset(0 round var(--radius-card)); overflow: hidden; transform: translateZ(0);`
+     y el borde verde esmeralda nítido en `.gc-surface::after` (`padding: 1.5px; mask-composite: exclude;`).
+2. **Fondo estático y cero salto de layout (`CLS = 0`):** `.ambient-layer` es fijo (sin `backgroundImage` dinámico ni ondas animadas). El Hero tiene altura fija en escritorio (`556px`) y `crossfade` solo por `opacity`. Solo las tarjetas del ribbon superior previsualizan en el Hero; las tarjetas del catálogo inferior no mueven el Hero ni la ventana.
 3. **Prohibido `backdrop-filter` sin máscara en el pie de tarjeta:** elimina la costura horizontal de desenfoque. Usar el gradiente óptico de 5 paradas (`--surface-scrim-card`), manteniendo vibrante el 55–65 % superior del arte.
 4. **Respaldo ante imagen rota:** mostrar fondo de marca oscuro intencional cuando falte o falle la portada.
 5. **Cajón de CTA suave:** animar con `grid-template-rows: 0fr → 1fr` y `--dur-cta-glide` (`680ms`), nunca con `max-height` brusco.

@@ -328,35 +328,38 @@ export function QuickRibbonCard({
       onClick={() => onOpen(game)}
       onKeyDown={onKeyDown}
     >
-      <div className="gc-media">
-        <CoverMedia game={game} eager={isLead || index < 4} className="gc-art-img gc-art-img-ribbon" />
-      </div>
+      <span className="gc-neon-aura" aria-hidden="true" />
+      <span className="gc-surface">
+        <div className="gc-media">
+          <CoverMedia game={game} eager={isLead || index < 4} className="gc-art-img gc-art-img-ribbon" />
+        </div>
 
-      <div className="gc-scrim" aria-hidden="true" />
+        <div className="gc-scrim" aria-hidden="true" />
 
-      <div className="gc-top-bar">
-        <span className={`gc-micro-tag is-${topTag.tone}`}>
-          {renderTopTagIcon(topTag.icon)}
-          <span>{topTag.label}</span>
-        </span>
-        <span className={`gc-score-capsule ${tierClass}`} aria-hidden="true">
-          <span className="gc-score-dot" />
-          <span className="gc-score-value">{scoreText}</span>
-        </span>
-      </div>
+        <div className="gc-top-bar">
+          <span className={`gc-micro-tag is-${topTag.tone}`}>
+            {renderTopTagIcon(topTag.icon)}
+            <span>{topTag.label}</span>
+          </span>
+          <span className={`gc-score-capsule ${tierClass}`} aria-hidden="true">
+            <span className="gc-score-dot" />
+            <span className="gc-score-value">{scoreText}</span>
+          </span>
+        </div>
 
-      <div className="gc-body gc-ribbon-body">
-        {bottomKicker && <span className="gc-kicker">{bottomKicker}</span>}
-        <strong className="gc-title gc-ribbon-title">{game.title}</strong>
-        <div className="gc-cta-drawer" aria-hidden="true">
-          <div className="gc-cta-drawer-inner">
-            <span className="gc-cta-pill">
-              {renderActionIcon(action.kind)}
-              <span>{action.label}</span>
-            </span>
+        <div className="gc-body gc-ribbon-body">
+          {bottomKicker && <span className="gc-kicker">{bottomKicker}</span>}
+          <strong className="gc-title gc-ribbon-title">{game.title}</strong>
+          <div className="gc-cta-drawer" aria-hidden="true">
+            <div className="gc-cta-drawer-inner">
+              <span className="gc-cta-pill">
+                {renderActionIcon(action.kind)}
+                <span>{action.label}</span>
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </span>
     </button>
   );
 }
@@ -401,55 +404,58 @@ export function CatalogGridCard({
       onClick={() => onOpen(game)}
       onKeyDown={onKeyDown}
     >
-      <div className="gc-media">
-        <CoverMedia game={game} eager={index < 4} className="gc-art-img gc-art-img-grid" />
-      </div>
+      <span className="gc-neon-aura" aria-hidden="true" />
+      <span className="gc-surface">
+        <div className="gc-media">
+          <CoverMedia game={game} eager={index < 4} className="gc-art-img gc-art-img-grid" />
+        </div>
 
-      <div className="gc-scrim" aria-hidden="true" />
+        <div className="gc-scrim" aria-hidden="true" />
 
-      <div className="gc-top-bar">
-        <span className={`gc-micro-tag is-${topTag.tone}`}>
-          {renderTopTagIcon(topTag.icon)}
-          <span>{topTag.label}</span>
-        </span>
-        <span className={`gc-score-capsule ${tierClass}`} aria-hidden="true">
-          <span className="gc-score-dot" />
-          <span className="gc-score-value">{scoreText}</span>
-        </span>
-      </div>
+        <div className="gc-top-bar">
+          <span className={`gc-micro-tag is-${topTag.tone}`}>
+            {renderTopTagIcon(topTag.icon)}
+            <span>{topTag.label}</span>
+          </span>
+          <span className={`gc-score-capsule ${tierClass}`} aria-hidden="true">
+            <span className="gc-score-dot" />
+            <span className="gc-score-value">{scoreText}</span>
+          </span>
+        </div>
 
-      <div className="gc-body gc-grid-body">
-        <div className="gc-grid-row">
-          <div className="gc-grid-meta">
-            <strong className="gc-title gc-grid-title">{game.title}</strong>
-            <span className="gc-grid-genres">{secondaryGenres || primaryGenre}</span>
-          </div>
-          {(hasTrailer || shotCount > 0) && (
-            <div className="gc-media-flags" aria-hidden="true">
-              {hasTrailer && (
-                <span className="gc-media-chip">
-                  <Film size={11} aria-hidden="true" />
-                </span>
-              )}
-              {shotCount > 0 && (
-                <span className="gc-media-chip">
-                  <ImageIcon size={11} aria-hidden="true" />
-                  <span>{shotCount}</span>
-                </span>
-              )}
+        <div className="gc-body gc-grid-body">
+          <div className="gc-grid-row">
+            <div className="gc-grid-meta">
+              <strong className="gc-title gc-grid-title">{game.title}</strong>
+              <span className="gc-grid-genres">{secondaryGenres || primaryGenre}</span>
             </div>
-          )}
-        </div>
+            {(hasTrailer || shotCount > 0) && (
+              <div className="gc-media-flags" aria-hidden="true">
+                {hasTrailer && (
+                  <span className="gc-media-chip">
+                    <Film size={11} aria-hidden="true" />
+                  </span>
+                )}
+                {shotCount > 0 && (
+                  <span className="gc-media-chip">
+                    <ImageIcon size={11} aria-hidden="true" />
+                    <span>{shotCount}</span>
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
 
-        <div className="gc-cta-drawer" aria-hidden="true">
-          <div className="gc-cta-drawer-inner">
-            <span className="gc-cta-pill">
-              {renderActionIcon(action.kind)}
-              <span>{action.label}</span>
-            </span>
+          <div className="gc-cta-drawer" aria-hidden="true">
+            <div className="gc-cta-drawer-inner">
+              <span className="gc-cta-pill">
+                {renderActionIcon(action.kind)}
+                <span>{action.label}</span>
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </span>
     </button>
   );
 }

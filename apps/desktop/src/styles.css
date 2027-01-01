@@ -69,7 +69,7 @@ body::-webkit-scrollbar-thumb:hover,
   flex-direction: column;
 }
 
-/* ---------- Dynamic Full-Bleed Console Background ---------- */
+/* ---------- Static Console Backdrop (Zero Movement on Card Hover) ---------- */
 
 .ambient-layer {
   position: fixed;
@@ -77,55 +77,27 @@ body::-webkit-scrollbar-thumb:hover,
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: var(--gh-gray-6);
+  background: var(--surface-canvas);
 }
 
-.ambient-art {
+.ambient-static-glow {
   position: absolute;
-  inset: -48px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(56px) saturate(1.35) brightness(0.32);
-  transform: scale(1.06);
-  animation: ambientCrossfade 720ms var(--ease-console) both;
-}
-
-.ambient-wave {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(95px);
-  opacity: 0.24;
-  will-change: transform;
-}
-
-.ambient-wave-green {
-  width: 68vw;
-  height: 68vw;
-  max-width: 980px;
-  max-height: 980px;
-  top: -28vw;
-  left: -14vw;
-  background: radial-gradient(circle, var(--gh-green-4) 0%, var(--gh-green-6) 58%, transparent 74%);
-  animation: auroraDriftA 22s ease-in-out infinite alternate;
-}
-
-.ambient-wave-spectrum {
-  width: 60vw;
-  height: 60vw;
-  max-width: 860px;
-  max-height: 860px;
-  bottom: -26vw;
-  right: -12vw;
-  background: radial-gradient(circle, var(--gh-indigo) 0%, var(--gh-blue-7) 52%, transparent 74%);
-  opacity: 0.2;
-  animation: auroraDriftB 26s ease-in-out infinite alternate;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 18% 0%, rgba(15, 191, 62, 0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 12%, rgba(48, 148, 255, 0.07) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(88, 58, 247, 0.05) 0%, transparent 70%);
 }
 
 .ambient-vignette {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(16, 20, 17, 0.72) 0%, rgba(16, 20, 17, 0.28) 38%, rgba(16, 20, 17, 0.88) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(16, 20, 17, 0.56) 0%,
+    rgba(16, 20, 17, 0.22) 42%,
+    rgba(16, 20, 17, 0.84) 100%
+  );
 }
 
 /* ---------- Floating Console Topbar (Xbox Series X HUD) ---------- */
@@ -473,7 +445,7 @@ body::-webkit-scrollbar-thumb:hover,
 .quick-ribbon-wrap {
   position: relative;
   z-index: 3;
-  padding: 4px 40px 28px;
+  padding: 4px 40px 26px;
 }
 
 .quick-ribbon-label {
@@ -482,15 +454,18 @@ body::-webkit-scrollbar-thumb:hover,
   text-transform: uppercase;
   letter-spacing: var(--tracking-editorial, 0.12em);
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .quick-ribbon {
   display: flex;
   align-items: stretch;
-  gap: 16px;
+  gap: 20px;
   overflow-x: auto;
-  padding: 12px 6px 16px;
+  overflow-y: hidden;
+  /* Ensure hover aura fits cleanly without clipping top/bottom */
+  padding: 20px 20px 24px;
+  margin: -10px -14px -8px;
   scrollbar-width: thin;
   scrollbar-color: rgba(95, 237, 131, 0.34) rgba(11, 16, 13, 0.35);
 }
@@ -688,7 +663,8 @@ input:focus {
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
-  gap: 18px;
+  gap: 24px;
+  padding: 8px 4px;
 }
 
 /* ---------- Buttons (Silky Xbox Console Tactile Feel) ---------- */
@@ -1392,35 +1368,6 @@ input:focus {
   }
   50% {
     box-shadow: 0 10px 34px rgba(95, 237, 131, 0.56), 0 0 22px rgba(15, 191, 62, 0.32);
-  }
-}
-
-@keyframes ambientCrossfade {
-  from {
-    opacity: 0;
-    transform: scale(1.1);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes auroraDriftA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(12vw, 6vh, 0) scale(1.12);
-  }
-}
-
-@keyframes auroraDriftB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-10vw, -8vh, 0) scale(1.08);
   }
 }
 

@@ -296,7 +296,6 @@ export default function App() {
 
   const spotlightInstalled = spotlightGame ? installedBySlug.get(spotlightGame.slug) : undefined;
   const activeDownloads = Object.values(progressMap);
-  const ambientUrl = spotlightGame?.cover.url || spotlightGame?.screenshots?.[0]?.url || "";
 
   function openGameBlade(game: CatalogGame) {
     setFocusedSlug(game.slug);
@@ -305,7 +304,12 @@ export default function App() {
     setPlayingVideo(false);
   }
 
-  function handleTileKeyNav(e: React.KeyboardEvent, list: CatalogGame[], index: number) {
+  function handleTileKeyNav(
+    e: React.KeyboardEvent,
+    list: CatalogGame[],
+    index: number,
+    syncSpotlight = false,
+  ) {
     let nextIdx = -1;
     if (e.key === "ArrowRight") nextIdx = Math.min(list.length - 1, index + 1);
     else if (e.key === "ArrowLeft") nextIdx = Math.max(0, index - 1);
@@ -316,7 +320,7 @@ export default function App() {
     }
     if (nextIdx >= 0 && nextIdx !== index) {
       e.preventDefault();
-      setFocusedSlug(list[nextIdx].slug);
+      if (syncSpotlight) setFocusedSlug(list[nextIdx].slug);
       const container = e.currentTarget.parentElement;
       const nextEl = container?.children.item(nextIdx) as HTMLElement | null;
       nextEl?.focus();
@@ -428,19 +432,9 @@ export default function App() {
 
   return (
     <div className="console-os">
-      {/* Dynamic Xbox Series X-style ambient backdrop driven by the focused game */}
+      {/* Static architectural dark backdrop (zero window movement on card hover) */}
       <div className="ambient-layer" aria-hidden="true">
-        <div
-          key={ambientUrl || "default-bg"}
-          className="ambient-art"
-          style={
-            ambientUrl
-              ? { backgroundImage: `url("${ambientUrl}")` }
-              : { background: "radial-gradient(circle at 70% 25%, #0a241b 0%, #101411 72%)" }
-          }
-        />
-        <div className="ambient-wave ambient-wave-green" />
-        <div className="ambient-wave ambient-wave-spectrum" />
+        <div className="ambient-static-glow" />
         <div className="ambient-vignette" />
       </div>
 
@@ -452,7 +446,7 @@ export default function App() {
           </span>
           <span className="guide-wordmark">
             <strong>GitArcade</strong>
-            <small>v0.2.3</small>
+            <small>v0.2.4</small>
           </span>
         </button>
 
@@ -585,7 +579,7 @@ export default function App() {
                         onHoverLeave={() => hoverIntent.leave()}
                         onFocusImmediate={(g) => hoverIntent.immediate(g.slug)}
                         onOpen={openGameBlade}
-                        onKeyDown={(e) => handleTileKeyNav(e, quickRibbonGames, idx)}
+                        onKeyDown={(e) => handleTileKeyNav(e, quickRibbonGames, idx, true)}
                       />
                     ))}
                   </div>
@@ -699,13 +693,9 @@ export default function App() {
                       key={game.id}
                       game={game}
                       index={idx}
-                      isActive={focusedSlug === game.slug}
                       isInstalled={installedBySlug.has(game.slug)}
-                      onHoverEnter={(g) => hoverIntent.enter(g.slug)}
-                      onHoverLeave={() => hoverIntent.leave()}
-                      onFocusImmediate={(g) => hoverIntent.immediate(g.slug)}
                       onOpen={openGameBlade}
-                      onKeyDown={(e) => handleTileKeyNav(e, visibleGames, idx)}
+                      onKeyDown={(e) => handleTileKeyNav(e, visibleGames, idx, false)}
                     />
                   ))}
                 </div>
@@ -846,7 +836,7 @@ export default function App() {
                 <RefreshCw size={16} /> Actualizaciones de GitArcade
               </h3>
               <p className="muted">
-                Versión instalada: <strong>v0.2.3</strong>.{" "}
+                Versión instalada: <strong>v0.2.4</strong>.{" "}
                 {appUpdate?.updateAvailable
                   ? `Hay una nueva versión disponible (v${appUpdate.latestVersion}).`
                   : "GitArcade busca actualizaciones automáticamente al abrirse."}

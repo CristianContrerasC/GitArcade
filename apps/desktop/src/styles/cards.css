@@ -1,12 +1,20 @@
 /* ==========================================================================
-   GitArcade — Seamless Rounded Game Cards & Silky Motion
-   Fixes Chromium/WebView2 square corner bleed & bottom blur seam:
-   - Explicit button reset (no `all: unset`)
-   - Root clipping: `clip-path: inset(0 round var(--radius-card))` + `isolation: isolate`
-   - Masked `::after` luminous rim (`mask-composite: exclude`), no `inset: -40%` square
+   GitArcade — Seamless Rounded Game Cards & GitHub Spectrum Neon Diffusion
+   Two-layer architecture (v0.2.4):
+   - Outer `.gc-card`: overflow visible so the soft neon aura breathes outside
+   - Behind `.gc-neon-aura`: GitHub Primary Green + Wider Spectrum conic glow,
+     double-radius blur + slow, realistic 1150ms fade and 9.5s ambient orbit
+   - Inner `.gc-surface`: strict `clip-path: inset(0 round var(--radius-card))`
+     so artwork corners stay razor-round with zero square corner bleed, plus a
+     crisp emerald border rim in `.gc-surface::after`
    - Zero unmasked `backdrop-filter`; 5-stop dark optical gradient scrim
-   - Slow, silky GPU-composited hover & CTA grid-row reveal
    ========================================================================== */
+
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 
 .gc-card {
   /* Explicit semantic <button> reset — never use `all: unset` */
@@ -21,27 +29,117 @@
   text-decoration: none;
   cursor: pointer;
 
-  /* Mandatory Chromium / WebView2 corner-clipping & stacking contract */
+  /* Outer shell allows soft neon diffusion to bloom outside the card */
   position: relative;
   display: block;
   box-sizing: border-box;
-  /* Ensure hover lift & subtle focus border remain crisp inside .quick-ribbon */
+  border-radius: var(--radius-card, 18px);
+  overflow: visible;
+  isolation: isolate;
+  background: transparent;
+  transform: translate3d(0, 0, 0) scale(1);
+
+  /* Silky AAA console lift & settle */
+  transition: transform var(--dur-card-hover, 820ms) var(--ease-neon, var(--ease-natural));
+  animation: gcCardReveal var(--dur-copy-glide, 620ms) var(--ease-natural) backwards;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle physical drop shadow beneath the card surface on lift */
+.gc-card::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  border-radius: var(--radius-card, 18px);
+  pointer-events: none;
+  box-shadow: 0 18px 38px rgba(4, 10, 6, 0.78);
+  opacity: 0;
+  transition: opacity var(--dur-card-hover, 820ms) var(--ease-neon, var(--ease-natural));
+}
+
+/* Animated GitHub Wider Spectrum Neon Diffusion Aura (behind clipped surface) */
+.gc-neon-aura {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  border-radius: calc(var(--radius-card, 18px) + 4px);
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--neon-angle),
+    var(--gh-green-4) 0deg,
+    var(--gh-green-3) 55deg,
+    var(--gh-blue-3) 125deg,
+    var(--gh-indigo-4) 185deg,
+    var(--gh-purple-4) 240deg,
+    var(--gh-pink-2) 285deg,
+    var(--gh-blue-2) 325deg,
+    var(--gh-green-4) 360deg
+  );
+  filter: blur(18px) saturate(1.24);
+  opacity: 0;
+  transform: scale(0.94);
+  will-change: opacity, transform;
+  transition:
+    opacity var(--dur-neon-bloom, 1150ms) var(--ease-neon, var(--ease-natural)),
+    transform var(--dur-neon-bloom, 1150ms) var(--ease-neon, var(--ease-natural));
+}
+
+/* Second wide-radius penumbra layer for realistic soft neon falloff */
+.gc-neon-aura::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(26px);
+  opacity: 0.54;
+  pointer-events: none;
+}
+
+/* Strictly clipped inner surface — keeps artwork corners perfectly rounded */
+.gc-surface {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: var(--radius-card, 18px);
   clip-path: inset(0 round var(--radius-card, 18px));
   overflow: hidden;
-  isolation: isolate;
-  transform: translate3d(0, 0, 0) scale(1);
-
-  /* Surface & subtle resting hairline (contained cleanly inside clip-path) */
   background-color: var(--surface-card);
   box-shadow: inset 0 0 0 1px var(--border-hairline);
+  transform: translateZ(0);
+  transition: box-shadow var(--dur-card-hover, 820ms) var(--ease-neon, var(--ease-natural));
+}
 
-  /* Silky AAA console lift & settle */
-  transition:
-    transform var(--dur-card-hover, 720ms) var(--ease-natural),
-    box-shadow var(--dur-card-hover, 720ms) var(--ease-natural);
-  animation: gcCardReveal var(--dur-copy-glide, 620ms) var(--ease-natural) backwards;
-  -webkit-tap-highlight-color: transparent;
+/* Crisp emerald rim drawn inside the rounded surface via exclusive mask */
+.gc-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    var(--gh-green-3) 0%,
+    var(--gh-green-4) 36%,
+    var(--gh-green-2) 68%,
+    var(--gh-green-4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur-card-hover, 820ms) var(--ease-neon, var(--ease-natural));
 }
 
 .gc-ribbon-card {
@@ -61,47 +159,41 @@
   aspect-ratio: 16 / 10;
 }
 
-/* Masked luminous rounded rim — eliminates square `::before` bleed */
-.gc-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  box-sizing: border-box;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: linear-gradient(
-    140deg,
-    var(--border-emerald-strong) 0%,
-    var(--border-emerald) 38%,
-    var(--border-highlight) 70%,
-    var(--border-emerald) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--dur-card-hover, 720ms) var(--ease-natural);
-}
-
 .gc-card:hover,
 .gc-card:focus-visible,
 .gc-card.is-active {
   z-index: 4;
-  transform: translate3d(0, -4px, 0) scale(1.022);
+  transform: translate3d(0, -4px, 0) scale(1.018);
+}
+
+.gc-card:hover::before,
+.gc-card:focus-visible::before,
+.gc-card.is-active::before {
+  opacity: 1;
+}
+
+.gc-card:hover .gc-surface,
+.gc-card:focus-visible .gc-surface,
+.gc-card.is-active .gc-surface {
   box-shadow: inset 0 1px 0 var(--border-highlight);
 }
 
-.gc-card:hover::after,
-.gc-card:focus-visible::after,
-.gc-card.is-active::after {
+.gc-card:hover .gc-surface::after,
+.gc-card:focus-visible .gc-surface::after,
+.gc-card.is-active .gc-surface::after {
   opacity: 1;
+}
+
+.gc-card.is-active .gc-neon-aura {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
+.gc-card:hover .gc-neon-aura,
+.gc-card:focus-visible .gc-neon-aura {
+  opacity: 0.78;
+  transform: scale(1.015);
+  animation: gcNeonOrbit var(--dur-neon-orbit, 9.5s) linear infinite;
 }
 
 .gc-card:active {
@@ -109,10 +201,10 @@
   transition-duration: var(--dur-press, 120ms);
 }
 
-/* Keep focus ring strictly visible inside the clipped rounded perimeter */
+/* Keep focus ring strictly visible around the rounded surface */
 .gc-card:focus-visible {
   outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 /* ---------- Cover Artwork & Branded Fallback ---------- */
@@ -449,7 +541,13 @@
   flex: 0 0 auto;
 }
 
-/* ---------- Entrance Animation (backwards fill avoids locking hover transform) ---------- */
+/* ---------- Entrance & Neon Orbit Animations ---------- */
+
+@keyframes gcNeonOrbit {
+  to {
+    --neon-angle: 360deg;
+  }
+}
 
 @keyframes gcCardReveal {
   from {
@@ -466,13 +564,21 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gc-card,
-  .gc-card::after,
+  .gc-card::before,
+  .gc-surface,
+  .gc-surface::after,
+  .gc-neon-aura,
   .gc-art-img,
   .gc-cta-drawer,
   .gc-cta-drawer-inner {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .gc-card:hover .gc-neon-aura,
+  .gc-card:focus-visible .gc-neon-aura {
+    animation: none;
   }
 
   .gc-card:hover,

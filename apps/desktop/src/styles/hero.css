@@ -483,11 +483,9 @@
 @keyframes heroBackdropCrossfade {
   from {
     opacity: 0;
-    transform: scale(1.035);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -512,6 +510,25 @@
 }
 
 /* ---------- Responsive & Reduced-Motion Adaptation ---------- */
+
+@media (min-width: 961px) {
+  .hero-spotlight {
+    height: 576px;
+    min-height: 576px;
+  }
+
+  .hero-spotlight__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .hero-spotlight__summary {
+    min-height: calc(1em * var(--leading-relaxed) * 2);
+    -webkit-line-clamp: 2;
+  }
+}
 
 @media (max-width: 960px) {
   .hero-spotlight {

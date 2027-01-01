@@ -24,22 +24,39 @@
   --gh-green-5: #08872b;
   --gh-green-6: #0a241b;
 
-  /* Restrained wider spectrum accents */
+  /* Official GitHub Wider Spectrum Palette (full brand specification) */
+  --gh-blue-1: #8dd6ff;
   --gh-blue-2: #5fb9ff;
   --gh-blue-3: #3094ff;
   --gh-blue-4: #1a61fe;
+  --gh-blue-5: #0527fc;
+  --gh-blue-6: #0040a7;
   --gh-blue-7: #002f7a;
 
+  --gh-indigo-1: #b3c1fd;
+  --gh-indigo-2: #6b7bef;
+  --gh-indigo-3: #4956e5;
+  --gh-indigo-4: #583af7;
+  --gh-indigo: var(--gh-indigo-4);
+
+  --gh-purple-1: #dbbffd;
   --gh-purple-2: #c898fd;
   --gh-purple-3: #b870ff;
   --gh-purple-4: #8534f3;
-  --gh-indigo: #583af7;
 
-  --gh-gold: #c7a60b;
+  --gh-yellow-1: #c7a60b;
+  --gh-gold: var(--gh-yellow-1);
   --gh-gold-soft: #f7e479;
-  --gh-orange: #da7210;
-  --gh-red: #fa4549;
-  --gh-pink: #f73678;
+  --gh-orange-1: #da7210;
+  --gh-orange-2: #b85b06;
+  --gh-orange: var(--gh-orange-1);
+  --gh-red-1: #ffe2f3;
+  --gh-red-2: #ffaba8;
+  --gh-red-3: #fa4549;
+  --gh-red: var(--gh-red-3);
+  --gh-pink-1: #ff80d2;
+  --gh-pink-2: #f73678;
+  --gh-pink: var(--gh-pink-2);
 
   /* ------------------------------------------------------------------------
      2. Semantic Dark Surfaces & Glass Materials (Tier 2)
@@ -187,6 +204,7 @@
      8. Motion Tokens (Silky AAA Console Choreography)
      ------------------------------------------------------------------------ */
   --ease-natural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-neon: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-console: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
@@ -195,9 +213,11 @@
   --dur-ui: 260ms;
   --dur-copy-glide: 620ms;
   --dur-cta-glide: 680ms;
-  --dur-card-hover: 720ms;
+  --dur-card-hover: 820ms;
   --dur-hero-crossfade: 900ms;
   --dur-art-pan: 1150ms;
+  --dur-neon-bloom: 1150ms;
+  --dur-neon-orbit: 9.5s;
 
   /* ------------------------------------------------------------------------
      9. Focus Rings, Elevation & Z-Index Layers
@@ -239,5 +259,7 @@
     --dur-card-hover: 0.01ms;
     --dur-hero-crossfade: 0.01ms;
     --dur-art-pan: 0.01ms;
+    --dur-neon-bloom: 0.01ms;
+    --dur-neon-orbit: 0.01ms;
   }
 }

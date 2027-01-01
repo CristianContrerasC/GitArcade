@@ -30,4 +30,12 @@ Descargadas vía `gh api` (sin `git clone`) en `C:\Users\Cristian\.gemini\config
 - **Teclado y foco:** todos los controles conservan `:focus-visible` con outline de `2px` esmeralda (interior `offset: -2px` en tarjetas recortadas por `clip-path`).
 - **Movimiento reducido:** `@media (prefers-reduced-motion: reduce)` reduce duraciones a `0.01ms` y elimina escalados en hover en `tokens.css`, `hero.css` y `cards.css`.
 - **Copy orientado al jugador:** cero hashes `SHA-256`, licencias SPDX ni URLs técnicas en Hero o tarjetas (se mantienen dentro de `<details>` colapsables).
-- **Código muerto eliminado:** se purgaron de `styles.css` `@property --angle`, `:root` duplicado, `.hero-stage*`, `.hero-title`, `.hero-desc`, `.hero-actions`, `.score-ring`, `.ribbon-tile*`, `.ribbon-*`, `.game-tile*`, `.tile-*`, `.score-chip*`, `.installed-chip`, `.web-chip`, `@keyframes ribbonSpin`, `@keyframes heroCopyEnter` y `@keyframes ghFocusGlow`.
+- **Código muerto eliminado:** se purgaron de `styles.css` `@property --angle`, `:root` duplicado, `.hero-stage*`, `.hero-title`, `.hero-desc`, `.hero-actions`, `.score-ring`, `.ribbon-tile*`, `.ribbon-*`, `.game-tile*`, `.tile-*`, `.score-chip*`, `.installed-chip`, `.web-chip`, `@keyframes ribbonSpin`, `@keyframes heroCopyEnter`, `@keyframes ghFocusGlow`, `@keyframes ambientCrossfade`, `@keyframes auroraDriftA` y `@keyframes auroraDriftB`.
+
+## 4. Actualización `v0.2.4` — Fondo estático, `CLS = 0` y difusión neón Wider Spectrum
+
+| Mejora solicitada | Causa raíz en `v0.2.3` | Solución en `v0.2.4` |
+| --- | --- | --- |
+| Toda la aplicación parecía moverse al pasar el cursor por las tarjetas | `CatalogGridCard` actualizaba `focusedSlug`, remontando `.ambient-art` (`ambientCrossfade` con `scale(1.1 → 1.06)`) detrás de toda la ventana y cambiando la altura del Hero entre títulos de 1 y 2 líneas | Fondo global `.ambient-layer` 100 % estático; solo el ribbon superior actualiza el Hero; altura del Hero fija en desktop (`556px`) y `crossfade` solo por `opacity` (`CLS = 0`). |
+| Borde verde + sombra animada difuminada tipo neón con colores corporativos GitHub | `clip-path` en la raíz `.gc-card` recortaba cualquier sombra o resplandor exterior | Arquitectura en 2 capas: `.gc-neon-aura` detrás (doble `blur(18px)`/`blur(28px)`, `conic-gradient` con **GitHub Primary Green + Wider Spectrum**, órbita `9.5s` y transición `1150ms`) + `.gc-surface` estrictamente recortada con borde verde nítido en `::after`. |
+
